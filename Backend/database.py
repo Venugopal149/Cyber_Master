@@ -9,3 +9,7 @@ def get_connection():
     )
 
     return connection
+if __name__ == "__main__":
+      connection = get_connection()
+      print("Database Connected Successfully!")
+      connection.close()
