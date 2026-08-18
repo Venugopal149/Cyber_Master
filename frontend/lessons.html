@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Lessons</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #050b14;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            padding: 22px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #08111f;
+            border-bottom: 1px solid #00ff99;
+        }
+
+        .logo {
+            color: #00ff99;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #00ff99;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #00ff99;
+            color: #050b14;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+            color: #00ff99;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #9aa7b5;
+            font-size: 17px;
+        }
+
+        /* LESSON GRID */
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .lesson-card {
+            background: #101b2d;
+            border: 1px solid #1d354c;
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            transition: 0.3s;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-6px);
+            border-color: #00ff99;
+            box-shadow: 0 0 20px rgba(0, 255, 153, 0.18);
+        }
+
+        .lesson-number {
+            min-width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #07111f;
+            border: 2px solid #00ff99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff99;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-info h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .lesson-info p {
+            color: #9aa7b5;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .start-btn {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 9px 17px;
+            background: #00ff99;
+            color: #050b14;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background: white;
+            transform: scale(1.04);
+        }
+
+        /* MOBILE */
+        @media (max-width: 750px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                padding: 35px 18px;
+            }
+
+            .heading h1 {
+                font-size: 31px;
+            }
+
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ CYBER MASTER</div>
+
+    <a href="dashboard.html" class="back-btn">
+        ← Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Cybersecurity Lessons</h1>
+        <p>Learn cybersecurity step-by-step through interactive lessons.</p>
+    </div>
+
+    <div class="lesson-grid">
+
+        <!-- LESSON 1 -->
+        <div class="lesson-card">
+            <div class="lesson-number">01</div>
+            <div class="lesson-info">
+                <h2>🛡️ Introduction to Cybersecurity</h2>
+                <p>Learn the fundamentals of cybersecurity and why digital protection matters.</p>
+                <a href="lesson1.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 2 -->
+        <div class="lesson-card">
+            <div class="lesson-number">02</div>
+            <div class="lesson-info">
+                <h2>🔐 Password Security</h2>
+                <p>Learn how to create strong passwords and protect your accounts.</p>
+                <a href="lesson2.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 3 -->
+        <div class="lesson-card">
+            <div class="lesson-number">03</div>
+            <div class="lesson-info">
+                <h2>🎣 Phishing & Social Engineering</h2>
+                <p>Learn how attackers manipulate people and how to recognize suspicious messages.</p>
+                <a href="lesson3.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 4 -->
+        <div class="lesson-card">
+            <div class="lesson-number">04</div>
+            <div class="lesson-info">
+                <h2>🦠 Malware & Ransomware</h2>
+                <p>Understand malicious software and how it can affect digital systems.</p>
+                <a href="lesson4.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 5 -->
+        <div class="lesson-card">
+            <div class="lesson-number">05</div>
+            <div class="lesson-info">
+                <h2>🌐 Network Security</h2>
+                <p>Learn the basics of protecting networks, devices, and connections.</p>
+                <a href="lesson5.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 6 -->
+        <div class="lesson-card">
+            <div class="lesson-number">06</div>
+            <div class="lesson-info">
+                <h2>🌍 Web Security</h2>
+                <p>Understand common web security risks and basic protection techniques.</p>
+                <a href="lesson6.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 7 -->
+        <div class="lesson-card">
+            <div class="lesson-number">07</div>
+            <div class="lesson-info">
+                <h2>🔒 Cryptography</h2>
+                <p>Learn how encryption and cryptographic techniques protect information.</p>
+                <a href="lesson7.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 8 -->
+        <div class="lesson-card">
+            <div class="lesson-number">08</div>
+            <div class="lesson-info">
+                <h2>🔏 Data Privacy</h2>
+                <p>Learn how personal and sensitive information can be protected.</p>
+                <a href="lesson8.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 9 -->
+        <div class="lesson-card">
+            <div class="lesson-number">09</div>
+            <div class="lesson-info">
+                <h2>🚨 Incident Response</h2>
+                <p>Learn the basic process of identifying and responding to security incidents.</p>
+                <a href="lesson9.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+        <!-- LESSON 10 -->
+        <div class="lesson-card">
+            <div class="lesson-number">10</div>
+            <div class="lesson-info">
+                <h2>🎯 Cybersecurity Best Practices</h2>
+                <p>Learn practical security habits for everyday digital life.</p>
+                <a href="lesson10.html" class="start-btn">START LESSON →</a>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
