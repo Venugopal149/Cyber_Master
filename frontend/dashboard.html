@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master | Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- Mouse glow -->
+    <div class="cursor-glow"></div>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">CM</div>
+
+                <div>
+                    <h1>CYBER<span>MASTER</span></h1>
+                    <small>CYBER SECURITY LAB</small>
+                </div>
+            </div>
+
+            <div class="user-mini">
+                <div class="avatar">U</div>
+
+                <div>
+                    <strong id="sidebarUsername">Cyber User</strong>
+                    <span>Security Learner</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-title">MAIN</p>
+
+                <a href="dashboard.html" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="lessons.html" class="nav-item" data-page="lessons">
+                    <span class="nav-icon">▣</span>
+                    <span>Lessons</span>
+                    <b class="badge">10</b>
+                </a>
+
+                <a href="courses.html" class="nav-item" data-page="courses">
+                    <span class="nav-icon">◈</span>
+                    <span>Courses</span>
+                </a>
+
+                <a href="quiz.html" class="nav-item" data-page="quiz">
+                    <span class="nav-icon">?</span>
+                    <span>Quizzes</span>
+                </a>
+
+                <a href="challenges.html" class="nav-item" data-page="challenges">
+                    <span class="nav-icon">⚡</span>
+                    <span>Challenges</span>
+                </a>
+
+                <p class="nav-title">TRACK</p>
+
+                <a href="progress.html" class="nav-item" data-page="progress">
+                    <span class="nav-icon">◒</span>
+                    <span>Progress</span>
+                </a>
+
+                <a href="certificate.html" class="nav-item" data-page="certificate">
+                    <span class="nav-icon">★</span>
+                    <span>Certificates</span>
+                </a>
+
+                <a href="profile.html" class="nav-item" data-page="profile">
+                    <span class="nav-icon">●</span>
+                    <span>Profile</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <strong>System Online</strong>
+                        <small>All services operational</small>
+                    </div>
+                </div>
+
+                <button class="logout-btn" id="logoutBtn">
+                    <span>↪</span>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <span class="terminal-label">/root/cyber-master</span>
+                    <h2>Security Command Center</h2>
+                </div>
+
+                <div class="top-actions">
+
+                    <div class="live-indicator">
+                        <span></span>
+                        LIVE
+                    </div>
+
+                    <button class="icon-button" title="Notifications">
+                        🔔
+                        <i></i>
+                    </button>
+
+                    <div class="top-profile">
+                        <div class="top-avatar" id="topAvatar">U</div>
+
+                        <div>
+                            <strong id="topUsername">Cyber User</strong>
+                            <small>USER</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENT -->
+            <section class="content">
+
+                <!-- WELCOME -->
+                <div class="welcome">
+
+                    <div>
+                        <p class="eyebrow">WELCOME BACK, OPERATIVE</p>
+
+                        <h1>
+                            Ready to level up your
+                            <span>cyber skills?</span>
+                        </h1>
+
+                        <p class="welcome-text">
+                            Continue your cybersecurity training and strengthen
+                            your digital defense knowledge.
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration">
+                        <div class="shield-ring">
+                            <div class="shield">♢</div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card green">
+
+                        <div class="stat-top">
+                            <span class="stat-label">SECURITY SCORE</span>
+                            <span class="stat-icon">🛡</span>
+                        </div>
+
+                        <div class="stat-value">
+                            <strong id="securityScore">82</strong>
+                            <span>/100</span>
+                        </div>
+
+                        <div class="progress-line">
+                            <span style="width:82%"></span>
+                        </div>
+
+                        <small class="positive">▲ 8% from last week</small>
+
+                    </div>
+
+
+                    <div class="stat-card blue">
+
+                        <div class="stat-top">
+                            <span class="stat-label">LESSONS COMPLETED</span>
+                            <span class="stat-icon">📚</span>
+                        </div>
+
+                        <div class="stat-value">
+                            <strong id="lessonsCompleted">3</strong>
+                            <span>/10</span>
+                        </div>
+
+                        <div class="progress-line">
+                            <span style="width:30%"></span>
+                        </div>
+
+                        <small>7 lessons remaining</small>
+
+                    </div>
+
+
+                    <div class="stat-card purple">
+
+                        <div class="stat-top">
+                            <span class="stat-label">SIMULATIONS</span>
+                            <span class="stat-icon">⚡</span>
+                        </div>
+
+                        <div class="stat-value">
+                            <strong id="simulationsCompleted">4</strong>
+                            <span> completed</span>
+                        </div>
+
+                        <div class="mini-bars">
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </div>
+
+                        <small>Keep practicing</small>
+
+                    </div>
+
+
+                    <div class="stat-card orange">
+
+                        <div class="stat-top">
+                            <span class="stat-label">ACHIEVEMENTS</span>
+                            <span class="stat-icon">🏆</span>
+                        </div>
+
+                        <div class="stat-value">
+                            <strong id="achievements">7</strong>
+                        </div>
+
+                        <div class="achievement-row">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+
+                        <small>3 more to unlock</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAIN GRID -->
+                <div class="dashboard-grid">
+
+
+                    <!-- CONTINUE LEARNING -->
+                    <section class="panel learning-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="panel-kicker">TRAINING</span>
+                                <h3>Continue Learning</h3>
+                            </div>
+
+                            <a href="lessons.html">View all →</a>
+
+                        </div>
+
+
+                        <div class="lesson-feature">
+
+                            <div class="lesson-number">
+                                <span>03</span>
+                                <small>LESSON</small>
+                            </div>
+
+                            <div class="lesson-info">
+
+                                <div class="lesson-tag">
+                                    NETWORK SECURITY
+                                </div>
+
+                                <h4>Understanding Network Attacks</h4>
+
+                                <p>
+                                    Learn how common network attacks work
+                                    and how defenders detect them.
+                                </p>
+
+                                <div class="lesson-progress">
+
+                                    <div>
+                                        <span>Progress</span>
+                                        <strong>65%</strong>
+                                    </div>
+
+                                    <div class="progress-line">
+                                        <span style="width:65%"></span>
+                                    </div>
+
+                                </div>
+
+                                <button class="primary-btn" id="continueLesson">
+                                    Continue Lesson
+                                    <span>→</span>
+                                </button>
+
+                            </div>
+
+                            <div class="lesson-graphic">
+                                <div class="network-circle">
+                                    <span>⚡</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SECURITY SCORE -->
+                    <section class="panel score-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-kicker">YOUR STATUS</span>
+                                <h3>Security Level</h3>
+                            </div>
+                        </div>
+
+                        <div class="score-display">
+
+                            <div class="score-circle">
+                                <svg viewBox="0 0 120 120">
+
+                                    <circle
+                                        class="score-bg"
+                                        cx="60"
+                                        cy="60"
+                                        r="50">
+                                    </circle>
+
+                                    <circle
+                                        class="score-progress"
+                                        cx="60"
+                                        cy="60"
+                                        r="50">
+                                    </circle>
+
+                                </svg>
+
+                                <div class="score-number">
+                                    <strong>82</strong>
+                                    <span>/100</span>
+                                </div>
+
+                            </div>
+
+                            <div class="score-status">
+                                <span class="level-dot"></span>
+                                <strong>ADVANCED</strong>
+                            </div>
+
+                            <p>
+                                Your security knowledge is improving.
+                                Complete more simulations to reach expert level.
+                            </p>
+
+                        </div>
+
+                        <div class="score-breakdown">
+
+                            <div>
+                                <span>Knowledge</span>
+                                <strong>86%</strong>
+                            </div>
+
+                            <div>
+                                <span>Practical</span>
+                                <strong>78%</strong>
+                            </div>
+
+                            <div>
+                                <span>Awareness</span>
+                                <strong>84%</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SIMULATIONS -->
+                    <section class="panel simulation-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="panel-kicker">PRACTICE LAB</span>
+                                <h3>Interactive Simulations</h3>
+                            </div>
+
+                            <a href="challenges.html">Explore →</a>
+
+                        </div>
+
+
+                        <div class="simulation-grid">
+
+                            <button class="simulation-card phishing">
+
+                                <span class="simulation-icon">🎣</span>
+
+                                <div>
+                                    <strong>Phishing Detection</strong>
+                                    <small>Identify suspicious messages</small>
+                                </div>
+
+                                <span class="simulation-arrow">→</span>
+
+                            </button>
+
+
+                            <button class="simulation-card password">
+
+                                <span class="simulation-icon">🔐</span>
+
+                                <div>
+                                    <strong>Password Attack</strong>
+                                    <small>Defend a user account</small>
+                                </div>
+
+                                <span class="simulation-arrow">→</span>
+
+                            </button>
+
+
+                            <button class="simulation-card network">
+
+                                <span class="simulation-icon">🌐</span>
+
+                                <div>
+                                    <strong>Network Defense</strong>
+                                    <small>Detect suspicious traffic</small>
+                                </div>
+
+                                <span class="simulation-arrow">→</span>
+
+                            </button>
+
+
+                            <button class="simulation-card malware">
+
+                                <span class="simulation-icon">☣</span>
+
+                                <div>
+                                    <strong>Threat Analysis</strong>
+                                    <small>Analyze a security incident</small>
+                                </div>
+
+                                <span class="simulation-arrow">→</span>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ACTIVITY -->
+                    <section class="panel activity-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="panel-kicker">RECENT</span>
+                                <h3>Learning Activity</h3>
+                            </div>
+
+                            <a href="progress.html">History →</a>
+
+                        </div>
+
+
+                        <div class="activity-list">
+
+                            <div class="activity">
+
+                                <span class="activity-icon green-icon">
+                                    ✓
+                                </span>
+
+                                <div>
+                                    <strong>Lesson completed</strong>
+                                    <small>Cyber Threats & Attackers</small>
+                                </div>
+
+                                <time>Today</time>
+
+                            </div>
+
+
+                            <div class="activity">
+
+                                <span class="activity-icon blue-icon">
+                                    ⚡
+                                </span>
+
+                                <div>
+                                    <strong>Simulation completed</strong>
+                                    <small>Phishing Detection</small>
+                                </div>
+
+                                <time>Yesterday</time>
+
+                            </div>
+
+
+                            <div class="activity">
+
+                                <span class="activity-icon purple-icon">
+                                    ?
+                                </span>
+
+                                <div>
+                                    <strong>Quiz completed</strong>
+                                    <small>Network Security</small>
+                                </div>
+
+                                <time>2 days ago</time>
+
+                            </div>
+
+
+                            <div class="activity">
+
+                                <span class="activity-icon orange-icon">
+                                    ★
+                                </span>
+
+                                <div>
+                                    <strong>Achievement unlocked</strong>
+                                    <small>First Defender</small>
+                                </div>
+
+                                <time>3 days ago</time>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- QUICK ACCESS -->
+                <section class="quick-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="panel-kicker">QUICK ACCESS</span>
+                            <h3>Cyber Master Tools</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-grid">
+
+                        <a href="lessons.html" class="quick-card">
+                            <span>📚</span>
+                            <strong>Lessons</strong>
+                            <small>Learn cybersecurity</small>
+                        </a>
+
+                        <a href="quiz.html" class="quick-card">
+                            <span>🧠</span>
+                            <strong>Quiz Arena</strong>
+                            <small>Test your knowledge</small>
+                        </a>
+
+                        <a href="challenges.html" class="quick-card">
+                            <span>⚔️</span>
+                            <strong>Cyber Challenges</strong>
+                            <small>Put skills to the test</small>
+                        </a>
+
+                        <a href="certificate.html" class="quick-card">
+                            <span>🏆</span>
+                            <strong>Certificates</strong>
+                            <small>View achievements</small>
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <footer>
+                <span>CYBER MASTER</span>
+                <span>Cybersecurity Learning Platform</span>
+                <span>v1.0</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="../js/app.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>
