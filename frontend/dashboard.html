@@ -3,25 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>CyberMaster Dashboard</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 
 <style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
 :root{
-    --bg:#0a0e17;
-    --panel:#0f1524;
-    --panel2:#121a2c;
-    --border:#1e2740;
-    --text:#e8ecf5;
-    --muted:#7c88a6;
-    --cyan:#33c6ff;
-    --blue:#4d7dff;
-    --purple:#a06bff;
-    --green:#3ddc84;
-    --yellow:#ffc542;
-    --red:#ff5566;
-    --pink:#ff5fa8;
+    --bg:#080c14;
+    --panel:#0e1420;
+    --panel2:#121a2a;
+    --border:#1d2940;
+
+    --text:#edf3ff;
+    --muted:#7e8ba8;
+
+    --cyan:#35d4ff;
+    --blue:#557cff;
+    --purple:#a56cff;
+    --green:#39df86;
+    --yellow:#ffc94d;
+    --red:#ff596b;
+    --pink:#ff62ad;
 }
 
 *{
@@ -32,13 +40,29 @@
 
 body{
     min-height:100vh;
-    background:
-        radial-gradient(circle at 10% 0%,rgba(77,125,255,.12),transparent 35%),
-        radial-gradient(circle at 90% 0%,rgba(160,107,255,.10),transparent 35%),
-        var(--bg);
-    color:var(--text);
-    font-family:"Segoe UI",Arial,sans-serif;
     padding:14px;
+
+    font-family:
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        Arial,
+        sans-serif;
+
+    color:var(--text);
+
+    background:
+        radial-gradient(
+            900px 500px at 10% -10%,
+            rgba(85,124,255,.12),
+            transparent 60%
+        ),
+        radial-gradient(
+            800px 500px at 95% 0%,
+            rgba(165,108,255,.10),
+            transparent 60%
+        ),
+        var(--bg);
 }
 
 button,
@@ -46,1095 +70,2655 @@ input{
     font-family:inherit;
 }
 
+
+/* =========================================================
+   MAIN APP
+========================================================= */
+
 .app{
-    max-width:1620px;
+
+    max-width:1650px;
     margin:auto;
+
     display:grid;
-    grid-template-columns:260px minmax(0,1fr) 300px;
-    grid-template-rows:64px auto;
+
+    grid-template-columns:
+        235px
+        minmax(0,1fr)
+        285px;
+
+    grid-template-rows:
+        70px
+        auto;
+
     gap:14px;
 }
 
-/* TOP BAR */
+
+/* =========================================================
+   TOP BAR
+========================================================= */
 
 .topbar{
-    grid-column:1/4;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:14px;
+
+    grid-column:1 / 4;
+
     display:flex;
     align-items:center;
-    gap:14px;
-    padding:0 16px;
+
+    gap:12px;
+
+    padding:0 15px;
+
+    background:rgba(14,20,32,.94);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:15px;
+
+    backdrop-filter:blur(10px);
 }
 
-.brand{
+
+/* LOGO */
+
+.logo{
+
     display:flex;
     align-items:center;
+
     gap:10px;
-    min-width:220px;
+
+    min-width:225px;
 }
 
-.brand-icon{
-    width:42px;
-    height:42px;
+.logo-mark{
+
+    width:44px;
+    height:44px;
+
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:10px;
-    background:linear-gradient(145deg,var(--blue),var(--purple));
-    font-size:21px;
-    box-shadow:0 0 20px rgba(77,125,255,.4);
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--cyan),
+            var(--blue),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 0 22px rgba(53,212,255,.30);
+
+    font-size:22px;
 }
 
-.brand-name{
+.logo-title{
+
     font-size:19px;
+
     font-weight:900;
+
+    letter-spacing:1px;
 }
 
-.brand-name span{
+.logo-title span{
     color:var(--cyan);
 }
 
-.tagline{
+.logo-sub{
+
+    margin-top:2px;
+
+    font-size:9px;
+
     color:var(--muted);
-    font-size:10px;
+
+    letter-spacing:.8px;
 }
 
-.hamburger,
-.icon-btn{
-    width:38px;
-    height:38px;
-    flex-shrink:0;
-    border-radius:9px;
-    background:var(--panel2);
-    border:1px solid var(--border);
-    color:var(--muted);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-}
 
-.hamburger:hover,
-.icon-btn:hover{
-    color:white;
-    border-color:var(--cyan);
-    box-shadow:0 0 12px rgba(51,198,255,.2);
-}
+/* SEARCH */
 
 .search{
+
     flex:1;
+
     height:40px;
+
     display:flex;
     align-items:center;
-    gap:10px;
-    padding:0 14px;
-    border-radius:10px;
+
+    gap:9px;
+
+    padding:
+        0 13px;
+
     background:var(--panel2);
-    border:1px solid var(--border);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:10px;
+
     color:var(--muted);
 }
 
 .search input{
+
     width:100%;
+
     border:0;
     outline:0;
-    background:none;
+
+    background:transparent;
+
     color:white;
+
+    font-size:12px;
 }
 
+
+/* STATUS */
+
 .status{
-    padding:7px 13px;
+
+    min-width:105px;
+
+    padding:
+        7px 11px;
+
+    border:
+        1px solid var(--border);
+
     background:var(--panel2);
-    border:1px solid var(--border);
-    border-radius:10px;
-    white-space:nowrap;
+
+    border-radius:9px;
 }
 
 .status small{
+
     display:block;
+
+    font-size:7px;
+
     color:var(--muted);
-    font-size:8px;
+
+    letter-spacing:.7px;
 }
 
 .status b{
-    font-size:11px;
+
+    display:block;
+
+    margin-top:2px;
+
+    font-size:10px;
 }
 
-.secure b{
+.status.secure b{
     color:var(--green);
 }
 
-.lowrisk b{
+.status.risk b{
     color:var(--yellow);
 }
 
-.badge{
-    position:absolute;
-    margin-left:22px;
-    margin-top:-28px;
-    background:var(--red);
-    color:white;
-    border-radius:10px;
-    font-size:9px;
-    padding:2px 5px;
-}
 
-/* SIDEBAR */
+/* ICON BUTTON */
 
-.sidebar{
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:15px;
-    display:flex;
-    flex-direction:column;
-    min-height:calc(100vh - 92px);
-}
+.icon-btn{
 
-.sidebar-title{
-    color:var(--cyan);
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:1.5px;
-    margin-bottom:12px;
-}
+    position:relative;
 
-.modules{
-    overflow:auto;
-    flex:1;
-}
+    width:38px;
+    height:38px;
 
-.module{
     display:flex;
     align-items:center;
-    gap:9px;
-    padding:9px;
-    margin-bottom:3px;
-    border:1px solid transparent;
-    border-radius:8px;
-    color:#c3cbe0;
-    font-size:12px;
+    justify-content:center;
+
+    border-radius:9px;
+
+    border:
+        1px solid var(--border);
+
+    background:var(--panel2);
+
+    color:var(--muted);
+
     cursor:pointer;
+
+    transition:.2s;
 }
 
-.module:hover,
-.module.active{
-    background:rgba(51,198,255,.1);
-    border-color:rgba(51,198,255,.3);
+.icon-btn:hover{
+
+    color:white;
+
+    border-color:var(--cyan);
+
+    box-shadow:
+        0 0 15px
+        rgba(53,212,255,.18);
+}
+
+.notification{
+
+    position:absolute;
+
+    top:-5px;
+    right:-4px;
+
+    padding:
+        2px 5px;
+
+    border-radius:8px;
+
+    background:var(--red);
+
+    color:white;
+
+    font-size:8px;
+    font-weight:800;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    min-height:
+        calc(100vh - 98px);
+
+    padding:16px;
+
+    background:var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:14px;
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+
+/* NAVIGATION TITLE */
+
+.nav-title{
+
+    color:var(--cyan);
+
+    font-size:10px;
+
+    font-weight:900;
+
+    letter-spacing:1.5px;
+
+    margin:
+        2px 4px
+        12px;
+}
+
+
+/* NAV ITEM */
+
+.nav-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:11px;
+
+    padding:
+        11px 10px;
+
+    margin-bottom:4px;
+
+    border-radius:9px;
+
+    border:
+        1px solid transparent;
+
+    color:#bfc9df;
+
+    font-size:12px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.nav-item:hover{
+
+    background:var(--panel2);
+
     color:white;
 }
 
-.module-num{
-    color:var(--muted);
-    width:18px;
+.nav-item.active{
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(53,212,255,.13),
+            rgba(85,124,255,.06)
+        );
+
+    border-color:
+        rgba(53,212,255,.32);
+
+    color:white;
+
+    box-shadow:
+        inset 3px 0 0 var(--cyan);
 }
 
-.module-icon{
-    width:20px;
-}
+.nav-icon{
 
-.star{
-    margin-left:auto;
-    color:var(--yellow);
-}
+    width:22px;
 
-.view-all{
-    margin-top:10px;
-    padding:10px;
-    border-radius:9px;
-    border:1px solid rgba(51,198,255,.3);
-    background:rgba(51,198,255,.08);
-    color:var(--cyan);
     text-align:center;
-    font-size:11px;
-    font-weight:700;
-    cursor:pointer;
+
+    font-size:15px;
 }
+
+
+/* DIVIDER */
+
+.nav-divider{
+
+    height:1px;
+
+    background:var(--border);
+
+    margin:
+        10px 0;
+}
+
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer{
+
+    margin-top:auto;
+
+    padding-top:12px;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+/* TERMINAL */
 
 .terminal{
+
     margin-top:12px;
-    padding:12px;
+
+    padding:11px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:9px;
+
     background:#050810;
-    border:1px solid var(--border);
-    border-radius:10px;
-    color:#5ee88f;
-    font:10px Consolas,monospace;
-    line-height:1.8;
+
+    color:#5ee890;
+
+    font:
+        9px/1.8
+        Consolas,
+        monospace;
 }
 
 .terminal-title{
+
     color:var(--cyan);
-    margin-bottom:5px;
+
+    font-family:"Segoe UI",Arial;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    margin-bottom:4px;
 }
 
-/* MAIN */
+
+/* =========================================================
+   MAIN
+========================================================= */
 
 .main{
+
     min-width:0;
+
     display:flex;
+
     flex-direction:column;
+
     gap:14px;
 }
 
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
 .stat-row{
+
     display:grid;
-    grid-template-columns:repeat(6,1fr);
+
+    grid-template-columns:
+        repeat(6,1fr);
+
     gap:10px;
 }
 
 .card{
+
     background:var(--panel);
-    border:1px solid var(--border);
+
+    border:
+        1px solid var(--border);
+
     border-radius:12px;
 }
 
 .stat{
-    padding:13px;
+
+    padding:12px;
+
+    transition:.2s;
+}
+
+.stat:hover{
+
+    transform:translateY(-2px);
+
+    border-color:
+        rgba(53,212,255,.3);
 }
 
 .stat-icon{
-    width:31px;
-    height:31px;
-    border-radius:8px;
+
+    width:29px;
+    height:29px;
+
     display:flex;
     align-items:center;
     justify-content:center;
-    margin-bottom:8px;
+
+    border-radius:8px;
+
+    margin-bottom:7px;
 }
 
-.blue{background:rgba(77,125,255,.15);color:var(--blue)}
-.green{background:rgba(61,220,132,.15);color:var(--green)}
-.yellow{background:rgba(255,197,66,.15);color:var(--yellow)}
-.purple{background:rgba(160,107,255,.15);color:var(--purple)}
-.red{background:rgba(255,85,102,.15);color:var(--red)}
-.cyan{background:rgba(51,198,255,.15);color:var(--cyan)}
-.pink{background:rgba(255,95,168,.15);color:var(--pink)}
+.blue{
+    background:rgba(85,124,255,.14);
+    color:var(--blue);
+}
+
+.green{
+    background:rgba(57,223,134,.14);
+    color:var(--green);
+}
+
+.yellow{
+    background:rgba(255,201,77,.14);
+    color:var(--yellow);
+}
+
+.purple{
+    background:rgba(165,108,255,.14);
+    color:var(--purple);
+}
+
+.red{
+    background:rgba(255,89,107,.14);
+    color:var(--red);
+}
+
+.cyan{
+    background:rgba(53,212,255,.14);
+    color:var(--cyan);
+}
+
+.pink{
+    background:rgba(255,98,173,.14);
+    color:var(--pink);
+}
 
 .stat-label{
-    font-size:8px;
+
     color:var(--muted);
+
+    font-size:8px;
+
     font-weight:800;
+
+    letter-spacing:.6px;
 }
 
 .stat-value{
-    font-size:21px;
+
+    margin:
+        4px 0;
+
+    font-size:19px;
+
     font-weight:900;
-    margin:5px 0;
 }
 
 .stat-sub{
+
     color:var(--muted);
-    font-size:9px;
+
+    font-size:8px;
 }
 
-/* HERO */
+
+/* =========================================================
+   HERO
+========================================================= */
 
 .hero{
-    min-height:230px;
-    padding:30px 35px;
-    border-radius:16px;
-    border:1px solid var(--border);
-    background:
-        radial-gradient(circle at 80% 50%,rgba(77,125,255,.2),transparent 40%),
-        linear-gradient(135deg,#0d1428,#0a0e1c);
+
+    min-height:215px;
+
+    padding:
+        30px 34px;
+
     display:flex;
+
     align-items:center;
+
     justify-content:space-between;
+
     overflow:hidden;
+
+    border-radius:16px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(85,124,255,.20),
+            transparent 38%
+        ),
+
+        linear-gradient(
+            135deg,
+            #0d1528,
+            #090e18
+        );
 }
 
 .hero-eyebrow{
-    color:#9fb0d8;
-    font-size:11px;
-    letter-spacing:3px;
+
+    color:#9eadd0;
+
+    font-size:10px;
+
     font-weight:800;
+
+    letter-spacing:3px;
 }
 
 .hero h1{
-    margin:5px 0 8px;
+
+    margin:
+        5px 0 8px;
+
     font-size:38px;
-    background:linear-gradient(90deg,#3fd3ff,#6f8bff,#b06bff);
+
+    font-weight:950;
+
+    letter-spacing:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #35d4ff,
+            #6d8cff,
+            #b06cff
+        );
+
     -webkit-background-clip:text;
+
     color:transparent;
 }
 
 .hero h3{
-    font-size:15px;
+
+    font-size:14px;
+
+    color:#e0e7f7;
 }
 
 .hero p{
+
+    margin:
+        9px 0 17px;
+
     color:var(--muted);
-    font-size:12px;
-    line-height:1.5;
-    margin:10px 0 18px;
-}
 
-.hero button{
-    border:0;
-    padding:12px 20px;
-    border-radius:9px;
-    background:linear-gradient(90deg,var(--cyan),var(--blue));
-    font-weight:900;
-    cursor:pointer;
-}
-
-.shield{
-    width:210px;
-    height:210px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border:1px solid rgba(51,198,255,.3);
-    border-radius:50%;
-    font-size:85px;
-    box-shadow:
-        0 0 30px rgba(51,198,255,.2),
-        inset 0 0 30px rgba(51,198,255,.08);
-}
-
-/* POPULAR */
-
-.section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.section-title{
-    font-weight:800;
-    font-size:14px;
-}
-
-.section-link{
-    color:var(--cyan);
     font-size:11px;
+
+    line-height:1.5;
 }
 
-.module-grid{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:10px;
-}
+.hero-btn{
 
-.mcard{
-    padding:14px;
-    min-height:150px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:12px;
+    border:0;
+
+    padding:
+        11px 18px;
+
+    border-radius:8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--blue)
+        );
+
+    color:#04101b;
+
+    font-weight:900;
+
+    font-size:11px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 22px
+        rgba(53,212,255,.20);
+
     transition:.2s;
 }
 
-.mcard:hover{
-    transform:translateY(-3px);
-    border-color:var(--cyan);
-    box-shadow:0 0 20px rgba(51,198,255,.12);
+.hero-btn:hover{
+
+    transform:
+        translateY(-2px)
+        scale(1.02);
 }
 
-.micon{
-    width:34px;
-    height:34px;
-    border-radius:9px;
+
+/* HERO SHIELD */
+
+.hero-shield{
+
+    width:185px;
+    height:185px;
+
     display:flex;
     align-items:center;
     justify-content:center;
-    margin-bottom:9px;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(53,212,255,.25);
+
+    box-shadow:
+        0 0 35px
+        rgba(53,212,255,.12),
+
+        inset 0 0 35px
+        rgba(53,212,255,.07);
+
+    font-size:75px;
+
+    animation:
+        floatShield 4s ease-in-out infinite;
 }
 
-.mcard h4{
-    font-size:12px;
+@keyframes floatShield{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-7px);
+    }
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    font-size:13px;
+
+    font-weight:900;
+
+    letter-spacing:.8px;
+}
+
+.section-title span{
+
+    color:var(--cyan);
+
+    font-size:9px;
+
+    font-weight:700;
+
+    letter-spacing:0;
+}
+
+
+/* =========================================================
+   LEARNING HUB CARDS
+========================================================= */
+
+.feature-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:10px;
+}
+
+.feature-card{
+
+    position:relative;
+
+    min-height:145px;
+
+    padding:16px;
+
+    overflow:hidden;
+
+    background:var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:13px;
+
+    cursor:pointer;
+
+    transition:
+        .25s ease;
+}
+
+.feature-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    right:-35px;
+    bottom:-40px;
+
+    border-radius:50%;
+
+    background:
+        rgba(53,212,255,.05);
+}
+
+.feature-card:hover{
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(53,212,255,.45);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.25);
+}
+
+.feature-icon{
+
+    width:40px;
+    height:40px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+
+    font-size:19px;
+
+    margin-bottom:11px;
+}
+
+.feature-card h3{
+
+    font-size:13px;
+
     margin-bottom:6px;
 }
 
-.mcard p{
+.feature-card p{
+
     color:var(--muted);
-    font-size:10px;
-    line-height:1.45;
-    min-height:43px;
+
+    font-size:9.5px;
+
+    line-height:1.5;
+
+    max-width:230px;
 }
 
-.launch{
-    display:inline-block;
-    margin-top:10px;
-    padding:6px 10px;
-    border-radius:7px;
-    border:1px solid currentColor;
-    font-size:10px;
-    font-weight:800;
+.feature-open{
+
+    position:absolute;
+
+    bottom:13px;
+    right:15px;
+
+    color:var(--cyan);
+
+    font-size:9px;
+
+    font-weight:900;
+}
+
+
+/* =========================================================
+   MODULES
+========================================================= */
+
+.module-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:9px;
+}
+
+.module-card{
+
+    min-height:130px;
+
+    padding:13px;
+
+    background:var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:11px;
+
+    transition:.22s;
+
     cursor:pointer;
 }
 
-/* BOTTOM */
+.module-card:hover{
+
+    transform:
+        translateY(-3px);
+
+    border-color:
+        rgba(53,212,255,.4);
+
+    box-shadow:
+        0 8px 22px
+        rgba(0,0,0,.25);
+}
+
+.module-icon{
+
+    width:32px;
+    height:32px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:8px;
+
+    margin-bottom:8px;
+
+    font-size:15px;
+}
+
+.module-number{
+
+    color:var(--muted);
+
+    font-size:7px;
+
+    margin-bottom:3px;
+}
+
+.module-card h4{
+
+    font-size:11px;
+
+    margin-bottom:5px;
+}
+
+.module-card p{
+
+    color:var(--muted);
+
+    font-size:8.5px;
+
+    line-height:1.4;
+
+    min-height:25px;
+}
+
+.module-launch{
+
+    margin-top:7px;
+
+    display:inline-block;
+
+    color:var(--cyan);
+
+    font-size:8.5px;
+
+    font-weight:800;
+}
+
+
+/* =========================================================
+   BOTTOM PANELS
+========================================================= */
 
 .bottom{
+
     display:grid;
-    grid-template-columns:1.1fr 1.4fr 1.1fr 1fr;
-    gap:12px;
+
+    grid-template-columns:
+        1.05fr
+        1.3fr
+        1fr
+        .9fr;
+
+    gap:10px;
 }
 
 .panel{
-    padding:15px;
+
+    padding:14px;
+
     background:var(--panel);
-    border:1px solid var(--border);
+
+    border:
+        1px solid var(--border);
+
     border-radius:13px;
 }
 
 .panel-title{
-    font-size:11px;
-    font-weight:800;
+
     margin-bottom:12px;
+
+    font-size:10px;
+
+    font-weight:900;
+
     letter-spacing:.7px;
 }
 
+
+/* SECURITY SCORE */
+
 .score{
+
     display:flex;
+
     align-items:center;
-    gap:15px;
+
+    gap:13px;
 }
 
 .score-circle{
-    width:88px;
-    height:88px;
+
+    width:82px;
+    height:82px;
+
     flex-shrink:0;
-    border-radius:50%;
-    background:conic-gradient(var(--green) 87%,#182036 0);
+
     display:flex;
     align-items:center;
     justify-content:center;
+
+    border-radius:50%;
+
+    background:
+        conic-gradient(
+            var(--green) 87%,
+            #182136 0
+        );
 }
 
 .score-inner{
-    width:68px;
-    height:68px;
-    border-radius:50%;
-    background:var(--panel);
+
+    width:63px;
+    height:63px;
+
     display:flex;
     align-items:center;
     justify-content:center;
+
     flex-direction:column;
+
+    border-radius:50%;
+
+    background:var(--panel);
 }
 
 .score-inner b{
+
     color:var(--green);
-    font-size:22px;
+
+    font-size:21px;
 }
 
 .score-inner small{
+
     color:var(--muted);
+
+    font-size:8px;
 }
 
 .score-info h4{
+
     color:var(--green);
-    font-size:12px;
+
+    font-size:11px;
 }
 
 .score-info p{
+
     color:var(--muted);
-    font-size:9px;
+
+    font-size:8.5px;
+
     line-height:1.5;
-    margin-top:6px;
+
+    margin-top:5px;
 }
 
+
+/* TIPS */
+
 .tips{
+
     list-style:none;
-    color:#c9d1e8;
-    font-size:10px;
+
+    color:#c9d2e6;
+
+    font-size:9px;
+
     line-height:2;
 }
 
 .tips li::before{
+
     content:"✔";
+
     color:var(--green);
-    margin-right:7px;
+
+    margin-right:6px;
 }
 
+
+/* QUOTE */
+
 .quote{
-    font-size:14px;
+
+    color:#edf3ff;
+
+    font-size:13px;
+
+    font-weight:800;
+
     line-height:1.5;
-    font-weight:700;
 }
 
 .quote-author{
-    margin-top:12px;
+
     color:var(--muted);
-    font-size:10px;
+
+    font-size:9px;
+
+    margin-top:10px;
 }
 
-/* RIGHT */
+
+/* =========================================================
+   RIGHT COLUMN
+========================================================= */
 
 .right{
+
     display:flex;
+
     flex-direction:column;
+
     gap:14px;
 }
 
+
+/* SYSTEM MONITOR */
+
 .sys-item{
-    margin-bottom:13px;
+
+    margin-bottom:12px;
 }
 
 .sys-top{
+
     display:flex;
+
     justify-content:space-between;
-    font-size:10px;
-    margin-bottom:4px;
-}
 
-.progress{
-    height:5px;
-    background:#182036;
-    border-radius:5px;
-    overflow:hidden;
-}
+    font-size:9px;
 
-.progress span{
-    display:block;
-    height:100%;
-    border-radius:5px;
-}
-
-.quick{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:8px;
-}
-
-.quick-item{
-    text-align:center;
-    color:#c9d1e8;
-    font-size:8px;
-}
-
-.quick-icon{
-    height:40px;
-    border-radius:9px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:16px;
     margin-bottom:5px;
 }
 
-.activity{
+.progress{
+
+    height:5px;
+
+    overflow:hidden;
+
+    border-radius:5px;
+
+    background:#182136;
+}
+
+.progress span{
+
+    display:block;
+
+    height:100%;
+
+    border-radius:5px;
+}
+
+
+/* QUICK ACTIONS */
+
+.quick-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:9px;
+}
+
+.quick-item{
+
+    text-align:center;
+
+    color:#cbd4e8;
+
+    font-size:7.5px;
+
+    cursor:pointer;
+}
+
+.quick-icon{
+
+    height:38px;
+
     display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:9px;
+
+    margin-bottom:5px;
+
+    font-size:15px;
+
+    transition:.2s;
+}
+
+.quick-item:hover .quick-icon{
+
+    transform:
+        translateY(-3px);
+
+    border:
+        1px solid
+        rgba(53,212,255,.4);
+}
+
+
+/* ACTIVITY */
+
+.activity{
+
+    display:flex;
+
     flex-direction:column;
-    gap:11px;
+
+    gap:10px;
 }
 
 .activity-item{
+
     display:flex;
+
     gap:8px;
-    font-size:10px;
+
+    font-size:9px;
 }
 
-.dot{
-    width:8px;
-    height:8px;
-    margin-top:3px;
-    border-radius:50%;
+.activity-dot{
+
+    width:7px;
+    height:7px;
+
     flex-shrink:0;
+
+    margin-top:3px;
+
+    border-radius:50%;
 }
 
 .activity-item span{
+
     display:block;
-    color:var(--muted);
-    font-size:9px;
+
     margin-top:2px;
+
+    color:var(--muted);
+
+    font-size:8px;
 }
+
+
+/* THREAT MAP */
 
 .threat-map{
-    height:120px;
+
     position:relative;
+
+    height:115px;
+
     overflow:hidden;
+
     border-radius:9px;
-    background:#070b16;
-    border:1px solid var(--border);
+
+    border:
+        1px solid var(--border);
+
+    background:#060a13;
 }
 
-.map-grid{
+.map-dots{
+
     position:absolute;
+
     inset:0;
+
     background:
-        radial-gradient(circle at 25% 40%,var(--red) 0 3px,transparent 4px),
-        radial-gradient(circle at 52% 55%,var(--red) 0 3px,transparent 4px),
-        radial-gradient(circle at 75% 35%,var(--red) 0 3px,transparent 4px),
-        radial-gradient(circle at 82% 70%,var(--red) 0 3px,transparent 4px);
+
+        radial-gradient(
+            circle at 18% 40%,
+            var(--red) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 42% 62%,
+            var(--red) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 65% 35%,
+            var(--red) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 80% 68%,
+            var(--red) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 35% 25%,
+            var(--yellow) 0 2px,
+            transparent 3px
+        );
 }
 
 .map-lines{
+
     position:absolute;
-    inset:20px;
-    border-top:1px solid #1c2740;
-    border-bottom:1px solid #1c2740;
+
+    inset:15px;
+
+    border-top:
+        1px solid #1a2942;
+
+    border-bottom:
+        1px solid #1a2942;
+
     transform:rotate(-8deg);
 }
 
 .live{
-    color:var(--red);
-    font-size:9px;
+
     float:right;
+
+    color:var(--red);
+
+    font-size:8px;
 }
 
 .attack{
+
     display:flex;
+
     align-items:center;
-    gap:8px;
-    margin-top:9px;
+
+    gap:7px;
+
+    margin-top:8px;
+
     color:var(--muted);
-    font-size:9px;
+
+    font-size:8px;
 }
 
 .attack-bars{
-    display:flex;
-    gap:2px;
+
     flex:1;
+
+    display:flex;
+
+    gap:2px;
 }
 
 .attack-bars i{
-    height:8px;
+
+    height:7px;
+
     flex:1;
-    background:var(--red);
+
     border-radius:2px;
+
+    background:var(--red);
 }
 
-/* RESPONSIVE */
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
 
 @media(max-width:1400px){
+
     .app{
-        grid-template-columns:230px 1fr 270px;
-    }
 
-    .module-grid{
-        grid-template-columns:repeat(4,1fr);
-    }
-
-    .bottom{
-        grid-template-columns:1fr 1fr;
+        grid-template-columns:
+            215px
+            minmax(0,1fr)
+            260px;
     }
 
     .stat-row{
-        grid-template-columns:repeat(3,1fr);
+
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .module-grid{
+
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .bottom{
+
+        grid-template-columns:
+            1fr 1fr;
     }
 }
 
-@media(max-width:1000px){
+
+@media(max-width:1050px){
+
     .app{
+
         display:block;
     }
 
     .topbar{
+
         margin-bottom:14px;
-    }
 
-    .sidebar,
-    .right{
-        margin-bottom:14px;
-    }
-
-    .sidebar{
-        min-height:auto;
-    }
-
-    .modules{
-        max-height:300px;
-    }
-
-    .main{
-        margin-bottom:14px;
-    }
-}
-
-@media(max-width:650px){
-    body{
-        padding:6px;
-    }
-
-    .topbar{
         flex-wrap:wrap;
+
         height:auto;
+
         padding:10px;
     }
 
-    .brand{
+    .logo{
+
         min-width:auto;
     }
 
     .status{
+
         display:none;
+    }
+
+    .sidebar{
+
+        min-height:auto;
+
+        margin-bottom:14px;
+    }
+
+    .right{
+
+        margin-top:14px;
+    }
+
+    .main{
+
+        margin-bottom:14px;
+    }
+}
+
+
+@media(max-width:650px){
+
+    body{
+
+        padding:6px;
+    }
+
+    .search{
+
+        order:3;
+
+        flex-basis:100%;
     }
 
     .stat-row,
+    .feature-grid,
     .module-grid,
     .bottom{
-        grid-template-columns:1fr;
+
+        grid-template-columns:
+            1fr;
     }
 
     .hero{
-        padding:25px;
+
+        padding:24px;
     }
 
-    .shield{
+    .hero-shield{
+
         display:none;
     }
 }
+
 </style>
 </head>
+
 
 <body>
 
 <div class="app">
 
-<!-- TOP BAR -->
+
+<!-- =====================================================
+     TOP BAR
+===================================================== -->
+
 <header class="topbar">
 
-    <div class="hamburger">☰</div>
+    <div class="logo">
 
-    <div class="brand">
-        <div class="brand-icon">🛡️</div>
-        <div>
-            <div class="brand-name">CYBER<span>MASTER</span></div>
-            <div class="tagline">Cybersecurity • Learning • Analysis • Toolkit</div>
+        <div class="logo-mark">
+            🛡️
         </div>
+
+        <div>
+
+            <div class="logo-title">
+                CYBER<span>MASTER</span>
+            </div>
+
+            <div class="logo-sub">
+                CYBERSECURITY LEARNING PLATFORM
+            </div>
+
+        </div>
+
     </div>
+
 
     <div class="search">
+
         🔍
-        <input id="searchInput" placeholder="Search modules, tools or threats...">
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search modules, tools or threats..."
+        >
+
     </div>
+
 
     <div class="status secure">
-        🟢
+
         <small>SYSTEM STATUS</small>
-        <b>SECURE</b>
+
+        <b>● SECURE</b>
+
     </div>
 
-    <div class="status lowrisk">
-        📶
+
+    <div class="status risk">
+
         <small>THREAT LEVEL</small>
+
         <b>LOW RISK</b>
+
     </div>
+
 
     <div class="icon-btn">
+
         🔔
-        <span class="badge">3</span>
+
+        <span class="notification">
+            3
+        </span>
+
     </div>
 
-    <div class="icon-btn">⚙️</div>
+
+    <div class="icon-btn">
+        ⚙️
+    </div>
 
 </header>
 
 
-<!-- SIDEBAR -->
+<!-- =====================================================
+     LEFT NAVIGATION
+===================================================== -->
+
 <aside class="sidebar">
 
-    <div class="sidebar-title">MODULES (30)</div>
+    <div class="nav-title">
+        MAIN NAVIGATION
+    </div>
 
-    <div class="modules" id="moduleList"></div>
 
-    <div class="view-all">VIEW ALL MODULES →</div>
+    <div class="nav-item active"
+         onclick="selectNavigation(this,'Dashboard')">
 
-    <div class="terminal">
-        <div class="terminal-title">TERMINAL</div>
-        &gt; System initialized...<br>
-        &gt; Loading modules...<br>
-        &gt; CyberMaster v1.0<br>
-        &gt; All modules ready<br>
-        &gt; Secure session started<br>
-        &gt; User: Admin
+        <span class="nav-icon">🏠</span>
+
+        <span>Dashboard</span>
+
+    </div>
+
+
+    <div class="nav-item"
+         onclick="selectNavigation(this,'Lessons')">
+
+        <span class="nav-icon">📚</span>
+
+        <span>Lessons</span>
+
+    </div>
+
+
+    <div class="nav-item"
+         onclick="selectNavigation(this,'Simulations')">
+
+        <span class="nav-icon">🎮</span>
+
+        <span>Simulations</span>
+
+    </div>
+
+
+    <div class="nav-item"
+         onclick="selectNavigation(this,'Modules')">
+
+        <span class="nav-icon">🧰</span>
+
+        <span>Modules</span>
+
+    </div>
+
+
+    <div class="nav-item"
+         onclick="selectNavigation(this,'Quizzes')">
+
+        <span class="nav-icon">📝</span>
+
+        <span>Quizzes</span>
+
+    </div>
+
+
+    <div class="nav-item"
+         onclick="selectNavigation(this,'Progress')">
+
+        <span class="nav-icon">📊</span>
+
+        <span>Progress</span>
+
+    </div>
+
+
+    <div class="nav-divider"></div>
+
+
+    <div class="nav-item"
+         onclick="selectNavigation(this,'Reports')">
+
+        <span class="nav-icon">📄</span>
+
+        <span>Reports</span>
+
+    </div>
+
+
+    <div class="nav-item"
+         onclick="selectNavigation(this,'Certificates')">
+
+        <span class="nav-icon">🏆</span>
+
+        <span>Certificates</span>
+
+    </div>
+
+
+    <div class="sidebar-footer">
+
+        <div class="nav-item">
+
+            <span class="nav-icon">⚙️</span>
+
+            <span>Settings</span>
+
+        </div>
+
+
+        <div class="nav-item">
+
+            <span class="nav-icon">🚪</span>
+
+            <span>Logout</span>
+
+        </div>
+
+
+        <div class="terminal">
+
+            <div class="terminal-title">
+                ● CYBERMASTER TERMINAL
+            </div>
+
+            &gt; System initialized...<br>
+            &gt; Loading platform...<br>
+            &gt; 30 modules ready<br>
+            &gt; Secure session started<br>
+            &gt; User: Admin
+
+        </div>
+
     </div>
 
 </aside>
 
 
-<!-- MAIN -->
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
 <main class="main">
 
-    <div class="stat-row" id="stats"></div>
+
+<!-- STATISTICS -->
+
+<div class="stat-row">
 
 
-    <!-- HERO -->
-    <section class="hero">
+    <div class="card stat">
 
-        <div>
-            <div class="hero-eyebrow">WELCOME TO</div>
-
-            <h1>CYBERMASTER</h1>
-
-            <h3>Your All-in-One Cybersecurity Laboratory</h3>
-
-            <p>
-                Learn. Experiment. Analyze. Protect.<br>
-                Explore 30+ powerful modules and strengthen your cybersecurity skills.
-            </p>
-
-            <button onclick="showModules()">
-                EXPLORE MODULES →
-            </button>
+        <div class="stat-icon blue">
+            🧰
         </div>
 
-        <div class="shield">🛡️</div>
-
-    </section>
-
-
-    <!-- POPULAR -->
-    <div class="section-head">
-        <div class="section-title">POPULAR MODULES</div>
-        <div class="section-link">VIEW ALL</div>
-    </div>
-
-    <div class="module-grid" id="popular"></div>
-
-
-    <!-- BOTTOM -->
-    <div class="bottom">
-
-        <div class="panel">
-
-            <div class="panel-title">⚡ SECURITY SCORE</div>
-
-            <div class="score">
-
-                <div class="score-circle">
-                    <div class="score-inner">
-                        <b>87</b>
-                        <small>/100</small>
-                    </div>
-                </div>
-
-                <div class="score-info">
-                    <h4>Good Security Posture</h4>
-                    <p>
-                        Keep it up! Continue following
-                        best security practices.
-                    </p>
-                </div>
-
-            </div>
-
+        <div class="stat-label">
+            TOTAL MODULES
         </div>
 
-
-        <div class="panel">
-
-            <div class="panel-title">🛡️ SECURITY TIPS</div>
-
-            <ul class="tips">
-                <li>Use strong and unique passwords</li>
-                <li>Enable multi-factor authentication</li>
-                <li>Keep your software updated</li>
-                <li>Regularly backup important data</li>
-                <li>Be aware of phishing attacks</li>
-            </ul>
-
+        <div class="stat-value">
+            30
         </div>
 
-
-        <div class="panel">
-
-            <div class="panel-title">📊 TOP ALGORITHMS USED</div>
-
-            <canvas id="algoChart"></canvas>
-
-        </div> 
-        
-        <div class="panel">
-
-            <div class="panel-title">💬 CYBER QUOTE</div>
-
-            <div class="quote">
-                "Security is not a product,
-                but a process."
-            </div>
-
-            <div class="quote-author">
-                — Bruce Schneier
-            </div>
-
+        <div class="stat-sub">
+            All Systems Ready
         </div>
 
     </div>
+
+
+    <div class="card stat">
+
+        <div class="stat-icon purple">
+            📚
+        </div>
+
+        <div class="stat-label">
+            LESSONS
+        </div>
+
+        <div class="stat-value">
+            10
+        </div>
+
+        <div class="stat-sub">
+            Cybersecurity Topics
+        </div>
+
+    </div>
+
+
+    <div class="card stat">
+
+        <div class="stat-icon green">
+            🎮
+        </div>
+
+        <div class="stat-label">
+            SIMULATIONS
+        </div>
+
+        <div class="stat-value">
+            10
+        </div>
+
+        <div class="stat-sub">
+            Interactive Practice
+        </div>
+
+    </div>
+
+
+    <div class="card stat">
+
+        <div class="stat-icon yellow">
+            📝
+        </div>
+
+        <div class="stat-label">
+            QUIZ SCORE
+        </div>
+
+        <div class="stat-value">
+            86%
+        </div>
+
+        <div class="stat-sub">
+            Current Average
+        </div>
+
+    </div>
+
+
+    <div class="card stat">
+
+        <div class="stat-icon red">
+            🛡️
+        </div>
+
+        <div class="stat-label">
+            SECURITY SCORE
+        </div>
+
+        <div class="stat-value">
+            87
+        </div>
+
+        <div class="stat-sub">
+            Good Posture
+        </div>
+
+    </div>
+
+
+    <div class="card stat">
+
+        <div class="stat-icon cyan">
+            📈
+        </div>
+
+        <div class="stat-label">
+            PROGRESS
+        </div>
+
+        <div class="stat-value">
+            72%
+        </div>
+
+        <div class="stat-sub">
+            Learning Progress
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="hero-eyebrow">
+            WELCOME TO
+        </div>
+
+        <h1>
+            CYBERMASTER
+        </h1>
+
+        <h3>
+            Your All-in-One Cybersecurity Learning Platform
+        </h3>
+
+        <p>
+            Learn. Practice. Experiment. Protect.<br>
+            Build real cybersecurity knowledge through lessons,
+            simulations, quizzes and security tools.
+        </p>
+
+        <button
+            class="hero-btn"
+            onclick="openModules()">
+
+            EXPLORE MODULES →
+
+        </button>
+
+    </div>
+
+
+    <div class="hero-shield">
+
+        🛡️
+
+    </div>
+
+</section>
+
+
+<!-- LEARNING HUB -->
+
+<div class="section-title">
+
+    <span style="color:#edf3ff;font-size:13px;">
+        CYBERMASTER LEARNING HUB
+    </span>
+
+    <span>
+        EXPLORE PLATFORM
+    </span>
+
+</div>
+
+
+<div class="feature-grid">
+
+
+    <!-- LESSONS -->
+
+    <div class="feature-card"
+         onclick="openFeature('Lessons')">
+
+        <div class="feature-icon purple">
+            📚
+        </div>
+
+        <h3>
+            Lessons
+        </h3>
+
+        <p>
+            Learn cybersecurity concepts through
+            structured lessons and practical knowledge.
+        </p>
+
+        <div class="feature-open">
+            Open →
+        </div>
+
+    </div>
+
+
+    <!-- SIMULATIONS -->
+
+    <div class="feature-card"
+         onclick="openFeature('Simulations')">
+
+        <div class="feature-icon green">
+            🎮
+        </div>
+
+        <h3>
+            Simulations
+        </h3>
+
+        <p>
+            Practice cybersecurity scenarios through
+            interactive learning simulations.
+        </p>
+
+        <div class="feature-open">
+            Start →
+        </div>
+
+    </div>
+
+
+    <!-- MODULES -->
+
+    <div class="feature-card"
+         onclick="openFeature('Modules')">
+
+        <div class="feature-icon blue">
+            🧰
+        </div>
+
+        <h3>
+            Modules
+        </h3>
+
+        <p>
+            Explore 30 cybersecurity tools,
+            utilities and security analysis modules.
+        </p>
+
+        <div class="feature-open">
+            Explore →
+        </div>
+
+    </div>
+
+
+    <!-- QUIZZES -->
+
+    <div class="feature-card"
+         onclick="openFeature('Quizzes')">
+
+        <div class="feature-icon yellow">
+            📝
+        </div>
+
+        <h3>
+            Quizzes
+        </h3>
+
+        <p>
+            Test your cybersecurity knowledge
+            and measure your understanding.
+        </p>
+
+        <div class="feature-open">
+            Start →
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="feature-card"
+         onclick="openFeature('Progress')">
+
+        <div class="feature-icon cyan">
+            📊
+        </div>
+
+        <h3>
+            Progress
+        </h3>
+
+        <p>
+            Track lessons, simulations,
+            quizzes and overall learning progress.
+        </p>
+
+        <div class="feature-open">
+            View →
+        </div>
+
+    </div>
+
+
+    <!-- CERTIFICATES -->
+
+    <div class="feature-card"
+         onclick="openFeature('Certificates')">
+
+        <div class="feature-icon pink">
+            🏆
+        </div>
+
+        <h3>
+            Certificates
+        </h3>
+
+        <p>
+            View achievements and certificates
+            earned through CyberMaster.
+        </p>
+
+        <div class="feature-open">
+            View →
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODULE SECTION -->
+
+<div class="section-title">
+
+    <span style="color:#edf3ff;font-size:13px;">
+        CYBERSECURITY MODULES
+    </span>
+
+    <span>
+        30 MODULES
+    </span>
+
+</div>
+
+
+<div
+    class="module-grid"
+    id="moduleGrid">
+</div>
+
+
+<!-- BOTTOM PANELS -->
+
+<div class="bottom">
+
+
+    <!-- SECURITY SCORE -->
+
+    <div class="panel">
+
+        <div class="panel-title">
+            ⚡ SECURITY SCORE
+        </div>
+
+        <div class="score">
+
+            <div class="score-circle">
+
+                <div class="score-inner">
+
+                    <b>87</b>
+
+                    <small>/100</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-info">
+
+                <h4>
+                    Good Security Posture
+                </h4>
+
+                <p>
+                    Continue following best
+                    security practices.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TIPS -->
+
+    <div class="panel">
+
+        <div class="panel-title">
+            🛡️ SECURITY TIPS
+        </div>
+
+        <ul class="tips">
+
+            <li>
+                Use strong and unique passwords
+            </li>
+
+            <li>
+                Enable multi-factor authentication
+            </li>
+
+            <li>
+                Keep your software updated
+            </li>
+
+            <li>
+                Regularly backup important data
+            </li>
+
+            <li>
+                Be aware of phishing attacks
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- ALGORITHMS -->
+
+    <div class="panel">
+
+        <div class="panel-title">
+            📊 TOP ALGORITHMS
+        </div>
+
+        <canvas
+            id="algoChart">
+        </canvas>
+
+    </div>
+
+
+    <!-- QUOTE -->
+
+    <div class="panel">
+
+        <div class="panel-title">
+            💬 CYBER QUOTE
+        </div>
+
+        <div class="quote">
+
+            "Security is not a product,
+            but a process."
+
+        </div>
+
+        <div class="quote-author">
+
+            — Bruce Schneier
+
+        </div>
+
+    </div>
+
+</div>
 
 </main>
 
 
-<!-- RIGHT COLUMN -->
+<!-- =====================================================
+     RIGHT COLUMN
+===================================================== -->
+
 <aside class="right">
 
-    <!-- SYSTEM MONITOR -->
-    <div class="panel">
 
-        <div class="panel-title">📈 SYSTEM MONITOR</div>
+<!-- SYSTEM MONITOR -->
 
-        <div class="sys-item">
-            <div class="sys-top">
-                <span>CPU USAGE</span>
-                <b class="c-blue">23%</b>
-            </div>
-            <div class="progress">
-                <span style="width:23%;background:var(--cyan)"></span>
-            </div>
-        </div>
+<div class="panel">
 
-        <div class="sys-item">
-            <div class="sys-top">
-                <span>MEMORY</span>
-                <b style="color:var(--purple)">41%</b>
-            </div>
-            <div class="progress">
-                <span style="width:41%;background:var(--purple)"></span>
-            </div>
-        </div>
+    <div class="panel-title">
+        📈 SYSTEM MONITOR
+    </div>
 
-        <div class="sys-item">
-            <div class="sys-top">
-                <span>DISK USAGE</span>
-                <b style="color:var(--yellow)">37%</b>
-            </div>
-            <div class="progress">
-                <span style="width:37%;background:var(--yellow)"></span>
-            </div>
-        </div>
+
+    <div class="sys-item">
 
         <div class="sys-top">
-            <span>NETWORK</span>
-            <span>↑ 120 Mbps ↓ 98 Mbps</span>
+
+            <span>
+                CPU USAGE
+            </span>
+
+            <b style="color:var(--cyan)">
+                23%
+            </b>
+
         </div>
 
-    </div>
+        <div class="progress">
 
-
-    <!-- QUICK ACTIONS -->
-    <div class="panel">
-
-        <div class="panel-title">QUICK ACTIONS</div>
-
-        <div class="quick">
-
-            <div class="quick-item">
-                <div class="quick-icon blue">🔑</div>
-                Generate Key
-            </div>
-
-            <div class="quick-item">
-                <div class="quick-icon purple">#</div>
-                Hash File
-            </div>
-
-            <div class="quick-item">
-                <div class="quick-icon cyan">🎯</div>
-                Scan Network
-            </div>
-
-            <div class="quick-item">
-                <div class="quick-icon yellow">🔒</div>
-                Check Password
-            </div>
-
-            <div class="quick-item">
-                <div class="quick-icon blue">🔐</div>
-                Encrypt File
-            </div>
-
-            <div class="quick-item">
-                <div class="quick-icon purple">⚖️</div>
-                Compare Hash
-            </div>
-
-            <div class="quick-item">
-                <div class="quick-icon green">📄</div>
-                View Reports
-            </div>
-
-            <div class="quick-item">
-                <div class="quick-icon red">🗑️</div>
-                Clear All
-            </div>
+            <span
+                style="
+                width:23%;
+                background:var(--cyan);
+                ">
+            </span>
 
         </div>
 
     </div>
 
 
-    <!-- ACTIVITY -->
-    <div class="panel">
+    <div class="sys-item">
 
-        <div class="panel-title">🕓 RECENT ACTIVITY</div>
+        <div class="sys-top">
 
-        <div class="activity">
+            <span>
+                MEMORY
+            </span>
 
-            <div class="activity-item">
-                <div class="dot" style="background:var(--green)"></div>
-                <div>
-                    <b>AES Encryption</b>
-                    <span>Text encrypted successfully</span>
-                </div>
-            </div>
+            <b style="color:var(--purple)">
+                41%
+            </b>
 
-            <div class="activity-item">
-                <div class="dot" style="background:var(--yellow)"></div>
-                <div>
-                    <b>Password Strength Check</b>
-                    <span>Medium strength password</span>
-                </div>
-            </div>
+        </div>
 
-            <div class="activity-item">
-                <div class="dot" style="background:var(--green)"></div>
-                <div>
-                    <b>Hash Generated</b>
-                    <span>SHA-256 for document.pdf</span>
-                </div>
-            </div>
+        <div class="progress">
 
-            <div class="activity-item">
-                <div class="dot" style="background:var(--blue)"></div>
-                <div>
-                    <b>Network Scan</b>
-                    <span>Scan completed</span>
-                </div>
-            </div>
-
-            <div class="activity-item">
-                <div class="dot" style="background:var(--red)"></div>
-                <div>
-                    <b>Login Attempt</b>
-                    <span>Successful login</span>
-                </div>
-            </div>
+            <span
+                style="
+                width:41%;
+                background:var(--purple);
+                ">
+            </span>
 
         </div>
 
     </div>
 
 
-    <!-- THREAT MAP -->
-    <div class="panel">
+    <div class="sys-item">
 
-        <div class="panel-title">
-            🌐 THREAT MAP
-            <span class="live">● LIVE</span>
+        <div class="sys-top">
+
+            <span>
+                DISK USAGE
+            </span>
+
+            <b style="color:var(--yellow)">
+                37%
+            </b>
+
         </div>
 
-        <div class="threat-map">
-            <div class="map-grid"></div>
-            <div class="map-lines"></div>
-        </div>
+        <div class="progress">
 
-        <div class="attack">
-            <span>ATTACK TRAFFIC</span>
+            <span
+                style="
+                width:37%;
+                background:var(--yellow);
+                ">
+            </span>
 
-            <div class="attack-bars">
-                <i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i>
-            </div>
-
-            <b style="color:var(--red)">64%</b>
         </div>
 
     </div>
+
+
+    <div class="sys-top">
+
+        <span>
+            NETWORK
+        </span>
+
+        <span>
+            ↑ 120 Mbps
+            ↓ 98 Mbps
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="panel">
+
+    <div class="panel-title">
+        ⚡ QUICK ACTIONS
+    </div>
+
+    <div class="quick-grid">
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon blue">
+                🔑
+            </div>
+
+            Generate Key
+
+        </div>
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon purple">
+                #
+            </div>
+
+            Hash File
+
+        </div>
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon cyan">
+                🎯
+            </div>
+
+            Scan Network
+
+        </div>
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon yellow">
+                🔒
+            </div>
+
+            Check Password
+
+        </div>
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon blue">
+                🔐
+            </div>
+
+            Encrypt File
+
+        </div>
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon purple">
+                ⚖️
+            </div>
+
+            Compare Hash
+
+        </div>
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon green">
+                📄
+            </div>
+
+            Reports
+
+        </div>
+
+
+        <div class="quick-item">
+
+            <div class="quick-icon red">
+                🗑️
+            </div>
+
+            Clear
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT ACTIVITY -->
+
+<div class="panel">
+
+    <div class="panel-title">
+        🕓 RECENT ACTIVITY
+    </div>
+
+    <div class="activity">
+
+
+        <div class="activity-item">
+
+            <div
+                class="activity-dot"
+                style="background:var(--green)">
+            </div>
+
+            <div>
+
+                <b>
+                    Lesson Completed
+                </b>
+
+                <span>
+                    Introduction to Cybersecurity
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="activity-item">
+
+            <div
+                class="activity-dot"
+                style="background:var(--purple)">
+            </div>
+
+            <div>
+
+                <b>
+                    Simulation Completed
+                </b>
+
+                <span>
+                    Phishing Awareness
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="activity-item">
+
+            <div
+                class="activity-dot"
+                style="background:var(--yellow)">
+            </div>
+
+            <div>
+
+                <b>
+                    Quiz Completed
+                </b>
+
+                <span>
+                    Score: 86%
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="activity-item">
+
+            <div
+                class="activity-dot"
+                style="background:var(--cyan)">
+            </div>
+
+            <div>
+
+                <b>
+                    Module Used
+                </b>
+
+                <span>
+                    SHA-256 Hash Generator
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="activity-item">
+
+            <div
+                class="activity-dot"
+                style="background:var(--red)">
+            </div>
+
+            <div>
+
+                <b>
+                    Login Activity
+                </b>
+
+                <span>
+                    Successful login
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- THREAT MAP -->
+
+<div class="panel">
+
+    <div class="panel-title">
+
+        🌐 THREAT MAP
+
+        <span class="live">
+            ● LIVE
+        </span>
+
+    </div>
+
+
+    <div class="threat-map">
+
+        <div class="map-dots"></div>
+
+        <div class="map-lines"></div>
+
+    </div>
+
+
+    <div class="attack">
+
+        <span>
+            ATTACK TRAFFIC
+        </span>
+
+        <div class="attack-bars">
+
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+
+        </div>
+
+        <b style="color:var(--red)">
+            64%
+        </b>
+
+    </div>
+
+</div>
+
 
 </aside>
 
@@ -1143,189 +2727,297 @@ input{
 
 <script>
 
-/* MODULES */
+/* =========================================================
+   MODULE DATA
+========================================================= */
 
 const modules = [
-    ["01","🔒","Cryptography Lab"],
-    ["02","#","Hash Generator"],
-    ["03","👤","Password Analyzer"],
-    ["04","📍","Digital Signature"],
-    ["05","🔀","Encoding / Decoding"],
-    ["06","🕸️","Network Analyzer"],
-    ["07","🎯","Threat Intelligence"],
-    ["08","🐞","Vulnerability Scanner"],
-    ["09","🌐","Web Security Tools"],
-    ["10","🗂️","File Integrity Checker"],
-    ["11","📦","Packet Analyzer"],
-    ["12","📶","Port Scanner"],
-    ["13","🌍","DNS Lookup"],
-    ["14","🧮","Subnet Calculator"],
-    ["15","🔐","SSL / TLS Analyzer"],
-    ["16","👁️","WHOIS Lookup"],
-    ["17","🔥","Firewall Analyzer"],
-    ["18","📄","Log Analyzer"],
-    ["19","🐛","Malware Scanner"],
-    ["20",">_","Brute Force Simulator"],
-    ["21","🔑","Key Generator"],
-    ["22","🧩","Cipher Tools"],
-    ["23","📡","IP Analyzer"],
-    ["24","🛡️","Security Scanner"],
-    ["25","🔍","Forensics Tools"],
-    ["26","📚","Security Lessons"],
-    ["27","🎓","Cyber Quiz"],
-    ["28","⚔️","Cyber Simulation"],
-    ["29","📊","Security Reports"],
-    ["30","🏆","Certificates"]
+
+    ["01","🔒","Cryptography Lab","Encrypt and decrypt data using modern algorithms.","blue"],
+
+    ["02","#","Hash Generator","Generate and compare cryptographic hashes.","green"],
+
+    ["03","👤","Password Analyzer","Analyze password strength and security.","yellow"],
+
+    ["04","📍","Digital Signature","Create and verify digital signatures.","purple"],
+
+    ["05","🔀","Encoding / Decoding","Encode and decode different data formats.","pink"],
+
+    ["06","🕸️","Network Analyzer","Analyze IP, ports and network information.","cyan"],
+
+    ["07","🎯","Threat Intelligence","Explore threat information and indicators.","red"],
+
+    ["08","🐞","Vulnerability Scanner","Identify common security weaknesses.","yellow"],
+
+    ["09","🌐","Web Security Tools","Explore common web security concepts.","blue"],
+
+    ["10","🗂️","File Integrity Checker","Detect changes to important files.","green"],
+
+    ["11","📦","Packet Analyzer","Inspect and understand network packets.","purple"],
+
+    ["12","📶","Port Scanner","Identify open ports in a system.","cyan"],
+
+    ["13","🌍","DNS Lookup","Explore DNS records and information.","blue"],
+
+    ["14","🧮","Subnet Calculator","Calculate subnet and network information.","yellow"],
+
+    ["15","🔐","SSL / TLS Analyzer","Learn about secure network connections.","green"],
+
+    ["16","👁️","WHOIS Lookup","Explore domain registration information.","purple"],
+
+    ["17","🔥","Firewall Analyzer","Understand firewall rules and activity.","red"],
+
+    ["18","📄","Log Analyzer","Analyze logs for suspicious activity.","cyan"],
+
+    ["19","🐛","Malware Scanner","Learn about malware detection concepts.","red"],
+
+    ["20",">_","Brute Force Simulator","Learn password attack concepts safely.","yellow"],
+
+    ["21","🔑","Key Generator","Generate cryptographic keys for learning.","blue"],
+
+    ["22","🧩","Cipher Tools","Explore classical and modern ciphers.","purple"],
+
+    ["23","📡","IP Analyzer","Analyze IP addresses and network details.","cyan"],
+
+    ["24","🛡️","Security Scanner","Perform security checks in the lab.","green"],
+
+    ["25","🔍","Forensics Tools","Explore basic digital forensics concepts.","yellow"],
+
+    ["26","📚","Security Lessons","Access structured cybersecurity lessons.","purple"],
+
+    ["27","🎓","Cyber Quiz","Test cybersecurity knowledge.","pink"],
+
+    ["28","⚔️","Cyber Simulation","Practice security scenarios interactively.","red"],
+
+    ["29","📊","Security Reports","View security and learning reports.","blue"],
+
+    ["30","🏆","Certificates","View earned CyberMaster certificates.","green"]
+
 ];
 
-const moduleList = document.getElementById("moduleList");
 
-modules.forEach((m,index)=>{
+/* =========================================================
+   DISPLAY MODULES
+========================================================= */
 
-    const item = document.createElement("div");
-
-    item.className = "module" + (index === 0 ? " active" : "");
-
-    item.innerHTML = `
-        <span class="module-num">${m[0]}</span>
-        <span class="module-icon">${m[1]}</span>
-        <span>${m[2]}</span>
-        <span class="star">★</span>
-    `;
-
-    item.onclick = () => {
-
-        document.querySelectorAll(".module")
-            .forEach(x => x.classList.remove("active"));
-
-        item.classList.add("active");
-
-        alert(m[2] + " module selected");
-
-    };
-
-    moduleList.appendChild(item);
-
-});
+const moduleGrid =
+    document.getElementById("moduleGrid");
 
 
-/* STATISTICS */
+function displayModules(list){
 
-const statistics = [
-    ["🧊","blue","TOTAL MODULES","30","All Systems Ready"],
-    ["🔧","yellow","TOOLS USED","12","Keep Exploring"],
-    ["📈","blue","SESSIONS","24","This Week"],
-    ["🔑","purple","DATA PROTECTED","2.45 GB","This Session"],
-    ["🎯","red","ATTACKS BLOCKED","128","This Session"],
-    ["💓","green","LAST ACTIVITY","2 min","Dashboard Access"]
-];
-
-const stats = document.getElementById("stats");
-
-statistics.forEach(s => {
-
-    stats.innerHTML += `
-        <div class="card stat">
-            <div class="stat-icon ${s[1]}">${s[0]}</div>
-            <div class="stat-label">${s[2]}</div>
-            <div class="stat-value">${s[3]}</div>
-            <div class="stat-sub">${s[4]}</div>
-        </div>
-    `;
-
-});
+    moduleGrid.innerHTML = "";
 
 
-/* POPULAR MODULES */
+    list.forEach(module => {
 
-const popularModules = [
-    ["🔒","blue","Cryptography Lab","Encrypt and decrypt using modern and classical algorithms."],
-    ["#","green","Hash Generator","Generate and compare hashes for texts or files."],
-    ["👤","yellow","Password Analyzer","Analyze password strength and security."],
-    ["🕸️","purple","Network Analyzer","Analyze IP, ports, DNS and network information."],
-    ["🎯","red","Threat Intelligence","Check IP reputation and threat information."],
-    ["🗂️","cyan","File Integrity","Detect changes to important files."],
-    ["🔀","pink","Encoding / Decoding","Encode and decode Base64, Hex and Binary."],
-    ["📍","blue","Digital Signature","Create and verify digital signatures."],
-    ["🐞","yellow","Vulnerability Scanner","Find common system weaknesses."],
-    ["📄","green","Log Analyzer","Analyze logs for suspicious activities."]
-];
+        const card =
+            document.createElement("div");
 
-const popular = document.getElementById("popular");
-
-popularModules.forEach(m => {
-
-    popular.innerHTML += `
-        <div class="mcard">
-            <div class="micon ${m[1]}">${m[0]}</div>
-            <h4>${m[2]}</h4>
-            <p>${m[3]}</p>
-            <div class="launch ${m[1]}">Launch →</div>
-        </div>
-    `;
-
-});
+        card.className =
+            "module-card";
 
 
-/* SEARCH */
+        card.innerHTML = `
 
-document.getElementById("searchInput").addEventListener("input",function(){
+            <div class="module-icon ${module[4]}">
+                ${module[1]}
+            </div>
 
-    const value = this.value.toLowerCase();
+            <div class="module-number">
+                MODULE ${module[0]}
+            </div>
 
-    document.querySelectorAll(".module").forEach(item => {
+            <h4>
+                ${module[2]}
+            </h4>
 
-        item.style.display =
-            item.innerText.toLowerCase().includes(value)
-            ? "flex"
-            : "none";
+            <p>
+                ${module[3]}
+            </p>
 
-    });
+            <div class="module-launch">
+                Launch →
+            </div>
 
-});
+        `;
 
 
-/* EXPLORE BUTTON */
+        card.onclick = function(){
 
-function showModules(){
+            alert(
+                module[2] +
+                " selected.\n\n" +
+                "This module will be connected to the CyberMaster backend later."
+            );
 
-    document.querySelector(".sidebar").scrollIntoView({
-        behavior:"smooth"
+        };
+
+
+        moduleGrid.appendChild(card);
+
     });
 
 }
 
 
-/* ALGORITHM CHART */
+displayModules(modules);
 
-new Chart(document.getElementById("algoChart"),{
 
-    type:"doughnut",
+/* =========================================================
+   SEARCH
+========================================================= */
 
-    data:{
-        labels:["AES","SHA-256","RSA","Others"],
+document
+    .getElementById("searchInput")
+    .addEventListener("input",function(){
 
-        datasets:[{
-            data:[35,25,20,20],
-            borderWidth:0
-        }]
-    },
+        const search =
+            this.value
+            .toLowerCase()
+            .trim();
 
-    options:{
-        responsive:true,
-        plugins:{
-            legend:{
-                labels:{
-                    color:"#c9d1e8",
-                    font:{
-                        size:9
-                    }
-                }
-            }
-        }
+
+        const filtered =
+            modules.filter(module =>
+
+                module[2]
+                .toLowerCase()
+                .includes(search)
+
+            );
+
+
+        displayModules(filtered);
+
+    });
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function selectNavigation(element,name){
+
+    document
+        .querySelectorAll(".nav-item")
+        .forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+
+    element.classList.add("active");
+
+
+    if(name !== "Dashboard"){
+
+        alert(
+            name +
+            " page will be connected next."
+        );
+
     }
 
-});
+}
+
+
+/* =========================================================
+   FEATURE CARDS
+========================================================= */
+
+function openFeature(name){
+
+    alert(
+        name +
+        " section selected.\n\n" +
+        "We will create this frontend page next."
+    );
+
+}
+
+
+/* =========================================================
+   EXPLORE MODULES
+========================================================= */
+
+function openModules(){
+
+    document
+        .getElementById("moduleGrid")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+/* =========================================================
+   ALGORITHM CHART
+========================================================= */
+
+new Chart(
+
+    document.getElementById("algoChart"),
+
+    {
+
+        type:"doughnut",
+
+        data:{
+
+            labels:[
+                "AES",
+                "SHA-256",
+                "RSA",
+                "Others"
+            ],
+
+            datasets:[{
+
+                data:[
+                    35,
+                    25,
+                    20,
+                    20
+                ],
+
+                borderWidth:0
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            plugins:{
+
+                legend:{
+
+                    position:"bottom",
+
+                    labels:{
+
+                        color:"#cbd4e8",
+
+                        font:{
+                            size:8
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
 
 </script>
 
