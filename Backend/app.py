@@ -1,5 +1,5 @@
 from pathlib import Path
-
+from lessons.lesson_routes import lesson_bp
 from flask import Flask, jsonify, request
 
 from dashboard import get_dashboard_data
@@ -9,6 +9,7 @@ from routes.auth import authenticate_user, register_user
 
 def create_app():
     app = Flask(__name__)
+    app.register_blueprint(lesson_bp)
     frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
 
     @app.get("/api/health")
