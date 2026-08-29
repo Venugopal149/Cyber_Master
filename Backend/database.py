@@ -1,11 +1,13 @@
+import os
+
 import mysql.connector
 
 def get_connection():
     connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="VG@1492006@",
-        database="cyber_master"
+        host=os.getenv("CYBER_DB_HOST", "localhost"),
+        user=os.getenv("CYBER_DB_USER", "root"),
+        password=os.getenv("CYBER_DB_PASSWORD", ""),
+        database=os.getenv("CYBER_DB_NAME", "cyber_master"),
     )
 
     return connection
