@@ -18,7 +18,7 @@ def create_app():
     app.register_blueprint(lesson_bp)
 
     # -------------------------
-    # Health Check
+    # HEALTH CHECK
     # -------------------------
     @app.get("/api/health")
     def health():
@@ -28,13 +28,15 @@ def create_app():
         })
 
     # -------------------------
-    # Dashboard
+    # DASHBOARD
     # -------------------------
     @app.get("/api/dashboard")
     def dashboard():
         try:
             return jsonify(get_dashboard_data())
-        except Exception:
+        except Exception as error:
+            print("Dashboard error:", error)
+
             return jsonify({
                 "security_score": 0,
                 "lessons_completed": 0,
@@ -52,19 +54,21 @@ def create_app():
     def login():
         payload = request.get_json(silent=True) or {}
 
-        username = str(payload.get("username", "")).strip()
+        email = str(payload.get("email", "")).strip().lower()
         password = payload.get("password", "")
 
-        if not username or not isinstance(password, str) or not password:
+        if not email or not isinstance(password, str) or not password:
             return jsonify({
                 "success": False,
-                "error": "Username and password are required."
+                "error": "Email and password are required."
             }), 400
 
         try:
-            user = authenticate_user(username, password)
+            user = authenticate_user(email, password)
 
-        except Exception:
+        except Exception as error:
+            print("Login error:", error)
+
             return jsonify({
                 "success": False,
                 "error": "Authentication service is unavailable."
@@ -73,7 +77,7 @@ def create_app():
         if not user:
             return jsonify({
                 "success": False,
-                "error": "Invalid username or password."
+                "error": "Invalid email or password."
             }), 401
 
         return jsonify({
@@ -90,15 +94,36 @@ def create_app():
         payload = request.get_json(silent=True) or {}
 
         username = str(payload.get("username", "")).strip()
+        email = str(payload.get("email", "")).strip().lower()
         password = payload.get("password", "")
+        role = str(payload.get("role", "user")).strip().lower()
 
-        if len(username) < 3 or not isinstance(password, str) or not password:
+        # Username validation
+        if len(username) < 3:
             return jsonify({
                 "success": False,
-                "error": "Username and password are required."
+                "error": "Username must be at least 3 characters."
             }), 400
 
-        # Check password strength
+        # Email validation
+        if "@" not in email:
+            return jsonify({
+                "success": False,
+                "error": "Enter a valid email address."
+            }), 400
+
+        # Password validation
+        if not isinstance(password, str) or not password:
+            return jsonify({
+                "success": False,
+                "error": "Password is required."
+            }), 400
+
+        # Allowed roles
+        if role not in ("admin", "user"):
+            role = "user"
+
+        # Password strength
         analysis = analyze_password(password)
 
         if analysis["score"] < 50:
@@ -109,7 +134,12 @@ def create_app():
             }), 400
 
         try:
-            user = register_user(username, password)
+            user = register_user(
+                username,
+                email,
+                password,
+                role
+            )
 
         except ValueError as error:
             return jsonify({
@@ -117,7 +147,9 @@ def create_app():
                 "error": str(error)
             }), 409
 
-        except Exception:
+        except Exception as error:
+            print("Registration error:", error)
+
             return jsonify({
                 "success": False,
                 "error": "Registration service is unavailable."
@@ -154,10 +186,15 @@ def create_app():
     return app
 
 
-# Create Flask application
+# -------------------------
+# CREATE FLASK APPLICATION
+# -------------------------
 app = create_app()
 
 
+# -------------------------
+# START SERVER
+# -------------------------
 if __name__ == "__main__":
     print("Cyber Master backend started")
     print("Server: http://127.0.0.1:5000")
@@ -167,4 +204,3 @@ if __name__ == "__main__":
         port=5000,
         debug=True
     )
-    
