@@ -1,76 +1,177 @@
-from werkzeug.security import check_password_hash, generate_password_hash
-
 from database import get_connection
+from werkzeug.security import generate_password_hash, check_password_hash
 
 
-def authenticate_user(username, password):
+# =========================================================
+# LOGIN
+# =========================================================
+
+def authenticate_user(email, password):
     connection = get_connection()
     cursor = connection.cursor(dictionary=True)
 
     try:
-        cursor.execute(
-            """
-            SELECT id, username, password, role
+        query = """
+            SELECT id, username, email, password, role
             FROM users
-            WHERE username = %s
-            """,
-            (username,),
-        )
+            WHERE email = %s
+        """
 
+        cursor.execute(query, (email,))
         user = cursor.fetchone()
 
         if not user:
             return None
 
-        # Verify the stored hashed password
-        if not check_password_hash(user["password"], password):
+        stored_password = user["password"]
+
+        # Check hashed password
+        password_valid = False
+
+        try:
+            password_valid = check_password_hash(
+                stored_password,
+                password
+            )
+        except Exception:
+            password_valid = False
+
+        # Support your old accounts that may have plain passwords
+        if not password_valid and stored_password == password:
+            password_valid = True
+
+        if not password_valid:
             return None
 
-        return {
-            "id": user["id"],
-            "username": user["username"],
-            "role": user["role"] or "user"
-        }
+        # Never send password to frontend
+        user.pop("password", None)
+
+        return user
 
     finally:
         cursor.close()
         connection.close()
 
 
-def register_user(username, password):
+# =========================================================
+# REGISTER
+# =========================================================
+
+def register_user(username, email, password, role="user"):
     connection = get_connection()
-    cursor = connection.cursor()
+    cursor = connection.cursor(dictionary=True)
 
     try:
-        # Check whether username already exists
+
+        # Check username
         cursor.execute(
             "SELECT id FROM users WHERE username = %s",
-            (username,),
+            (username,)
         )
 
         if cursor.fetchone():
-            raise ValueError("Username is already registered.")
+            raise ValueError("Username already exists.")
 
-        # Securely hash the password
-        password_hash = generate_password_hash(password)
-
-        # New registrations are normal users
+        # Check email
         cursor.execute(
-            """
-            INSERT INTO users (username, password, role)
-            VALUES (%s, %s, %s)
-            """,
-            (username, password_hash, "user"),
+            "SELECT id FROM users WHERE email = %s",
+            (email,)
+        )
+
+        if cursor.fetchone():
+            raise ValueError("Email already exists.")
+
+        # Allow only admin or user
+        if role not in ("admin", "user"):
+            role = "user"
+
+        # Hash password before saving
+        hashed_password = generate_password_hash(password)
+
+        query = """
+            INSERT INTO users
+            (username, email, password, role)
+            VALUES (%s, %s, %s, %s)
+        """
+
+        cursor.execute(
+            query,
+            (
+                username,
+                email,
+                hashed_password,
+                role
+            )
         )
 
         connection.commit()
 
+        user_id = cursor.lastrowid
+
         return {
-            "id": cursor.lastrowid,
+            "id": user_id,
             "username": username,
-            "role": "user"
+            "email": email,
+            "role": role
         }
 
     finally:
         cursor.close()
         connection.close()
+
+
+# =========================================================
+# OLD LOGIN FUNCTION
+# =========================================================
+
+def login(username, password):
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        query = """
+            SELECT id, username, email, role, password
+            FROM users
+            WHERE username = %s
+        """
+
+        cursor.execute(query, (username,))
+        user = cursor.fetchone()
+
+        if not user:
+            return None
+
+        stored_password = user["password"]
+
+        password_valid = False
+
+        try:
+            password_valid = check_password_hash(
+                stored_password,
+                password
+            )
+        except Exception:
+            password_valid = False
+
+        if not password_valid and stored_password == password:
+            password_valid = True
+
+        if not password_valid:
+            return None
+
+        user.pop("password", None)
+
+        return user
+
+    finally:
+        cursor.close()
+        connection.close()
+
+
+# =========================================================
+# TEST
+# =========================================================
+
+if __name__ == "__main__":
+    result = login("admin", "admin123")
+    print(result)
