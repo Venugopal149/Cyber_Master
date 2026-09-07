@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Master - Certificate</title>
+
+    <link rel="stylesheet" href="css/certificate.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="grid"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+            <div>
+                <div class="brand-name">CYBER MASTER</div>
+                <div class="brand-subtitle">CYBERSECURITY TRAINING PLATFORM</div>
+            </div>
+        </div>
+
+        <a href="dashboard.html" class="back-button">
+            ← Dashboard
+        </a>
+    </header>
+
+
+    <!-- Main -->
+    <main class="page">
+
+        <h1 class="page-title">MY CERTIFICATE</h1>
+        <p class="page-subtitle">
+            Official Certificate of Completion
+        </p>
+
+
+        <!-- REAL CERTIFICATE -->
+        <section class="certificate-wrapper">
+
+            <div class="certificate">
+
+                <!-- Decorative corners -->
+                <div class="corner top-left"></div>
+                <div class="corner top-right"></div>
+                <div class="corner bottom-left"></div>
+                <div class="corner bottom-right"></div>
+
+
+                <!-- Certificate Header -->
+                <div class="certificate-header">
+
+                    <div class="certificate-logo">
+                        <div class="shield">🛡</div>
+                    </div>
+
+                    <div class="certificate-brand">
+                        CYBER MASTER
+                    </div>
+
+                    <div class="certificate-line"></div>
+
+                    <div class="certificate-title">
+                        CERTIFICATE
+                    </div>
+
+                    <div class="certificate-of">
+                        OF COMPLETION
+                    </div>
+
+                </div>
+
+
+                <!-- Main Text -->
+                <div class="certificate-body">
+
+                    <p class="presented">
+                        THIS CERTIFICATE IS PROUDLY PRESENTED TO
+                    </p>
+
+                    <h2 id="studentName">
+                        CYBER WARRIOR
+                    </h2>
+
+                    <div class="name-line"></div>
+
+                    <p class="description">
+                        For successfully completing the
+                        <strong>Cyber Master Cybersecurity Training Program</strong>
+                        and demonstrating knowledge and skills in
+                        fundamental cybersecurity concepts, security awareness,
+                        threat identification, and cyber defense practices.
+                    </p>
+
+
+                    <!-- Achievement Information -->
+                    <div class="achievement-grid">
+
+                        <div class="achievement">
+                            <div class="achievement-icon">◈</div>
+
+                            <div class="achievement-label">
+                                PROGRAM
+                            </div>
+
+                            <div class="achievement-value">
+                                CYBER MASTER
+                            </div>
+                        </div>
+
+
+                        <div class="achievement">
+                            <div class="achievement-icon">◆</div>
+
+                            <div class="achievement-label">
+                                MODULES COMPLETED
+                            </div>
+
+                            <div class="achievement-value">
+                                <span id="modulesCompleted">20</span> / 20
+                            </div>
+                        </div>
+
+
+                        <div class="achievement">
+                            <div class="achievement-icon">★</div>
+
+                            <div class="achievement-label">
+                                SECURITY SCORE
+                            </div>
+
+                            <div class="achievement-value">
+                                <span id="securityScore">87</span> / 100
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Date -->
+                    <div class="completion">
+                        Completed on
+                        <strong id="completionDate">September 7, 2026</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Certificate Footer -->
+                <div class="certificate-footer">
+
+                    <div class="signature-box">
+
+                        <div class="signature">
+                            Cyber Master
+                        </div>
+
+                        <div class="signature-line"></div>
+
+                        <div class="signature-title">
+                            PROGRAM DIRECTOR
+                        </div>
+
+                    </div>
+
+
+                    <!-- Official Seal -->
+                    <div class="seal">
+
+                        <div class="seal-inner">
+                            <div class="seal-star">★</div>
+                            <div class="seal-text">
+                                VERIFIED
+                            </div>
+                            <div class="seal-small">
+                                CYBER MASTER
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="certificate-number">
+
+                        <div class="certificate-number-label">
+                            CERTIFICATE ID
+                        </div>
+
+                        <div id="certificateId" class="certificate-number-value">
+                            CM-2026-000001
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Bottom Verification -->
+                <div class="verification">
+
+                    <span class="verification-dot"></span>
+
+                    <span>
+                        DIGITALLY VERIFIED CERTIFICATE
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Buttons -->
+        <div class="actions">
+
+            <button id="downloadBtn" class="action-button download">
+                ↓ DOWNLOAD CERTIFICATE
+            </button>
+
+            <button id="verifyBtn" class="action-button verify">
+                ✓ VERIFY CERTIFICATE
+            </button>
+
+        </div>
+
+        <div id="certificateStatus" class="status"></div>
+
+    </main>
+
+
+    <script src="js/certificate.js"></script>
+
+</body>
+</html>
