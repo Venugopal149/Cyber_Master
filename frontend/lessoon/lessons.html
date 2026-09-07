@@ -6,6 +6,32 @@
 <title>Cyber Master - Lessons</title>
 
 <style>
+
+/* =========================================================
+   CYBER MASTER - LESSONS
+   COLORFUL CYBER THEME
+   ========================================================= */
+
+:root {
+    --green: #00ff99;
+    --cyan: #00eaff;
+    --blue: #278cff;
+    --purple: #9b4dff;
+    --pink: #ff2bd6;
+    --orange: #ff9d00;
+    --red: #ff416c;
+
+    --dark: #03070d;
+    --panel: rgba(10,18,30,.94);
+    --text: #ffffff;
+    --muted: #9aa7b5;
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,654 +39,1985 @@
     font-family: Arial, sans-serif;
 }
 
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
 body {
     background:
-        radial-gradient(circle at 20% 10%, rgba(0,255,153,.08), transparent 30%),
-        radial-gradient(circle at 90% 80%, rgba(0,170,255,.08), transparent 30%),
-        #050b14;
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(0,255,153,.12),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(0,234,255,.10),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 80% 85%,
+            rgba(155,77,255,.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(255,43,214,.08),
+            transparent 25%
+        ),
+        #03070d;
+
     color: white;
     min-height: 100vh;
+
+    overflow-x: hidden;
 }
 
-/* HEADER */
-header {
-    height: 75px;
-    padding: 0 45px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(8,17,31,.95);
-    border-bottom: 1px solid #00ff99;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+
+/* =========================================================
+   ANIMATED GRID
+   ========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(0,255,153,.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,234,255,.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    animation: gridMove 12s linear infinite;
+
+    z-index: -2;
 }
+
+
+@keyframes gridMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(45px);
+    }
+
+}
+
+
+/* =========================================================
+   MOVING LIGHT
+   ========================================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    left: 50%;
+    top: 45%;
+
+    transform: translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,153,.08),
+            transparent 65%
+        );
+
+    filter: blur(20px);
+
+    pointer-events: none;
+
+    animation: centerGlow 6s ease-in-out infinite;
+
+    z-index: -1;
+}
+
+
+@keyframes centerGlow {
+
+    0%,100% {
+        transform: translate(-50%,-50%) scale(1);
+        opacity: .7;
+    }
+
+    50% {
+        transform: translate(-50%,-50%) scale(1.3);
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header {
+
+    height: 75px;
+
+    padding: 0 45px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,12,18,.97),
+            rgba(8,17,31,.97),
+            rgba(10,8,24,.97)
+        );
+
+    border-bottom: 1px solid rgba(0,255,153,.45);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    box-shadow:
+        0 0 25px rgba(0,255,153,.08);
+}
+
+
+/* =========================================================
+   HEADER COLOR LINE
+   ========================================================= */
+
+header::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -1px;
+
+    width: 100%;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--blue),
+            var(--purple),
+            var(--pink)
+        );
+
+    box-shadow:
+        0 0 15px rgba(0,234,255,.5);
+
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
 
 .logo {
-    color: #00ff99;
+
+    color: var(--green);
+
     font-size: 25px;
+
     font-weight: bold;
-    text-shadow: 0 0 12px rgba(0,255,153,.7);
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 10px rgba(0,255,153,.7),
+        0 0 25px rgba(0,255,153,.25);
+
+    transition: .3s;
+
 }
+
+
+.logo:hover {
+
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 12px var(--cyan),
+        0 0 25px rgba(0,234,255,.35);
+
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
 
 .back-btn {
+
     color: white;
+
     text-decoration: none;
-    border: 1px solid #00ff99;
+
+    border: 1px solid var(--cyan);
+
     padding: 10px 18px;
+
     border-radius: 8px;
+
     transition: .3s;
+
+    background:
+        rgba(0,234,255,.04);
+
+    box-shadow:
+        0 0 10px rgba(0,234,255,.08);
+
 }
+
 
 .back-btn:hover {
-    background: #00ff99;
-    color: #050b14;
-    box-shadow: 0 0 20px rgba(0,255,153,.5);
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan)
+        );
+
+    color: #020609;
+
+    border-color: var(--green);
+
+    box-shadow:
+        0 0 15px rgba(0,255,153,.45),
+        0 0 30px rgba(0,234,255,.20);
+
+    transform: translateY(-2px);
+
 }
 
-/* MAIN */
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
 .container {
+
     max-width: 1250px;
+
     margin: auto;
+
     padding: 45px 25px;
+
 }
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
 
 .heading {
+
     text-align: center;
+
     margin-bottom: 35px;
+
 }
+
 
 .heading h1 {
+
     font-size: 42px;
-    color: #00ff99;
+
     margin-bottom: 12px;
-    text-shadow: 0 0 18px rgba(0,255,153,.4);
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--blue),
+            var(--purple),
+            var(--pink)
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    text-shadow:
+        0 0 20px rgba(0,255,153,.15);
+
 }
+
 
 .heading p {
+
     color: #9aa7b5;
+
     font-size: 17px;
+
 }
 
-/* OVERALL PROGRESS */
+
+/* =========================================================
+   OVERALL PROGRESS
+   ========================================================= */
+
 .overall-box {
-    background: rgba(16,27,45,.9);
-    border: 1px solid #1d354c;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,255,153,.06),
+            rgba(0,234,255,.04),
+            rgba(155,77,255,.05)
+        ),
+        rgba(16,27,45,.94);
+
+    border: 1px solid rgba(0,234,255,.22);
+
     border-radius: 16px;
+
     padding: 25px;
+
     margin-bottom: 35px;
-    box-shadow: 0 0 25px rgba(0,255,153,.05);
+
+    box-shadow:
+        0 0 25px rgba(0,255,153,.06);
+
+    overflow: hidden;
+
 }
+
+
+.overall-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--purple),
+            var(--pink)
+        );
+
+    box-shadow:
+        0 0 15px rgba(0,234,255,.45);
+
+}
+
 
 .overall-top {
+
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
+
     margin-bottom: 15px;
+
 }
+
 
 .overall-title {
+
     font-size: 20px;
+
     font-weight: bold;
+
 }
+
 
 .overall-percent {
-    color: #00ff99;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan)
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
     font-size: 25px;
+
     font-weight: bold;
+
+    text-shadow:
+        0 0 10px rgba(0,255,153,.2);
+
 }
+
+
+/* =========================================================
+   OVERALL TRACK
+   ========================================================= */
 
 .progress-track {
+
     width: 100%;
+
     height: 13px;
+
     background: #07111f;
+
     border-radius: 20px;
+
     overflow: hidden;
+
     border: 1px solid #1d354c;
+
 }
+
 
 .progress-fill {
+
     height: 100%;
+
     width: 0%;
-    background: linear-gradient(90deg, #00ff99, #00ccff);
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--blue),
+            var(--purple)
+        );
+
+    background-size: 200% 100%;
+
     border-radius: 20px;
-    box-shadow: 0 0 15px rgba(0,255,153,.7);
+
+    box-shadow:
+        0 0 15px rgba(0,255,153,.7);
+
     transition: width .5s ease;
+
+    animation: progressFlow 3s linear infinite;
+
 }
+
+
+@keyframes progressFlow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+
+}
+
 
 .overall-info {
+
     color: #9aa7b5;
+
     margin-top: 12px;
+
     font-size: 14px;
+
 }
 
-/* LESSON GRID */
+
+/* =========================================================
+   LESSON GRID
+   ========================================================= */
+
 .lesson-grid {
+
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
     gap: 25px;
+
 }
+
+
+/* =========================================================
+   LESSON CARD
+   ========================================================= */
 
 .lesson-card {
+
+    --card-color: var(--green);
+
     position: relative;
+
     overflow: hidden;
-    background: rgba(16,27,45,.95);
-    border: 1px solid #1d354c;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16,27,45,.96),
+            rgba(7,13,23,.96)
+        );
+
+    border: 1px solid rgba(255,255,255,.08);
+
     border-radius: 16px;
+
     padding: 25px;
+
     display: flex;
+
     gap: 20px;
+
     transition: .3s;
+
 }
+
+
+.lesson-card:nth-child(1) {
+    --card-color: var(--green);
+}
+
+.lesson-card:nth-child(2) {
+    --card-color: var(--cyan);
+}
+
+.lesson-card:nth-child(3) {
+    --card-color: var(--purple);
+}
+
+.lesson-card:nth-child(4) {
+    --card-color: var(--pink);
+}
+
+.lesson-card:nth-child(5) {
+    --card-color: var(--blue);
+}
+
+.lesson-card:nth-child(6) {
+    --card-color: var(--orange);
+}
+
+.lesson-card:nth-child(7) {
+    --card-color: var(--green);
+}
+
+.lesson-card:nth-child(8) {
+    --card-color: var(--cyan);
+}
+
+.lesson-card:nth-child(9) {
+    --card-color: var(--red);
+}
+
+.lesson-card:nth-child(10) {
+    --card-color: var(--purple);
+}
+
+
+/* =========================================================
+   CARD TOP LINE
+   ========================================================= */
+
+.lesson-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 2px;
+
+    background: var(--card-color);
+
+    box-shadow:
+        0 0 14px var(--card-color);
+
+}
+
+
+/* =========================================================
+   CARD GLOW
+   ========================================================= */
 
 .lesson-card::before {
+
     content: "";
+
     position: absolute;
-    width: 120px;
-    height: 120px;
-    background: rgba(0,255,153,.08);
+
+    width: 150px;
+
+    height: 150px;
+
+    background: var(--card-color);
+
+    opacity: .08;
+
     border-radius: 50%;
-    top: -70px;
-    right: -50px;
-    filter: blur(20px);
+
+    top: -85px;
+
+    right: -60px;
+
+    filter: blur(25px);
+
+    transition: .4s;
+
 }
+
+
+.lesson-card:hover::before {
+
+    transform: scale(1.6);
+
+    opacity: .13;
+
+}
+
+
+/* =========================================================
+   CARD HOVER
+   ========================================================= */
 
 .lesson-card:hover {
-    transform: translateY(-5px);
-    border-color: #00ff99;
-    box-shadow: 0 0 25px rgba(0,255,153,.16);
+
+    transform:
+        translateY(-7px)
+        scale(1.01);
+
+    border-color: var(--card-color);
+
+    box-shadow:
+        0 0 25px color-mix(
+            in srgb,
+            var(--card-color) 16%,
+            transparent
+        );
+
 }
 
-/* NUMBER */
+
+/* =========================================================
+   NUMBER
+   ========================================================= */
+
 .lesson-number {
+
     min-width: 65px;
+
     height: 65px;
+
     border-radius: 50%;
-    background: #07111f;
-    border: 2px solid #00ff99;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.05),
+            #07111f
+        );
+
+    border: 2px solid var(--card-color);
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
-    color: #00ff99;
+
+    color: var(--card-color);
+
     font-size: 21px;
+
     font-weight: bold;
-    box-shadow: 0 0 12px rgba(0,255,153,.2);
+
+    box-shadow:
+        0 0 12px color-mix(
+            in srgb,
+            var(--card-color) 30%,
+            transparent
+        );
+
+    text-shadow:
+        0 0 10px var(--card-color);
+
+    transition: .3s;
+
 }
 
-/* CONTENT */
-.lesson-info {
-    flex: 1;
+
+.lesson-card:hover .lesson-number {
+
+    transform:
+        rotate(8deg)
+        scale(1.08);
+
+    box-shadow:
+        0 0 20px color-mix(
+            in srgb,
+            var(--card-color) 50%,
+            transparent
+        );
+
 }
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.lesson-info {
+
+    flex: 1;
+
+}
+
 
 .lesson-info h2 {
+
     font-size: 19px;
+
     margin-bottom: 8px;
+
+    color: white;
+
+    transition: .3s;
+
 }
+
+
+.lesson-card:hover .lesson-info h2 {
+
+    color: var(--card-color);
+
+    text-shadow:
+        0 0 8px color-mix(
+            in srgb,
+            var(--card-color) 35%,
+            transparent
+        );
+
+}
+
 
 .lesson-info p {
+
     color: #9aa7b5;
+
     font-size: 14px;
+
     line-height: 1.5;
+
     margin-bottom: 15px;
+
 }
 
-/* LESSON PROGRESS */
+
+/* =========================================================
+   LESSON PROGRESS
+   ========================================================= */
+
 .progress-label {
+
     display: flex;
+
     justify-content: space-between;
+
     margin-bottom: 7px;
+
     font-size: 13px;
+
 }
+
 
 .progress-label span:last-child {
-    color: #00ff99;
+
+    color: var(--card-color);
+
     font-weight: bold;
+
+    text-shadow:
+        0 0 7px color-mix(
+            in srgb,
+            var(--card-color) 40%,
+            transparent
+        );
+
 }
+
 
 .lesson-progress {
+
     width: 100%;
+
     height: 8px;
+
     background: #07111f;
+
     border-radius: 20px;
+
     overflow: hidden;
+
     margin-bottom: 14px;
+
 }
+
 
 .lesson-fill {
+
     height: 100%;
+
     width: 0%;
-    background: linear-gradient(90deg, #00ff99, #00ccff);
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--card-color),
+            var(--cyan)
+        );
+
     border-radius: 20px;
+
+    box-shadow:
+        0 0 10px var(--card-color);
+
     transition: width .5s ease;
+
 }
 
-/* BUTTON */
+
+/* =========================================================
+   START BUTTON
+   ========================================================= */
+
 .start-btn {
+
     display: inline-block;
-    padding: 9px 16px;
-    background: #00ff99;
-    color: #050b14;
+
+    padding: 10px 17px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--card-color),
+            var(--cyan)
+        );
+
+    color: #020609;
+
     border: none;
+
     border-radius: 7px;
+
     font-weight: bold;
+
     cursor: pointer;
+
     transition: .3s;
+
+    box-shadow:
+        0 0 12px color-mix(
+            in srgb,
+            var(--card-color) 25%,
+            transparent
+        );
+
 }
+
 
 .start-btn:hover {
-    background: white;
-    transform: scale(1.04);
-    box-shadow: 0 0 18px rgba(255,255,255,.35);
+
+    transform:
+        translateY(-2px)
+        scale(1.04);
+
+    color: #000;
+
+    box-shadow:
+        0 0 18px var(--card-color),
+        0 0 30px rgba(0,234,255,.18);
+
 }
+
+
+/* =========================================================
+   COMPLETED
+   ========================================================= */
 
 .completed {
-    color: #00ff99;
+
+    color: var(--green);
+
     font-size: 13px;
+
     margin-left: 10px;
+
     font-weight: bold;
+
+    text-shadow:
+        0 0 7px rgba(0,255,153,.45);
+
 }
 
-/* LESSON VIEW */
+
+/* =========================================================
+   LESSON VIEW
+   ========================================================= */
+
 .lesson-view {
+
     display: none;
-    background: rgba(16,27,45,.98);
-    border: 1px solid #00ff99;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,255,153,.06),
+            rgba(0,234,255,.04),
+            rgba(155,77,255,.05)
+        ),
+        rgba(16,27,45,.98);
+
+    border: 1px solid var(--cyan);
+
     border-radius: 18px;
+
     padding: 35px;
+
     margin-top: 25px;
-    box-shadow: 0 0 30px rgba(0,255,153,.12);
+
+    box-shadow:
+        0 0 30px rgba(0,255,153,.12);
+
+    overflow: hidden;
+
 }
+
+
+.lesson-view::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--blue),
+            var(--purple),
+            var(--pink)
+        );
+
+    box-shadow:
+        0 0 15px rgba(0,234,255,.5);
+
+}
+
 
 .lesson-view.active {
+
     display: block;
+
+    animation: lessonOpen .45s ease;
+
 }
+
+
+@keyframes lessonOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================================
+   VIEW TITLE
+   ========================================================= */
 
 .lesson-view h2 {
-    color: #00ff99;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--purple)
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
     font-size: 30px;
+
     margin-bottom: 15px;
+
 }
 
-.lesson-view p {
+
+.lesson-view > p {
+
     color: #c4ced9;
+
     line-height: 1.7;
+
     margin-bottom: 20px;
+
 }
+
+
+/* =========================================================
+   TOPIC BOX
+   ========================================================= */
 
 .lesson-topic {
-    background: #07111f;
-    border-left: 3px solid #00ff99;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,255,153,.04),
+            rgba(0,234,255,.03),
+            rgba(155,77,255,.04)
+        ),
+        #07111f;
+
+    border-left: 3px solid var(--green);
+
     padding: 18px;
+
     border-radius: 8px;
+
     margin: 15px 0;
+
+    box-shadow:
+        inset 0 0 20px rgba(0,255,153,.025);
+
 }
+
+
+.lesson-topic strong {
+
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 8px rgba(0,234,255,.3);
+
+}
+
+
+.lesson-topic p {
+
+    color: #c4ced9;
+
+    line-height: 1.7;
+
+    margin-top: 10px;
+
+}
+
+
+/* =========================================================
+   LESSON VIEW PROGRESS
+   ========================================================= */
+
+#viewProgress {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--purple),
+            var(--pink)
+        );
+
+    background-size: 200% 100%;
+
+    animation: progressFlow 3s linear infinite;
+
+}
+
+
+#viewPercent {
+
+    color: var(--green) !important;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
 
 .lesson-actions {
+
     display: flex;
+
     gap: 12px;
+
     margin-top: 25px;
+
     flex-wrap: wrap;
+
 }
+
 
 .action-btn {
+
     padding: 11px 18px;
+
     border-radius: 8px;
-    border: 1px solid #00ff99;
-    background: transparent;
+
+    border: 1px solid var(--cyan);
+
+    background:
+        rgba(0,234,255,.04);
+
     color: white;
+
     cursor: pointer;
+
+    transition: .3s;
+
 }
+
 
 .action-btn:hover {
-    background: #00ff99;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan)
+        );
+
     color: #050b14;
+
+    border-color: var(--green);
+
+    box-shadow:
+        0 0 15px rgba(0,255,153,.35);
+
+    transform: translateY(-2px);
+
 }
 
-/* MOBILE */
+
+/* =========================================================
+   COMPLETE BUTTON
+   ========================================================= */
+
+.lesson-actions .action-btn:nth-child(1) {
+
+    border-color: var(--green);
+
+}
+
+
+.lesson-actions .action-btn:nth-child(1):hover {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan)
+        );
+
+}
+
+
+/* =========================================================
+   BACK BUTTON IN LESSON
+   ========================================================= */
+
+.lesson-actions .action-btn:last-child {
+
+    border-color: var(--purple);
+
+}
+
+
+.lesson-actions .action-btn:last-child:hover {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--purple),
+            var(--pink)
+        );
+
+    color: white;
+
+    border-color: var(--pink);
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
 @media (max-width: 750px) {
 
     header {
+
         padding: 0 18px;
+
     }
+
 
     .container {
+
         padding: 30px 18px;
+
     }
+
 
     .heading h1 {
+
         font-size: 31px;
+
     }
+
 
     .lesson-grid {
+
         grid-template-columns: 1fr;
+
     }
+
 
     .lesson-card {
+
         padding: 20px;
+
     }
 
+
     .overall-top {
+
         align-items: flex-start;
+
     }
+
+
+    .lesson-view {
+
+        padding: 25px 20px;
+
+    }
+
+
+    .lesson-view h2 {
+
+        font-size: 24px;
+
+    }
+
 }
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    header {
+
+        height: 65px;
+
+    }
+
+
+    .logo {
+
+        font-size: 18px;
+
+    }
+
+
+    .back-btn {
+
+        padding: 8px 12px;
+
+        font-size: 12px;
+
+    }
+
+
+    .lesson-card {
+
+        flex-direction: column;
+
+    }
+
+
+    .lesson-number {
+
+        min-width: 60px;
+
+        width: 60px;
+
+    }
+
+
+    .overall-title {
+
+        font-size: 16px;
+
+    }
+
+
+    .overall-percent {
+
+        font-size: 20px;
+
+    }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
-<header>
-    <div class="logo">🛡️ CYBER MASTER</div>
 
-    <a href="dashboard.html" class="back-btn">
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header>
+
+    <div class="logo">
+        🛡️ CYBER MASTER
+    </div>
+
+
+    <a
+        href="dashboard.html"
+        class="back-btn"
+    >
         ← Dashboard
     </a>
+
 </header>
+
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
 
 <main class="container">
 
+
+    <!-- =====================================================
+         HEADING
+         ===================================================== -->
+
     <div class="heading">
-        <h1>Cybersecurity Lessons</h1>
-        <p>Learn cybersecurity step-by-step through interactive lessons.</p>
+
+        <h1>
+            Cybersecurity Lessons
+        </h1>
+
+        <p>
+            Learn cybersecurity step-by-step through interactive lessons.
+        </p>
+
     </div>
 
-    <!-- OVERALL PROGRESS -->
+
+    <!-- =====================================================
+         OVERALL PROGRESS
+         ===================================================== -->
+
     <div class="overall-box">
 
         <div class="overall-top">
+
             <div class="overall-title">
                 🎓 Overall Course Progress
             </div>
 
-            <div class="overall-percent" id="overallPercent">
+
+            <div
+                class="overall-percent"
+                id="overallPercent"
+            >
                 0%
             </div>
+
         </div>
+
 
         <div class="progress-track">
-            <div class="progress-fill" id="overallFill"></div>
+
+            <div
+                class="progress-fill"
+                id="overallFill"
+            ></div>
+
         </div>
 
-        <div class="overall-info" id="overallInfo">
+
+        <div
+            class="overall-info"
+            id="overallInfo"
+        >
             0 of 10 lessons completed
         </div>
 
     </div>
 
-    <!-- LESSONS -->
-    <div class="lesson-grid" id="lessonGrid"></div>
 
-    <!-- LESSON VIEW -->
-    <div class="lesson-view" id="lessonView">
+    <!-- =====================================================
+         LESSONS
+         ===================================================== -->
+
+    <div
+        class="lesson-grid"
+        id="lessonGrid"
+    ></div>
+
+
+    <!-- =====================================================
+         LESSON VIEW
+         ===================================================== -->
+
+    <div
+        class="lesson-view"
+        id="lessonView"
+    >
 
         <h2 id="viewTitle"></h2>
 
+
         <p id="viewDescription"></p>
 
+
         <div class="lesson-topic">
-            <strong>📚 What you will learn</strong>
+
+            <strong>
+                📚 What you will learn
+            </strong>
+
             <p id="viewContent"></p>
+
         </div>
 
-        <div class="lesson-topic">
-            <strong>🎯 Lesson Progress</strong>
 
-            <div class="progress-track" style="margin-top:12px;">
-                <div class="progress-fill" id="viewProgress"></div>
+        <div class="lesson-topic">
+
+            <strong>
+                🎯 Lesson Progress
+            </strong>
+
+
+            <div
+                class="progress-track"
+                style="margin-top:12px;"
+            >
+
+                <div
+                    class="progress-fill"
+                    id="viewProgress"
+                ></div>
+
             </div>
 
-            <p id="viewPercent"
-               style="margin-top:8px;color:#00ff99;">
+
+            <p
+                id="viewPercent"
+                style="margin-top:8px;"
+            >
                 0% complete
             </p>
+
         </div>
+
 
         <div class="lesson-actions">
 
-            <button class="action-btn" onclick="increaseProgress(10)">
-                +10% Complete
-            </button>
 
-            <button class="action-btn" onclick="increaseProgress(25)">
-                +25% Complete
-            </button>
-
-            <button class="action-btn" onclick="completeLesson()">
+            <!-- ONLY COMPLETE LESSON -->
+            <button
+                class="action-btn"
+                onclick="completeLesson()"
+            >
                 ✓ Complete Lesson
             </button>
 
-            <button class="action-btn" onclick="closeLesson()">
+
+            <!-- BACK -->
+            <button
+                class="action-btn"
+                onclick="closeLesson()"
+            >
                 ← Back to Lessons
             </button>
+
 
         </div>
 
     </div>
 
+
 </main>
+
 
 <script>
 
+/* =========================================================
+   LESSON DATA
+   ========================================================= */
+
 const lessons = [
+
     {
         title: "🛡️ Introduction to Cybersecurity",
-        description: "Learn the fundamentals of cybersecurity and why digital protection matters.",
-        content: "Learn about confidentiality, integrity, availability, cyber threats, security roles and the importance of protecting digital systems."
+
+        description:
+            "Learn the fundamentals of cybersecurity and why digital protection matters.",
+
+        content:
+            "Learn about confidentiality, integrity, availability, cyber threats, security roles and the importance of protecting digital systems."
     },
+
+
     {
         title: "🔐 Password Security",
-        description: "Learn how to create strong passwords and protect your accounts.",
-        content: "Learn about strong passwords, password managers, authentication, multi-factor authentication and common password attacks."
+
+        description:
+            "Learn how to create strong passwords and protect your accounts.",
+
+        content:
+            "Learn about strong passwords, password managers, authentication, multi-factor authentication and common password attacks."
     },
+
+
     {
         title: "🎣 Phishing & Social Engineering",
-        description: "Learn how attackers manipulate people and how to recognize suspicious messages.",
-        content: "Understand phishing, fake messages, social engineering techniques and how to identify suspicious communication."
+
+        description:
+            "Learn how attackers manipulate people and how to recognize suspicious messages.",
+
+        content:
+            "Understand phishing, fake messages, social engineering techniques and how to identify suspicious communication."
     },
+
+
     {
         title: "🦠 Malware & Ransomware",
-        description: "Understand malicious software and how it can affect digital systems.",
-        content: "Learn about malware categories, ransomware, safe browsing, software updates and defensive security practices."
+
+        description:
+            "Understand malicious software and how it can affect digital systems.",
+
+        content:
+            "Learn about malware categories, ransomware, safe browsing, software updates and defensive security practices."
     },
+
+
     {
         title: "🌐 Network Security",
-        description: "Learn the basics of protecting networks, devices and connections.",
-        content: "Learn about firewalls, secure networks, network monitoring, ports, protocols and basic network defense."
+
+        description:
+            "Learn the basics of protecting networks, devices and connections.",
+
+        content:
+            "Learn about firewalls, secure networks, network monitoring, ports, protocols and basic network defense."
     },
+
+
     {
         title: "🌍 Web Security",
-        description: "Understand common web security risks and basic protection techniques.",
-        content: "Learn about common web security risks, secure authentication, input validation and safe web application practices."
+
+        description:
+            "Understand common web security risks and basic protection techniques.",
+
+        content:
+            "Learn about common web security risks, secure authentication, input validation and safe web application practices."
     },
+
+
     {
         title: "🔒 Cryptography",
-        description: "Learn how encryption and cryptographic techniques protect information.",
-        content: "Learn the fundamentals of encryption, hashing, keys, digital signatures and how cryptography protects information."
+
+        description:
+            "Learn how encryption and cryptographic techniques protect information.",
+
+        content:
+            "Learn the fundamentals of encryption, hashing, keys, digital signatures and how cryptography protects information."
     },
+
+
     {
         title: "🔏 Data Privacy",
-        description: "Learn how personal and sensitive information can be protected.",
-        content: "Learn about personal data, privacy principles, secure storage, data sharing and responsible handling of information."
+
+        description:
+            "Learn how personal and sensitive information can be protected.",
+
+        content:
+            "Learn about personal data, privacy principles, secure storage, data sharing and responsible handling of information."
     },
+
+
     {
         title: "🚨 Incident Response",
-        description: "Learn the basic process of identifying and responding to security incidents.",
-        content: "Learn the basic incident response lifecycle: identification, containment, recovery and lessons learned."
+
+        description:
+            "Learn the basic process of identifying and responding to security incidents.",
+
+        content:
+            "Learn the basic incident response lifecycle: identification, containment, recovery and lessons learned."
     },
+
+
     {
         title: "🎯 Cybersecurity Best Practices",
-        description: "Learn practical security habits for everyday digital life.",
-        content: "Bring everything together with practical cybersecurity habits including updates, backups, secure accounts and safe online behavior."
+
+        description:
+            "Learn practical security habits for everyday digital life.",
+
+        content:
+            "Bring everything together with practical cybersecurity habits including updates, backups, secure accounts and safe online behavior."
     }
+
 ];
 
+
+/* =========================================================
+   LOAD PROGRESS
+   ========================================================= */
+
 let progress = JSON.parse(
-    localStorage.getItem("cyberMasterLessonProgress") || "{}"
+    localStorage.getItem(
+        "cyberMasterLessonProgress"
+    ) || "{}"
 );
+
 
 let currentLesson = null;
 
 
-/* CREATE LESSON CARDS */
+/* =========================================================
+   CREATE LESSON CARDS
+   ========================================================= */
 
 function renderLessons() {
 
-    const grid = document.getElementById("lessonGrid");
+    const grid =
+        document.getElementById("lessonGrid");
+
 
     grid.innerHTML = "";
+
 
     lessons.forEach((lesson, index) => {
 
         const number = index + 1;
-        const value = progress[number] || 0;
 
-        const completed = value >= 100;
+        const value =
+            progress[number] || 0;
 
-        const card = document.createElement("div");
+        const completed =
+            value >= 100;
 
-        card.className = "lesson-card";
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "lesson-card";
+
 
         card.innerHTML = `
 
             <div class="lesson-number">
+
                 ${String(number).padStart(2, "0")}
+
             </div>
+
 
             <div class="lesson-info">
 
-                <h2>${lesson.title}</h2>
+                <h2>
+                    ${lesson.title}
+                </h2>
 
-                <p>${lesson.description}</p>
+
+                <p>
+                    ${lesson.description}
+                </p>
+
 
                 <div class="progress-label">
 
-                    <span>Progress</span>
+                    <span>
+                        Progress
+                    </span>
 
-                    <span>${value}%</span>
+                    <span>
+                        ${value}%
+                    </span>
 
                 </div>
+
 
                 <div class="lesson-progress">
 
                     <div
                         class="lesson-fill"
-                        style="width:${value}%">
+                        style="width:${value}%"
+                    >
                     </div>
 
                 </div>
 
+
                 <button
                     class="start-btn"
-                    onclick="openLesson(${index})">
+                    onclick="openLesson(${index})"
+                >
 
-                    ${completed ? "REVIEW LESSON →" : value > 0 ? "CONTINUE LESSON →" : "START LESSON →"}
+                    ${
+                        completed
+                        ? "REVIEW LESSON →"
+                        : value > 0
+                        ? "CONTINUE LESSON →"
+                        : "START LESSON →"
+                    }
 
                 </button>
 
+
                 ${
                     completed
-                    ? `<span class="completed">✓ Completed</span>`
-                    : ""
+                    ?
+                    `<span class="completed">
+                        ✓ Completed
+                    </span>`
+                    :
+                    ""
                 }
 
             </div>
+
         `;
+
 
         grid.appendChild(card);
 
     });
 
+
     updateOverallProgress();
+
 }
 
 
-/* OPEN LESSON */
+/* =========================================================
+   OPEN LESSON
+   ========================================================= */
 
 function openLesson(index) {
 
     currentLesson = index;
 
-    const lesson = lessons[index];
 
-    const number = index + 1;
+    const lesson =
+        lessons[index];
 
-    const value = progress[number] || 0;
 
-    document.getElementById("viewTitle").textContent =
+    const number =
+        index + 1;
+
+
+    const value =
+        progress[number] || 0;
+
+
+    document.getElementById(
+        "viewTitle"
+    ).textContent =
         `Lesson ${String(number).padStart(2,"0")} — ${lesson.title}`;
 
-    document.getElementById("viewDescription").textContent =
+
+    document.getElementById(
+        "viewDescription"
+    ).textContent =
         lesson.description;
 
-    document.getElementById("viewContent").textContent =
+
+    document.getElementById(
+        "viewContent"
+    ).textContent =
         lesson.content;
+
 
     updateLessonView(value);
 
-    document.getElementById("lessonView")
-        .classList.add("active");
 
-    document.getElementById("lessonView")
-        .scrollIntoView({
-            behavior: "smooth"
-        });
+    const lessonView =
+        document.getElementById(
+            "lessonView"
+        );
+
+
+    lessonView.classList.add(
+        "active"
+    );
+
+
+    lessonView.scrollIntoView({
+        behavior: "smooth"
+    });
+
 }
 
 
-/* UPDATE LESSON VIEW */
+/* =========================================================
+   UPDATE LESSON VIEW
+   ========================================================= */
 
 function updateLessonView(value) {
 
-    document.getElementById("viewProgress").style.width =
+    document.getElementById(
+        "viewProgress"
+    ).style.width =
         value + "%";
 
-    document.getElementById("viewPercent").textContent =
+
+    document.getElementById(
+        "viewPercent"
+    ).textContent =
         value + "% complete";
-}
-
-
-/* INCREASE PROGRESS */
-
-function increaseProgress(amount) {
-
-    if (currentLesson === null) return;
-
-    const number = currentLesson + 1;
-
-    let value = progress[number] || 0;
-
-    value = Math.min(100, value + amount);
-
-    progress[number] = value;
-
-    saveProgress();
-
-    updateLessonView(value);
-
-    renderLessons();
 
 }
 
 
-/* COMPLETE LESSON */
+/* =========================================================
+   COMPLETE LESSON
+   ========================================================= */
 
 function completeLesson() {
 
-    if (currentLesson === null) return;
+    if (currentLesson === null)
+        return;
 
-    const number = currentLesson + 1;
 
-    progress[number] = 100;
+    const number =
+        currentLesson + 1;
+
+
+    progress[number] =
+        100;
+
 
     saveProgress();
 
+
     updateLessonView(100);
+
 
     renderLessons();
 
 }
 
 
-/* SAVE */
+/* =========================================================
+   SAVE PROGRESS
+   ========================================================= */
 
 function saveProgress() {
 
@@ -672,7 +2029,9 @@ function saveProgress() {
 }
 
 
-/* OVERALL PROGRESS */
+/* =========================================================
+   OVERALL PROGRESS
+   ========================================================= */
 
 function updateOverallProgress() {
 
@@ -680,50 +2039,83 @@ function updateOverallProgress() {
 
     let completed = 0;
 
-    for (let i = 1; i <= 10; i++) {
 
-        const value = progress[i] || 0;
+    for (
+        let i = 1;
+        i <= 10;
+        i++
+    ) {
+
+        const value =
+            progress[i] || 0;
+
 
         total += value;
 
+
         if (value >= 100) {
+
             completed++;
+
         }
 
     }
 
-    const overall = Math.round(total / 10);
 
-    document.getElementById("overallPercent")
-        .textContent = overall + "%";
+    const overall =
+        Math.round(total / 10);
 
-    document.getElementById("overallFill")
-        .style.width = overall + "%";
 
-    document.getElementById("overallInfo")
-        .textContent =
+    document.getElementById(
+        "overallPercent"
+    ).textContent =
+        overall + "%";
+
+
+    document.getElementById(
+        "overallFill"
+    ).style.width =
+        overall + "%";
+
+
+    document.getElementById(
+        "overallInfo"
+    ).textContent =
         `${completed} of 10 lessons completed`;
+
 }
 
 
-/* CLOSE LESSON */
+/* =========================================================
+   CLOSE LESSON
+   ========================================================= */
 
 function closeLesson() {
 
-    document.getElementById("lessonView")
-        .classList.remove("active");
+    document.getElementById(
+        "lessonView"
+    ).classList.remove(
+        "active"
+    );
+
 
     currentLesson = null;
 
+
     window.scrollTo({
+
         top: 0,
+
         behavior: "smooth"
+
     });
 
 }
 
 
-/* START */
+/* =========================================================
+   START
+   ========================================================= */
 
 renderLessons();
 
