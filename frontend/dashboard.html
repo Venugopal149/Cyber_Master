@@ -10,1237 +10,815 @@
 
 /* =========================================================
    CYBER MASTER DASHBOARD
-   COLORFUL FUTURISTIC CYBER THEME
+   COLORFUL CYBER THEME
    ========================================================= */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+:root {
+    --green: #00ff66;
+    --cyan: #00eaff;
+    --blue: #268cff;
+    --purple: #9b4dff;
+    --pink: #ff2bd6;
+    --orange: #ff9d00;
+    --red: #ff3158;
+
+    --bg: #030609;
+    --panel: rgba(7, 14, 19, 0.88);
+    --panel2: rgba(10, 20, 27, 0.92);
+
+    --text: #eafff4;
+    --muted: #8ca6a0;
+
+    --border: rgba(0, 255, 102, 0.25);
 }
-
-:root{
-    --green:#00ff88;
-    --cyan:#00eaff;
-    --blue:#3b82ff;
-    --purple:#9b5cff;
-    --pink:#ff2bd6;
-    --orange:#ff8a00;
-    --yellow:#ffe600;
-    --red:#ff3b5c;
-
-    --bg:#03050a;
-    --panel:rgba(10,15,27,.86);
-    --text:#ffffff;
-    --muted:#8f9bb3;
-}
-
-body{
-    font-family:"Segoe UI",Arial,sans-serif;
-
-    background:
-        radial-gradient(
-            circle at 10% 10%,
-            rgba(0,255,136,.13),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 90% 10%,
-            rgba(255,43,214,.13),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 50% 90%,
-            rgba(59,130,255,.12),
-            transparent 30%
-        ),
-        #03050a;
-
-    color:white;
-    min-height:100vh;
-    overflow-x:hidden;
-}
-
 
 /* =========================================================
-   CYBER BACKGROUND
+   RESET
    ========================================================= */
 
-.cyber-background{
-    position:fixed;
-    inset:0;
-
-    z-index:-10;
-
-    overflow:hidden;
-
-    pointer-events:none;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
 
-/* GRID */
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #020508;
+    color: var(--text);
+    overflow-x: hidden;
+}
 
-.cyber-background::before{
-    content:"";
+/* =========================================================
+   ANIMATED CYBER BACKGROUND
+   ========================================================= */
 
-    position:absolute;
-    inset:0;
+.cyber-background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,255,102,0.08), transparent 25%),
+        radial-gradient(circle at 85% 15%, rgba(0,234,255,0.08), transparent 25%),
+        radial-gradient(circle at 75% 80%, rgba(155,77,255,0.09), transparent 28%),
+        radial-gradient(circle at 20% 80%, rgba(255,43,214,0.06), transparent 25%),
+        #020508;
+}
+
+.cyber-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
 
     background-image:
-        linear-gradient(
-            rgba(0,255,136,.045) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(0,234,255,.045) 1px,
-            transparent 1px
-        );
+        linear-gradient(rgba(0,255,102,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,234,255,0.035) 1px, transparent 1px);
 
-    background-size:45px 45px;
+    background-size: 45px 45px;
 
-    animation:gridMove 18s linear infinite;
+    animation: gridMove 12s linear infinite;
 }
 
-@keyframes gridMove{
-
-    from{
-        transform:translateY(0);
+@keyframes gridMove {
+    from {
+        transform: translateY(0);
     }
 
-    to{
-        transform:translateY(45px);
+    to {
+        transform: translateY(45px);
     }
 }
-
 
 /* =========================================================
-   NEW CYBER CIRCUIT EFFECT
+   CIRCUITS
    ========================================================= */
 
-.circuit{
-    position:absolute;
-
-    opacity:.55;
+.circuit {
+    position: absolute;
+    height: 2px;
+    opacity: 0.35;
+    filter: blur(0.3px);
 }
 
-.circuit::before,
-.circuit::after{
-    content:"";
-
-    position:absolute;
-
-    background:linear-gradient(
+.circuit.one {
+    width: 55%;
+    top: 20%;
+    left: -10%;
+    background: linear-gradient(
         90deg,
         transparent,
         var(--green),
         var(--cyan),
         transparent
     );
-
-    box-shadow:
-        0 0 8px var(--green),
-        0 0 15px var(--cyan);
+    animation: circuitMove1 8s linear infinite;
 }
 
-
-/* horizontal circuit */
-
-.circuit.one{
-    width:520px;
-    height:2px;
-
-    left:-550px;
-    top:18%;
-
-    animation:circuitMove1 9s linear infinite;
-}
-
-.circuit.one::before{
-    width:520px;
-    height:2px;
-}
-
-
-/* second circuit */
-
-.circuit.two{
-    width:420px;
-    height:2px;
-
-    right:-450px;
-    top:42%;
-
-    animation:circuitMove2 12s linear infinite;
-}
-
-.circuit.two::before{
-    width:420px;
-    height:2px;
-
-    background:linear-gradient(
+.circuit.two {
+    width: 45%;
+    top: 62%;
+    right: -10%;
+    background: linear-gradient(
         90deg,
         transparent,
-        var(--pink),
         var(--purple),
+        var(--pink),
         transparent
     );
-
-    box-shadow:
-        0 0 8px var(--pink),
-        0 0 15px var(--purple);
+    animation: circuitMove2 10s linear infinite;
 }
 
-
-/* third circuit */
-
-.circuit.three{
-    width:600px;
-    height:2px;
-
-    left:-650px;
-    bottom:22%;
-
-    animation:circuitMove3 15s linear infinite;
-}
-
-.circuit.three::before{
-    width:600px;
-    height:2px;
-
-    background:linear-gradient(
+.circuit.three {
+    width: 40%;
+    top: 82%;
+    left: -10%;
+    background: linear-gradient(
         90deg,
         transparent,
         var(--blue),
         var(--cyan),
         transparent
     );
+    animation: circuitMove1 12s linear infinite;
 }
 
-
-/* circuit vertical branches */
-
-.circuit.one::after{
-    width:2px;
-    height:80px;
-
-    left:120px;
-    top:0;
-
-    background:linear-gradient(
-        180deg,
-        var(--green),
-        transparent
-    );
-}
-
-.circuit.two::after{
-    width:2px;
-    height:100px;
-
-    right:80px;
-    top:0;
-
-    background:linear-gradient(
-        180deg,
-        var(--pink),
-        transparent
-    );
-}
-
-.circuit.three::after{
-    width:2px;
-    height:70px;
-
-    left:300px;
-    bottom:0;
-
-    background:linear-gradient(
-        180deg,
-        transparent,
-        var(--cyan)
-    );
-}
-
-
-@keyframes circuitMove1{
-
-    0%{
-        transform:translateX(0);
+@keyframes circuitMove1 {
+    from {
+        transform: translateX(-20%);
     }
 
-    100%{
-        transform:translateX(calc(100vw + 1100px));
+    to {
+        transform: translateX(220%);
     }
 }
 
-@keyframes circuitMove2{
-
-    0%{
-        transform:translateX(0);
+@keyframes circuitMove2 {
+    from {
+        transform: translateX(120%);
     }
 
-    100%{
-        transform:translateX(calc(-100vw - 900px));
-    }
-}
-
-@keyframes circuitMove3{
-
-    0%{
-        transform:translateX(0);
-    }
-
-    100%{
-        transform:translateX(calc(100vw + 1200px));
+    to {
+        transform: translateX(-220%);
     }
 }
-
 
 /* =========================================================
-   FLOATING GLOW
+   FLOATING GLOWS
    ========================================================= */
 
-.glow{
-    position:fixed;
-
-    width:250px;
-    height:250px;
-
-    border-radius:50%;
-
-    filter:blur(90px);
-
-    opacity:.16;
-
-    pointer-events:none;
-
-    z-index:-5;
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.12;
+    pointer-events: none;
 }
 
-.glow.green{
-    background:var(--green);
-
-    top:5%;
-    left:15%;
-
-    animation:float1 8s infinite alternate;
+.glow.green {
+    width: 350px;
+    height: 350px;
+    background: var(--green);
+    top: 5%;
+    left: 20%;
+    animation: floatGlow 8s ease-in-out infinite;
 }
 
-.glow.pink{
-    background:var(--pink);
-
-    right:5%;
-    top:20%;
-
-    animation:float2 10s infinite alternate;
+.glow.pink {
+    width: 300px;
+    height: 300px;
+    background: var(--pink);
+    right: 5%;
+    top: 35%;
+    animation: floatGlow 10s ease-in-out infinite reverse;
 }
 
-.glow.blue{
-    background:var(--blue);
-
-    bottom:5%;
-    left:40%;
-
-    animation:float3 9s infinite alternate;
+.glow.blue {
+    width: 320px;
+    height: 320px;
+    background: var(--blue);
+    left: 35%;
+    bottom: 0;
+    animation: floatGlow 9s ease-in-out infinite;
 }
 
-@keyframes float1{
-
-    from{
-        transform:translate(0,0);
+@keyframes floatGlow {
+    0%, 100% {
+        transform: translate(0, 0);
     }
 
-    to{
-        transform:translate(100px,70px);
+    50% {
+        transform: translate(40px, -30px);
     }
 }
-
-@keyframes float2{
-
-    from{
-        transform:translate(0,0);
-    }
-
-    to{
-        transform:translate(-80px,100px);
-    }
-}
-
-@keyframes float3{
-
-    from{
-        transform:translate(0,0);
-    }
-
-    to{
-        transform:translate(100px,-80px);
-    }
-}
-
 
 /* =========================================================
-   LAYOUT
+   APP
    ========================================================= */
 
-.app{
-    display:flex;
-    min-height:100vh;
+.app {
+    min-height: 100vh;
 }
-
 
 /* =========================================================
    SIDEBAR
    ========================================================= */
 
-.sidebar{
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
 
-    width:275px;
+    width: 275px;
 
-    min-height:100vh;
+    padding: 25px 18px;
 
     background:
         linear-gradient(
             180deg,
-            rgba(4,10,17,.97),
-            rgba(7,5,18,.96)
+            rgba(3,12,15,0.97),
+            rgba(5,9,15,0.96)
         );
 
-    border-right:1px solid rgba(0,255,136,.25);
+    border-right: 1px solid rgba(0,255,102,0.22);
 
     box-shadow:
-        5px 0 30px rgba(0,255,136,.08),
-        inset -1px 0 20px rgba(155,92,255,.05);
+        5px 0 40px rgba(0,255,102,0.05),
+        inset -1px 0 rgba(0,234,255,0.08);
 
-    padding:24px 18px;
+    z-index: 100;
 
-    position:fixed;
-
-    left:0;
-    top:0;
-
-    z-index:50;
+    overflow-y: auto;
 }
-
 
 /* =========================================================
    LOGO
    ========================================================= */
 
-.logo-area{
+.logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    height:80px;
+    min-height: 80px;
 
-    display:flex;
+    margin-bottom: 28px;
 
-    align-items:center;
+    padding-bottom: 20px;
 
-    justify-content:center;
-
-    margin-bottom:25px;
-
-    border-bottom:1px solid rgba(0,255,136,.18);
+    border-bottom: 1px solid rgba(0,255,102,0.15);
 }
 
-.logo-area img{
+.logo-area img {
+    max-width: 205px;
+    max-height: 70px;
 
-    max-width:220px;
-    max-height:65px;
+    object-fit: contain;
 
-    object-fit:contain;
+    filter:
+        drop-shadow(0 0 8px rgba(0,255,102,0.55))
+        drop-shadow(0 0 18px rgba(0,234,255,0.22));
+
+    transition: 0.3s ease;
 }
 
+.logo-area img:hover {
+    filter:
+        drop-shadow(0 0 12px rgba(0,255,102,0.8))
+        drop-shadow(0 0 25px rgba(0,234,255,0.4));
+}
 
 /* fallback */
+.logo-text {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 3px;
 
-.logo-fallback{
+    color: var(--green);
 
-    font-size:23px;
+    text-shadow:
+        0 0 8px var(--green),
+        0 0 18px rgba(0,255,102,0.5);
+}
 
-    font-weight:900;
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
 
-    letter-spacing:2px;
+.nav-title {
+    color: #66827a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+
+    margin: 20px 10px 10px;
+}
+
+.nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 13px;
+    margin-bottom: 6px;
+
+    border-radius: 9px;
+
+    color: #9bb0ab;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+
+    transition: 0.25s ease;
+
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: var(--green);
+
+    transform: scaleY(0);
+
+    transition: 0.25s ease;
+}
+
+.nav-link:hover {
+    color: white;
+
+    transform: translateX(4px);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,255,102,0.10),
+            rgba(0,234,255,0.05),
+            transparent
+        );
+
+    border-color: rgba(0,255,102,0.18);
+
+    box-shadow:
+        0 0 15px rgba(0,255,102,0.08);
+}
+
+.nav-link:hover::before {
+    transform: scaleY(1);
+}
+
+.nav-link.active {
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,255,102,0.16),
+            rgba(0,234,255,0.07),
+            transparent
+        );
+
+    border-color: rgba(0,255,102,0.28);
+
+    box-shadow:
+        0 0 20px rgba(0,255,102,0.10),
+        inset 0 0 20px rgba(0,255,102,0.03);
+}
+
+.nav-link.active::before {
+    transform: scaleY(1);
+}
+
+/* =========================================================
+   COLORFUL NAV ICONS
+   ========================================================= */
+
+.icon {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    font-size: 17px;
+
+    background: rgba(255,255,255,0.04);
+
+    transition: 0.3s ease;
+}
+
+.nav-link:hover .icon {
+    transform: scale(1.12) rotate(-3deg);
+}
+
+/* individual colors */
+
+.nav-link:nth-of-type(1) .icon {
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green);
+    background: rgba(0,255,102,0.09);
+}
+
+.nav-link:nth-of-type(2) .icon {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+    background: rgba(0,234,255,0.09);
+}
+
+.nav-link:nth-of-type(3) .icon {
+    color: var(--red);
+    text-shadow: 0 0 10px var(--red);
+    background: rgba(255,49,88,0.09);
+}
+
+.nav-link:nth-of-type(4) .icon {
+    color: var(--purple);
+    text-shadow: 0 0 10px var(--purple);
+    background: rgba(155,77,255,0.09);
+}
+
+.nav-link:nth-of-type(5) .icon {
+    color: var(--orange);
+    text-shadow: 0 0 10px var(--orange);
+    background: rgba(255,157,0,0.09);
+}
+
+.nav-link:nth-of-type(6) .icon {
+    color: var(--blue);
+    text-shadow: 0 0 10px var(--blue);
+    background: rgba(38,140,255,0.09);
+}
+
+.nav-link:nth-of-type(7) .icon {
+    color: var(--pink);
+    text-shadow: 0 0 10px var(--pink);
+    background: rgba(255,43,214,0.09);
+}
+
+.nav-link:nth-of-type(8) .icon {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+    background: rgba(0,234,255,0.09);
+}
+
+.nav-link:nth-of-type(9) .icon {
+    color: var(--orange);
+    text-shadow: 0 0 10px var(--orange);
+    background: rgba(255,157,0,0.09);
+}
+
+.nav-link:nth-of-type(10) .icon {
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green);
+    background: rgba(0,255,102,0.09);
+}
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.main {
+    margin-left: 275px;
+    padding: 25px 30px 50px;
+}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 20px;
+
+    margin-bottom: 25px;
+
+    background: rgba(5,12,16,0.76);
+
+    border: 1px solid rgba(0,255,102,0.13);
+
+    border-radius: 12px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 25px rgba(0,255,102,0.04);
+}
+
+.platform-title {
+    color: var(--cyan);
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 8px rgba(0,234,255,0.45);
+}
+
+.command-title {
+    font-size: 20px;
+    font-weight: 800;
+
+    margin-top: 4px;
 
     background:
         linear-gradient(
             90deg,
             var(--green),
             var(--cyan),
+            var(--blue),
             var(--purple),
             var(--pink)
         );
 
-    -webkit-background-clip:text;
-
-    color:transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
-
-.nav-title{
-
-    color:#657089;
-
-    font-size:11px;
-
-    letter-spacing:2px;
-
-    margin:20px 12px 10px;
-
-    text-transform:uppercase;
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
-.nav{
+.system-online {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 
-    display:flex;
+    color: var(--green);
 
-    flex-direction:column;
-
-    gap:7px;
+    font-size: 11px;
+    font-weight: bold;
 }
 
-.nav a{
+.online-dot {
+    width: 8px;
+    height: 8px;
 
-    position:relative;
+    border-radius: 50%;
 
-    display:flex;
-
-    align-items:center;
-
-    gap:14px;
-
-    padding:13px 15px;
-
-    border-radius:13px;
-
-    color:#aeb8ce;
-
-    text-decoration:none;
-
-    font-size:14px;
-
-    font-weight:600;
-
-    border:1px solid transparent;
-
-    transition:.3s;
-
-    overflow:hidden;
-}
-
-.nav a:hover{
-
-    color:white;
-
-    border-color:rgba(0,255,136,.4);
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0,255,136,.12),
-            rgba(0,234,255,.07)
-        );
+    background: var(--green);
 
     box-shadow:
-        0 0 20px rgba(0,255,136,.1);
+        0 0 7px var(--green),
+        0 0 15px var(--green);
 
-    transform:translateX(4px);
+    animation: pulse 1.5s infinite;
 }
 
-.nav a.active{
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 
-    color:white;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0,255,136,.2),
-            rgba(0,234,255,.12),
-            rgba(155,92,255,.1)
-        );
-
-    border:1px solid rgba(0,255,136,.5);
-
-    box-shadow:
-        0 0 20px rgba(0,255,136,.15);
+    50% {
+        opacity: 0.5;
+        transform: scale(0.75);
+    }
 }
 
-.nav-icon{
-
-    width:34px;
-
-    height:34px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:9px;
-
-    font-size:17px;
-
-    background:rgba(255,255,255,.04);
-
-    flex-shrink:0;
+.clock {
+    color: #9db5b0;
+    font-family: monospace;
+    font-size: 12px;
 }
 
-.nav a:nth-child(1) .nav-icon{
-    color:var(--green);
-}
+.avatar {
+    width: 38px;
+    height: 38px;
 
-.nav a:nth-child(2) .nav-icon{
-    color:var(--cyan);
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-.nav a:nth-child(3) .nav-icon{
-    color:var(--purple);
-}
-
-.nav a:nth-child(4) .nav-icon{
-    color:var(--pink);
-}
-
-.nav a:nth-child(5) .nav-icon{
-    color:var(--orange);
-}
-
-.nav a:nth-child(6) .nav-icon{
-    color:var(--yellow);
-}
-
-.nav a:nth-child(7) .nav-icon{
-    color:var(--blue);
-}
-
-.nav a:nth-child(8) .nav-icon{
-    color:var(--red);
-}
-
-.nav a:nth-child(9) .nav-icon{
-    color:var(--cyan);
-}
-
-.nav a:nth-child(10) .nav-icon{
-    color:var(--purple);
-}
-
-
-/* =========================================================
-   MAIN
-   ========================================================= */
-
-.main{
-
-    margin-left:275px;
-
-    width:calc(100% - 275px);
-
-    padding:25px 32px 50px;
-}
-
-
-/* =========================================================
-   TOP BAR
-   ========================================================= */
-
-.topbar{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-bottom:25px;
-}
-
-.page-label{
-
-    color:#69758c;
-
-    font-size:12px;
-
-    letter-spacing:2px;
-
-    text-transform:uppercase;
-}
-
-.page-title{
-
-    font-size:25px;
-
-    margin-top:5px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #fff,
-            var(--cyan),
-            var(--green)
-        );
-
-    -webkit-background-clip:text;
-
-    color:transparent;
-}
-
-.user-area{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:14px;
-}
-
-.clock{
-
-    padding:9px 15px;
-
-    border-radius:10px;
-
-    color:var(--cyan);
-
-    border:1px solid rgba(0,234,255,.25);
-
-    background:rgba(0,234,255,.05);
-
-    font-family:monospace;
-
-    font-size:13px;
-}
-
-.avatar{
-
-    width:44px;
-
-    height:44px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:50%;
-
-    font-weight:bold;
+    border-radius: 10px;
 
     background:
         linear-gradient(
             135deg,
             var(--green),
             var(--cyan),
-            var(--purple),
-            var(--pink)
+            var(--blue)
         );
 
-    color:#000;
+    color: #00100a;
+
+    font-weight: 900;
 
     box-shadow:
-        0 0 15px rgba(0,255,136,.4),
-        0 0 30px rgba(255,43,214,.15);
+        0 0 15px rgba(0,255,102,0.25);
 }
-
-.online{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    gap:6px;
-
-    color:var(--green);
-
-    font-size:11px;
-}
-
-.online-dot{
-
-    width:7px;
-
-    height:7px;
-
-    border-radius:50%;
-
-    background:var(--green);
-
-    box-shadow:0 0 10px var(--green);
-
-    animation:pulse 1.5s infinite;
-}
-
-@keyframes pulse{
-
-    0%,100%{
-        opacity:1;
-        transform:scale(1);
-    }
-
-    50%{
-        opacity:.4;
-        transform:scale(.7);
-    }
-}
-
 
 /* =========================================================
    HERO
    ========================================================= */
 
-.hero{
+.hero {
+    position: relative;
 
-    position:relative;
+    padding: 38px;
 
-    min-height:230px;
+    margin-bottom: 25px;
 
-    padding:32px;
+    border-radius: 16px;
 
-    border-radius:24px;
-
-    overflow:hidden;
-
-    border:1px solid rgba(0,255,136,.25);
+    overflow: hidden;
 
     background:
         linear-gradient(
-            120deg,
-            rgba(0,255,136,.10),
-            rgba(0,234,255,.07),
-            rgba(155,92,255,.10),
-            rgba(255,43,214,.08)
+            135deg,
+            rgba(0,255,102,0.08),
+            rgba(0,234,255,0.04),
+            rgba(155,77,255,0.06),
+            rgba(255,43,214,0.03)
         ),
-        rgba(7,10,18,.85);
+        rgba(5,12,16,0.88);
+
+    border: 1px solid rgba(0,255,102,0.22);
 
     box-shadow:
-        0 0 30px rgba(0,255,136,.08),
-        inset 0 0 50px rgba(155,92,255,.03);
+        0 0 35px rgba(0,255,102,0.07);
 }
 
-.hero::before{
+.hero::before {
+    content: "";
 
-    content:"";
+    position: absolute;
 
-    position:absolute;
+    left: 0;
+    right: 0;
+    top: 0;
 
-    width:400px;
-
-    height:400px;
-
-    right:-150px;
-
-    top:-220px;
-
-    border-radius:50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,43,214,.25),
-            transparent 65%
-        );
-
-    animation:heroGlow 5s infinite alternate;
-}
-
-@keyframes heroGlow{
-
-    from{
-        transform:scale(1);
-    }
-
-    to{
-        transform:scale(1.3);
-    }
-}
-
-.hero-content{
-
-    position:relative;
-
-    z-index:2;
-
-    max-width:700px;
-}
-
-.hero-small{
-
-    color:var(--green);
-
-    font-size:12px;
-
-    letter-spacing:2px;
-
-    margin-bottom:10px;
-}
-
-.hero h1{
-
-    font-size:clamp(30px,4vw,48px);
-
-    line-height:1.1;
-
-    margin-bottom:13px;
+    height: 2px;
 
     background:
         linear-gradient(
             90deg,
-            #ffffff,
-            var(--cyan),
             var(--green),
+            var(--cyan),
+            var(--blue),
             var(--purple),
             var(--pink)
         );
 
-    background-size:250% auto;
-
-    -webkit-background-clip:text;
-
-    color:transparent;
-
-    animation:rainbowText 5s linear infinite;
+    box-shadow:
+        0 0 15px rgba(0,234,255,0.6);
 }
 
-@keyframes rainbowText{
+.hero::after {
+    content: "";
 
-    to{
-        background-position:250% center;
-    }
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: -80px;
+    top: -100px;
+
+    border-radius: 50%;
+
+    background: var(--cyan);
+
+    filter: blur(100px);
+
+    opacity: 0.08;
 }
 
-.hero p{
+.hero small {
+    color: var(--green);
 
-    color:#a6b1c7;
-
-    max-width:620px;
-
-    line-height:1.6;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
 }
 
-.hero-buttons{
+.hero h1 {
+    margin-top: 10px;
 
-    display:flex;
+    font-size: clamp(30px, 4vw, 48px);
 
-    gap:12px;
-
-    margin-top:22px;
-}
-
-.btn{
-
-    padding:12px 21px;
-
-    border-radius:10px;
-
-    border:1px solid;
-
-    color:white;
-
-    font-weight:700;
-
-    text-decoration:none;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-    display:inline-block;
-}
-
-.btn-primary{
-
-    border-color:var(--green);
+    line-height: 1.1;
 
     background:
         linear-gradient(
             90deg,
-            rgba(0,255,136,.18),
-            rgba(0,234,255,.14)
+            white,
+            var(--green),
+            var(--cyan)
         );
 
-    box-shadow:
-        0 0 15px rgba(0,255,136,.18);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 0 25px rgba(0,255,102,0.10);
 }
 
-.btn-primary:hover{
+.hero p {
+    margin-top: 12px;
 
-    transform:translateY(-3px);
+    max-width: 650px;
 
-    box-shadow:
-        0 0 20px rgba(0,255,136,.5),
-        0 0 45px rgba(0,234,255,.15);
+    color: #8da49f;
+
+    line-height: 1.6;
 }
-
-.btn-secondary{
-
-    border-color:var(--purple);
-
-    background:rgba(155,92,255,.08);
-}
-
-.btn-secondary:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:
-        0 0 20px rgba(155,92,255,.5);
-}
-
 
 /* =========================================================
-   STATS
+   BUTTONS
    ========================================================= */
 
-.stats{
+.hero-buttons {
+    display: flex;
+    gap: 13px;
 
-    display:grid;
+    margin-top: 25px;
 
-    grid-template-columns:repeat(4,1fr);
-
-    gap:18px;
-
-    margin-top:22px;
+    flex-wrap: wrap;
 }
 
-.stat-card{
+.btn {
+    position: relative;
 
-    position:relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    padding:21px;
+    padding: 13px 20px;
 
-    min-height:145px;
+    border-radius: 9px;
 
-    border-radius:18px;
+    text-decoration: none;
 
-    background:rgba(9,13,24,.82);
+    font-size: 12px;
+    font-weight: 800;
 
-    border:1px solid;
+    letter-spacing: 0.8px;
 
-    overflow:hidden;
+    overflow: hidden;
 
-    transition:.3s;
+    transition: 0.3s ease;
 }
 
-.stat-card:hover{
+.btn::before {
+    content: "";
 
-    transform:translateY(-7px) scale(1.01);
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.35),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: 0.6s;
 }
 
-.stat-card::after{
-
-    content:"";
-
-    position:absolute;
-
-    width:100px;
-
-    height:100px;
-
-    right:-40px;
-
-    bottom:-45px;
-
-    border-radius:50%;
-
-    filter:blur(20px);
-
-    opacity:.35;
+.btn:hover::before {
+    left: 130%;
 }
 
-.stat-green{
-    border-color:rgba(0,255,136,.35);
-}
-
-.stat-green::after{
-    background:var(--green);
-}
-
-.stat-cyan{
-    border-color:rgba(0,234,255,.35);
-}
-
-.stat-cyan::after{
-    background:var(--cyan);
-}
-
-.stat-purple{
-    border-color:rgba(155,92,255,.35);
-}
-
-.stat-purple::after{
-    background:var(--purple);
-}
-
-.stat-pink{
-    border-color:rgba(255,43,214,.35);
-}
-
-.stat-pink::after{
-    background:var(--pink);
-}
-
-.stat-icon{
-
-    font-size:26px;
-
-    margin-bottom:13px;
-}
-
-.stat-green .stat-icon{
-    color:var(--green);
-}
-
-.stat-cyan .stat-icon{
-    color:var(--cyan);
-}
-
-.stat-purple .stat-icon{
-    color:var(--purple);
-}
-
-.stat-pink .stat-icon{
-    color:var(--pink);
-}
-
-.stat-number{
-
-    font-size:28px;
-
-    font-weight:900;
-}
-
-.stat-name{
-
-    color:#8591a8;
-
-    font-size:12px;
-
-    margin-top:4px;
-}
-
-
-/* =========================================================
-   SECTION
-   ========================================================= */
-
-.section-head{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin:30px 0 16px;
-}
-
-.section-head h2{
-
-    font-size:20px;
-}
-
-.section-head h2 span{
-
-    color:var(--green);
-}
-
-.section-head a{
-
-    color:var(--cyan);
-
-    font-size:12px;
-
-    text-decoration:none;
-}
-
-
-/* =========================================================
-   CONTENT GRID
-   ========================================================= */
-
-.content-grid{
-
-    display:grid;
-
-    grid-template-columns:2fr 1fr;
-
-    gap:20px;
-}
-
-
-/* =========================================================
-   LEARNING CARD
-   ========================================================= */
-
-.learning-card{
-
-    position:relative;
-
-    padding:25px;
-
-    border-radius:20px;
-
-    background:rgba(9,13,24,.85);
-
-    border:1px solid rgba(0,234,255,.22);
-
-    overflow:hidden;
-}
-
-.lesson-row{
-
-    position:relative;
-
-    display:flex;
-
-    align-items:center;
-
-    gap:16px;
-
-    padding:15px;
-
-    margin-bottom:10px;
-
-    border-radius:13px;
-
-    background:rgba(255,255,255,.025);
-
-    border:1px solid rgba(255,255,255,.05);
-
-    transition:.3s;
-}
-
-.lesson-row:hover{
-
-    background:rgba(0,255,136,.055);
-
-    border-color:rgba(0,255,136,.25);
-
-    transform:translateX(5px);
-}
-
-.lesson-number{
-
-    width:40px;
-
-    height:40px;
-
-    border-radius:11px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-weight:900;
-
-    color:#000;
+.btn-primary {
+    color: #001006;
 
     background:
         linear-gradient(
@@ -1250,847 +828,1347 @@ body{
         );
 
     box-shadow:
-        0 0 15px rgba(0,255,136,.25);
+        0 0 12px rgba(0,255,102,0.25),
+        0 0 25px rgba(0,234,255,0.12);
 }
 
-.lesson-info{
+.btn-primary:hover {
+    transform: translateY(-3px);
 
-    flex:1;
+    box-shadow:
+        0 0 18px rgba(0,255,102,0.45),
+        0 0 35px rgba(0,234,255,0.22);
 }
 
-.lesson-info strong{
+.btn-secondary {
+    color: white;
 
-    display:block;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(155,77,255,0.85),
+            rgba(255,43,214,0.75)
+        );
 
-    font-size:14px;
+    border: 1px solid rgba(255,43,214,0.45);
+
+    box-shadow:
+        0 0 15px rgba(155,77,255,0.16);
 }
 
-.lesson-info small{
+.btn-secondary:hover {
+    transform: translateY(-3px);
 
-    color:#77839a;
-
-    font-size:11px;
+    box-shadow:
+        0 0 20px rgba(255,43,214,0.32),
+        0 0 35px rgba(155,77,255,0.2);
 }
 
-.progress-mini{
+/* =========================================================
+   STATS
+   ========================================================= */
 
-    width:100px;
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 25px;
 }
 
-.progress-bar{
+.stat-card {
+    --accent: var(--green);
 
-    height:6px;
+    position: relative;
 
-    border-radius:20px;
+    padding: 22px;
 
-    background:#171d2a;
+    border-radius: 13px;
 
-    overflow:hidden;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,20,25,0.94),
+            rgba(5,10,14,0.94)
+        );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--accent) 25%,
+        transparent
+    );
+
+    overflow: hidden;
+
+    transition: 0.3s ease;
 }
 
-.progress-fill{
+.stat-card:nth-child(1) {
+    --accent: var(--green);
+}
 
-    height:100%;
+.stat-card:nth-child(2) {
+    --accent: var(--cyan);
+}
 
-    border-radius:20px;
+.stat-card:nth-child(3) {
+    --accent: var(--purple);
+}
+
+.stat-card:nth-child(4) {
+    --accent: var(--pink);
+}
+
+.stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    top: 0;
+
+    height: 2px;
+
+    background: var(--accent);
+
+    box-shadow:
+        0 0 12px var(--accent);
+}
+
+.stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    right: -35px;
+    bottom: -45px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    filter: blur(45px);
+
+    opacity: 0.10;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 25px color-mix(
+            in srgb,
+            var(--accent) 15%,
+            transparent
+        );
+}
+
+.stat-icon {
+    font-size: 23px;
+
+    color: var(--accent);
+
+    text-shadow:
+        0 0 10px var(--accent);
+}
+
+.stat-number {
+    margin-top: 12px;
+
+    font-size: 30px;
+    font-weight: 900;
+
+    color: white;
+}
+
+.stat-label {
+    margin-top: 5px;
+
+    color: #849b95;
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+}
+
+.section-title h2 {
+    font-size: 17px;
+
+    color: white;
+}
+
+.section-title span {
+    color: var(--cyan);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   MAIN GRID
+   ========================================================= */
+
+.two-columns {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(300px, 0.8fr);
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.panel {
+    position: relative;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8,17,22,0.94),
+            rgba(4,9,13,0.94)
+        );
+
+    border: 1px solid rgba(0,255,102,0.15);
+
+    overflow: hidden;
+}
+
+.panel::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--green),
+            var(--cyan),
+            var(--purple),
+            transparent
+        );
+
+    opacity: 0.65;
+}
+
+/* =========================================================
+   LEARNING HUB
+   ========================================================= */
+
+.lesson-row {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        55px
+        1fr
+        100px;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.025);
+
+    border: 1px solid rgba(255,255,255,0.06);
+
+    transition: 0.3s ease;
+
+    overflow: hidden;
+}
+
+.lesson-row::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 12px var(--green);
+}
+
+.lesson-row:nth-child(2)::before {
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.lesson-row:nth-child(3)::before {
+    background: var(--purple);
+    box-shadow: 0 0 12px var(--purple);
+}
+
+.lesson-row:nth-child(4)::before {
+    background: var(--pink);
+    box-shadow: 0 0 12px var(--pink);
+}
+
+.lesson-row:hover {
+    transform: translateX(4px);
+
+    background: rgba(0,255,102,0.045);
+
+    border-color: rgba(0,234,255,0.20);
+}
+
+.lesson-number {
+    font-size: 20px;
+    font-weight: 900;
+
+    color: var(--green);
+
+    text-shadow:
+        0 0 10px var(--green);
+}
+
+.lesson-row:nth-child(2) .lesson-number {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+}
+
+.lesson-row:nth-child(3) .lesson-number {
+    color: var(--purple);
+    text-shadow: 0 0 10px var(--purple);
+}
+
+.lesson-row:nth-child(4) .lesson-number {
+    color: var(--pink);
+    text-shadow: 0 0 10px var(--pink);
+}
+
+.lesson-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.lesson-status {
+    margin-top: 4px;
+
+    font-size: 10px;
+
+    color: var(--green);
+}
+
+.lesson-row:nth-child(3) .lesson-status,
+.lesson-row:nth-child(4) .lesson-status {
+    color: var(--orange);
+}
+
+.progress-area {
+    text-align: right;
+}
+
+.progress-percent {
+    font-size: 11px;
+    color: #a9bab5;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 5px;
+
+    margin-top: 7px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.07);
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+
+    border-radius: inherit;
 
     background:
         linear-gradient(
             90deg,
             var(--green),
             var(--cyan),
-            var(--purple)
+            var(--blue)
         );
 
     box-shadow:
-        0 0 10px rgba(0,255,136,.4);
+        0 0 10px rgba(0,255,102,0.35);
 }
 
-.progress-text{
-
-    display:block;
-
-    text-align:right;
-
-    color:#78849b;
-
-    font-size:10px;
-
-    margin-top:4px;
+.lesson-row:nth-child(3) .progress-fill {
+    background:
+        linear-gradient(
+            90deg,
+            var(--purple),
+            var(--pink)
+        );
 }
 
+.lesson-row:nth-child(4) .progress-fill {
+    background:
+        linear-gradient(
+            90deg,
+            var(--orange),
+            var(--pink)
+        );
+}
 
 /* =========================================================
    SECURITY SCORE
    ========================================================= */
 
-.score-card{
-
-    padding:25px;
-
-    border-radius:20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(155,92,255,.12),
-            rgba(255,43,214,.08),
-            rgba(0,234,255,.06)
-        );
-
-    border:1px solid rgba(155,92,255,.3);
-
-    text-align:center;
+.security-score {
+    text-align: center;
 }
 
-.score-card h3{
+.score-circle {
+    position: relative;
 
-    margin-bottom:18px;
-}
+    width: 175px;
+    height: 175px;
 
-.score-circle{
+    margin: 20px auto;
 
-    width:165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    height:165px;
-
-    border-radius:50%;
-
-    margin:10px auto 20px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-    position:relative;
+    border-radius: 50%;
 
     background:
         conic-gradient(
             var(--green) 0deg,
-            var(--cyan) 150deg,
-            var(--purple) 270deg,
-            var(--pink) 313deg,
-            #182031 313deg
+            var(--cyan) 145deg,
+            var(--blue) 260deg,
+            var(--purple) 313deg,
+            rgba(255,255,255,0.07) 313deg
         );
 
     box-shadow:
-        0 0 25px rgba(0,255,136,.25),
-        0 0 50px rgba(155,92,255,.12);
+        0 0 20px rgba(0,255,102,0.15),
+        0 0 40px rgba(0,234,255,0.08);
+
+    animation: scoreGlow 3s ease-in-out infinite;
 }
 
-.score-circle::before{
+.score-circle::before {
+    content: "";
 
-    content:"";
+    position: absolute;
 
-    position:absolute;
+    inset: 9px;
 
-    width:130px;
+    border-radius: 50%;
 
-    height:130px;
-
-    border-radius:50%;
-
-    background:#080c15;
+    background:
+        radial-gradient(
+            circle,
+            #0b1719,
+            #04090d
+        );
 }
 
-.score-value,
-.score-label{
+@keyframes scoreGlow {
+    0%, 100% {
+        filter: brightness(1);
+    }
 
-    position:relative;
-
-    z-index:2;
+    50% {
+        filter: brightness(1.18);
+    }
 }
 
-.score-value{
+.score-content {
+    position: relative;
+    z-index: 2;
+}
 
-    font-size:40px;
+.score-number {
+    font-size: 39px;
+    font-weight: 900;
 
-    font-weight:900;
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan)
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.score-total {
+    font-size: 12px;
+    color: #778e89;
+}
+
+.security-level {
+    color: var(--green);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 8px rgba(0,255,102,0.45);
+}
+
+/* =========================================================
+   QUICK ACCESS
+   ========================================================= */
+
+.quick-access {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 13px;
+
+    margin-bottom: 25px;
+}
+
+.quick-card {
+    position: relative;
+
+    padding: 20px;
+
+    min-height: 125px;
+
+    border-radius: 12px;
+
+    background: rgba(7,15,20,0.9);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    text-decoration: none;
+
+    overflow: hidden;
+
+    transition: 0.3s ease;
+}
+
+.quick-card:nth-child(1) {
+    --quick: var(--cyan);
+}
+
+.quick-card:nth-child(2) {
+    --quick: var(--purple);
+}
+
+.quick-card:nth-child(3) {
+    --quick: var(--pink);
+}
+
+.quick-card:nth-child(4) {
+    --quick: var(--orange);
+}
+
+.quick-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    top: 0;
+
+    height: 2px;
+
+    background: var(--quick);
+
+    box-shadow:
+        0 0 12px var(--quick);
+}
+
+.quick-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    right: -30px;
+    bottom: -30px;
+
+    border-radius: 50%;
+
+    background: var(--quick);
+
+    filter: blur(35px);
+
+    opacity: 0.10;
+}
+
+.quick-card:hover {
+    transform: translateY(-5px) scale(1.015);
+
+    border-color: var(--quick);
+
+    box-shadow:
+        0 0 25px color-mix(
+            in srgb,
+            var(--quick) 14%,
+            transparent
+        );
+}
+
+.quick-icon {
+    font-size: 27px;
+
+    color: var(--quick);
+
+    text-shadow:
+        0 0 12px var(--quick);
+}
+
+.quick-card h3 {
+    margin-top: 12px;
+
+    font-size: 13px;
+
+    color: white;
+}
+
+.quick-card p {
+    margin-top: 5px;
+
+    color: #718781;
+
+    font-size: 10px;
+}
+
+/* =========================================================
+   BOTTOM CARDS
+   ========================================================= */
+
+.bottom-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+.bottom-card {
+    position: relative;
+
+    padding: 21px;
+
+    min-height: 170px;
+
+    border-radius: 13px;
+
+    background: rgba(6,13,18,0.92);
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    overflow: hidden;
+}
+
+.bottom-card:nth-child(1) {
+    border-top: 2px solid var(--orange);
+}
+
+.bottom-card:nth-child(2) {
+    border-top: 2px solid var(--purple);
+}
+
+.bottom-card:nth-child(3) {
+    border-top: 2px solid var(--cyan);
+}
+
+.bottom-card h3 {
+    font-size: 13px;
+
+    margin-bottom: 15px;
+}
+
+.bottom-card:nth-child(1) h3 {
+    color: var(--orange);
+}
+
+.bottom-card:nth-child(2) h3 {
+    color: var(--purple);
+}
+
+.bottom-card:nth-child(3) h3 {
+    color: var(--cyan);
+}
+
+.bottom-card p,
+.bottom-card li {
+    color: #849994;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+.bottom-card ul {
+    padding-left: 17px;
+}
+
+/* =========================================================
+   WELCOME POPUP
+   ========================================================= */
+
+.welcome-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(0,255,102,0.10),
+            rgba(0,0,0,0.94) 60%
+        );
+
+    backdrop-filter: blur(8px);
+
+    animation: overlayIn 0.4s ease;
+}
+
+@keyframes overlayIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.welcome-box {
+    position: relative;
+
+    width: min(520px, 90%);
+
+    padding: 38px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7,20,18,0.97),
+            rgba(7,12,20,0.97)
+        );
+
+    border: 1px solid rgba(0,255,102,0.35);
+
+    box-shadow:
+        0 0 30px rgba(0,255,102,0.12),
+        0 0 70px rgba(0,234,255,0.07);
+
+    overflow: hidden;
+}
+
+.welcome-box::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    top: 0;
+
+    height: 3px;
 
     background:
         linear-gradient(
             90deg,
             var(--green),
             var(--cyan),
-            var(--purple)
+            var(--blue),
+            var(--purple),
+            var(--pink)
         );
 
-    -webkit-background-clip:text;
-
-    color:transparent;
-}
-
-.score-label{
-
-    font-size:10px;
-
-    color:#77849a;
-
-    letter-spacing:2px;
-}
-
-.score-status{
-
-    color:var(--green);
-
-    font-weight:700;
-
-    font-size:13px;
-}
-
-
-/* =========================================================
-   BOTTOM CARDS
-   ========================================================= */
-
-.bottom-grid{
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr 1fr;
-
-    gap:18px;
-
-    margin-top:20px;
-}
-
-.small-card{
-
-    padding:21px;
-
-    border-radius:18px;
-
-    background:rgba(8,12,22,.85);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    transition:.3s;
-}
-
-.small-card:hover{
-
-    transform:translateY(-5px);
-
-    border-color:rgba(255,255,255,.2);
-
     box-shadow:
-        0 0 25px rgba(0,234,255,.07);
+        0 0 18px var(--cyan);
 }
 
-.small-card h3{
+.welcome-box::after {
+    content: "";
 
-    font-size:15px;
+    position: absolute;
 
-    margin-bottom:15px;
+    width: 200px;
+    height: 200px;
+
+    right: -90px;
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    background: var(--purple);
+
+    filter: blur(80px);
+
+    opacity: 0.12;
 }
 
+.welcome-icon {
+    width: 70px;
+    height: 70px;
 
-/* mission */
+    margin: 0 auto 20px;
 
-.mission{
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    border-color:rgba(255,138,0,.3);
-}
+    border-radius: 18px;
 
-.mission-icon{
-
-    font-size:35px;
-
-    color:var(--orange);
-
-    margin-bottom:10px;
-}
-
-.mission p{
-
-    color:#8995aa;
-
-    font-size:12px;
-
-    line-height:1.6;
-}
-
-.mission button{
-
-    margin-top:15px;
-
-    border:1px solid var(--orange);
-
-    background:rgba(255,138,0,.08);
-
-    color:var(--orange);
-
-    padding:9px 15px;
-
-    border-radius:8px;
-
-    cursor:pointer;
-
-    font-weight:bold;
-}
-
-
-/* achievement */
-
-.achievement{
-
-    border-color:rgba(255,43,214,.25);
-}
-
-.badge{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    width:55px;
-
-    height:55px;
-
-    border-radius:50%;
-
-    font-size:25px;
-
-    margin-right:8px;
+    font-size: 35px;
 
     background:
         linear-gradient(
             135deg,
-            rgba(255,43,214,.2),
-            rgba(155,92,255,.18)
+            rgba(0,255,102,0.15),
+            rgba(0,234,255,0.12),
+            rgba(155,77,255,0.12)
         );
 
-    border:1px solid rgba(255,43,214,.35);
+    border: 1px solid rgba(0,255,102,0.25);
 
     box-shadow:
-        0 0 18px rgba(255,43,214,.15);
+        0 0 20px rgba(0,255,102,0.12);
 }
 
+.welcome-small {
+    color: var(--cyan);
 
-/* activity */
+    font-size: 10px;
 
-.activity{
+    letter-spacing: 2px;
 
-    border-color:rgba(0,234,255,.25);
+    font-weight: bold;
 }
 
-.activity-item{
+.welcome-box h2 {
+    margin-top: 10px;
 
-    display:flex;
+    font-size: 26px;
 
-    align-items:center;
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--purple),
+            var(--pink)
+        );
 
-    gap:10px;
-
-    padding:9px 0;
-
-    border-bottom:1px solid rgba(255,255,255,.05);
-
-    font-size:12px;
-
-    color:#9aa5b9;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-.activity-item:last-child{
+.welcome-box p {
+    margin-top: 12px;
 
-    border-bottom:none;
+    color: #8da39e;
+
+    font-size: 12px;
+
+    line-height: 1.7;
 }
 
-.activity-dot{
+.welcome-status {
+    margin: 20px auto;
 
-    width:8px;
+    padding: 10px 15px;
 
-    height:8px;
+    width: fit-content;
 
-    border-radius:50%;
+    border-radius: 8px;
 
-    background:var(--cyan);
+    color: var(--green);
 
-    box-shadow:
-        0 0 10px var(--cyan);
+    background: rgba(0,255,102,0.06);
+
+    border: 1px solid rgba(0,255,102,0.18);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
 }
 
+.welcome-start {
+    border: none;
+
+    cursor: pointer;
+
+    min-width: 150px;
+}
 
 /* =========================================================
-   QUICK ACCESS
+   SCROLLBAR
    ========================================================= */
 
-.quick-grid{
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(4,1fr);
-
-    gap:15px;
-
-    margin-top:20px;
+::-webkit-scrollbar {
+    width: 7px;
 }
 
-.quick-card{
-
-    padding:18px;
-
-    border-radius:16px;
-
-    background:rgba(8,12,22,.85);
-
-    text-decoration:none;
-
-    color:white;
-
-    border:1px solid rgba(255,255,255,.08);
-
-    transition:.3s;
-
-    text-align:center;
+::-webkit-scrollbar-track {
+    background: #030607;
 }
 
-.quick-card:hover{
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            var(--green),
+            var(--cyan),
+            var(--purple)
+        );
 
-    transform:translateY(-6px) scale(1.02);
-
-    border-color:var(--cyan);
-
-    box-shadow:
-        0 0 25px rgba(0,234,255,.12);
+    border-radius: 20px;
 }
-
-.quick-icon{
-
-    font-size:30px;
-
-    margin-bottom:9px;
-}
-
-.quick-card:nth-child(1) .quick-icon{
-    color:var(--cyan);
-}
-
-.quick-card:nth-child(2) .quick-icon{
-    color:var(--pink);
-}
-
-.quick-card:nth-child(3) .quick-icon{
-    color:var(--yellow);
-}
-
-.quick-card:nth-child(4) .quick-icon{
-    color:var(--purple);
-}
-
-.quick-title{
-
-    font-size:13px;
-
-    font-weight:700;
-}
-
-.quick-desc{
-
-    color:#758198;
-
-    font-size:10px;
-
-    margin-top:4px;
-}
-
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
 
-@media(max-width:1200px){
+@media (max-width: 1100px) {
 
-    .stats{
-        grid-template-columns:repeat(2,1fr);
+    .stats {
+        grid-template-columns:
+            repeat(2, 1fr);
     }
 
-    .content-grid{
-        grid-template-columns:1fr;
+    .quick-access {
+        grid-template-columns:
+            repeat(2, 1fr);
     }
 
-    .bottom-grid{
-        grid-template-columns:1fr 1fr;
+    .two-columns {
+        grid-template-columns: 1fr;
     }
 
-    .quick-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-}
-
-
-@media(max-width:850px){
-
-    .sidebar{
-
-        width:75px;
-
-        padding:15px 10px;
-    }
-
-    .logo-area{
-
-        height:65px;
-    }
-
-    .logo-area img{
-
-        max-width:50px;
-    }
-
-    .nav a span{
-
-        display:none;
-    }
-
-    .nav a{
-
-        justify-content:center;
-    }
-
-    .nav-title{
-
-        display:none;
-    }
-
-    .main{
-
-        margin-left:75px;
-
-        width:calc(100% - 75px);
-
-        padding:20px;
+    .bottom-grid {
+        grid-template-columns: 1fr;
     }
 }
 
+@media (max-width: 800px) {
 
-@media(max-width:650px){
+    .sidebar {
+        position: relative;
 
-    .stats{
+        width: 100%;
 
-        grid-template-columns:1fr;
+        height: auto;
+
+        border-right: none;
+
+        border-bottom: 1px solid rgba(0,255,102,0.2);
     }
 
-    .bottom-grid{
+    .main {
+        margin-left: 0;
 
-        grid-template-columns:1fr;
+        padding: 18px;
     }
 
-    .quick-grid{
-
-        grid-template-columns:1fr 1fr;
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
     }
 
-    .clock{
+    .top-right {
+        width: 100%;
 
-        display:none;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .stats {
+        grid-template-columns: 1fr;
     }
 
-    .hero{
-
-        padding:24px;
+    .quick-access {
+        grid-template-columns: 1fr;
     }
 
-    .hero-buttons{
-
-        flex-direction:column;
+    .lesson-row {
+        grid-template-columns:
+            45px
+            1fr;
     }
 
-    .lesson-row{
+    .progress-area {
+        grid-column: 2;
 
-        flex-wrap:wrap;
+        text-align: left;
     }
 
-    .progress-mini{
+    .hero {
+        padding: 25px;
+    }
 
-        width:100%;
+    .welcome-box {
+        padding: 28px 20px;
     }
 }
 
 </style>
 </head>
 
-
 <body>
 
-
 <!-- =========================================================
-     BACKGROUND
+     CYBER BACKGROUND
      ========================================================= -->
 
 <div class="cyber-background">
 
-    <!-- NEW CIRCUIT LIGHTS -->
-
     <div class="circuit one"></div>
-
     <div class="circuit two"></div>
-
     <div class="circuit three"></div>
+
+    <div class="glow green"></div>
+    <div class="glow pink"></div>
+    <div class="glow blue"></div>
 
 </div>
 
 
-<div class="glow green"></div>
-<div class="glow pink"></div>
-<div class="glow blue"></div>
+<!-- =========================================================
+     WELCOME POPUP
+     ========================================================= -->
 
+<div class="welcome-overlay" id="welcomeOverlay">
+
+    <div class="welcome-box">
+
+        <div class="welcome-icon">
+            🛡️
+        </div>
+
+        <div class="welcome-small">
+            CYBER MASTER // ACCESS GRANTED
+        </div>
+
+        <h2>
+            WELCOME BACK,
+            <span id="welcomeUsername">CYBER WARRIOR</span>
+        </h2>
+
+        <p>
+            Your cybersecurity command center is ready.
+            Continue your training and strengthen your security skills.
+        </p>
+
+        <div class="welcome-status">
+            ● SYSTEM STATUS: ONLINE
+        </div>
+
+        <button
+            class="btn btn-primary welcome-start"
+            onclick="closeWelcome()"
+        >
+            START
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     APP
+     ========================================================= -->
 
 <div class="app">
 
 
-<!-- =========================================================
-     SIDEBAR
-     ========================================================= -->
-
-<aside class="sidebar">
-
-
-    <!-- KEEP YOUR ORIGINAL LOGO -->
-
-    <div class="logo-area">
-
-        <img
-            src="images/cyber-master-logo.png"
-            alt="Cyber Master Logo"
-            onerror="
-                this.style.display='none';
-                document.getElementById('logoFallback').style.display='block';
-            "
-        >
-
-        <div
-            id="logoFallback"
-            class="logo-fallback"
-            style="display:none;"
-        >
-            CYBER MASTER
-        </div>
-
-    </div>
-
-
-    <div class="nav-title">
-        MAIN MENU
-    </div>
-
-
-    <nav class="nav">
-
-
-        <a href="dashboard.html" class="active">
-
-            <div class="nav-icon">⌂</div>
-
-            <span>Dashboard</span>
-
-        </a>
-
-
-        <a href="lessoon/lessons.html">
-
-            <div class="nav-icon">◈</div>
-
-            <span>Lessons</span>
-
-        </a>
-
-
-        <a href="simulation.html">
-
-            <div class="nav-icon">⚡</div>
-
-            <span>Simulations</span>
-
-        </a>
-
-
-        <a href="quiz.html">
-
-            <div class="nav-icon">✦</div>
-
-            <span>Quizzes</span>
-
-        </a>
-
-
-        <a href="challenges.html">
-
-            <div class="nav-icon">🎯</div>
-
-            <span>Challenges</span>
-
-        </a>
-
-
-        <a href="progress.html">
-
-            <div class="nav-icon">📈</div>
-
-            <span>My Progress</span>
-
-        </a>
-
-
-        <a href="security-score.html">
-
-            <div class="nav-icon">🛡</div>
-
-            <span>Security Score</span>
-
-        </a>
-
-
-        <a href="report.html">
-
-            <div class="nav-icon">📄</div>
-
-            <span>Reports</span>
-
-        </a>
-
-
-        <a href="certificate.html">
-
-            <div class="nav-icon">🏆</div>
-
-            <span>Certificates</span>
-
-        </a>
-
-
-        <a href="profile.html">
-
-            <div class="nav-icon">●</div>
-
-            <span>Profile</span>
-
-        </a>
-
-
-    </nav>
-
-
-    <div class="nav-title">
-        SYSTEM
-    </div>
-
-
-    <nav class="nav">
-
-        <a href="index.html">
-
-            <div class="nav-icon">↪</div>
-
-            <span>Logout</span>
-
-        </a>
-
-    </nav>
-
-
-</aside>
-
-
-
-<!-- =========================================================
-     MAIN
-     ========================================================= -->
-
-<main class="main">
-
-
-    <!-- TOP BAR -->
-
-    <div class="topbar">
-
-        <div>
-
-            <div class="page-label">
-                CYBER SECURITY TRAINING PLATFORM
-            </div>
-
-            <div class="page-title">
-                Security Command Center
-            </div>
-
-        </div>
-
-
-        <div class="user-area">
-
-            <div class="online">
-
-                <div class="online-dot"></div>
-
-                SYSTEM ONLINE
-
-            </div>
-
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <img
+                src="images/cyber-master-logo.png"
+                alt="Cyber Master"
+                onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';"
+            >
 
             <div
-                class="clock"
-                id="clock"
+                id="fallbackLogo"
+                class="logo-text"
+                style="display:none;"
             >
-                00:00:00
-            </div>
-
-
-            <div class="avatar">
-                CM
+                CYBER MASTER
             </div>
 
         </div>
 
-    </div>
 
+        <div class="nav-title">
+            MAIN NAVIGATION
+        </div>
+
+
+        <a
+            href="dashboard.html"
+            class="nav-link active"
+        >
+            <span class="icon">⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+
+        <a
+            href="lessoon/lessons.html"
+            class="nav-link"
+        >
+            <span class="icon">📚</span>
+            <span>Lessons</span>
+        </a>
+
+
+        <a
+            href="simulation.html"
+            class="nav-link"
+        >
+            <span class="icon">⚡</span>
+            <span>Simulations</span>
+        </a>
+
+
+        <a
+            href="quiz.html"
+            class="nav-link"
+        >
+            <span class="icon">🧠</span>
+            <span>Quizzes</span>
+        </a>
+
+
+        <a
+            href="challenges.html"
+            class="nav-link"
+        >
+            <span class="icon">🏆</span>
+            <span>Challenges</span>
+        </a>
+
+
+        <a
+            href="progress.html"
+            class="nav-link"
+        >
+            <span class="icon">📊</span>
+            <span>Progress</span>
+        </a>
+
+
+        <a
+            href="security-score.html"
+            class="nav-link"
+        >
+            <span class="icon">🛡️</span>
+            <span>Security Score</span>
+        </a>
+
+
+        <a
+            href="report.html"
+            class="nav-link"
+        >
+            <span class="icon">📄</span>
+            <span>Reports</span>
+        </a>
+
+
+        <a
+            href="certificate.html"
+            class="nav-link"
+        >
+            <span class="icon">🎓</span>
+            <span>Certificates</span>
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="nav-link"
+        >
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+
+
+        <div class="nav-title">
+            SYSTEM
+        </div>
+
+
+        <a
+            href="index.html"
+            class="nav-link"
+        >
+            <span class="icon">⏻</span>
+            <span>Logout</span>
+        </a>
+
+    </aside>
 
 
     <!-- =====================================================
-         HERO
+         MAIN
          ===================================================== -->
 
-    <section class="hero">
+    <main class="main">
 
 
-        <div class="hero-content">
+        <!-- =================================================
+             TOPBAR
+             ================================================= -->
 
+        <div class="topbar">
 
-            <div class="hero-small">
-                ⚡ WELCOME BACK, CYBER WARRIOR
+            <div>
+
+                <div class="platform-title">
+                    CYBER SECURITY TRAINING PLATFORM
+                </div>
+
+                <div class="command-title">
+                    Security Command Center
+                </div>
+
             </div>
 
+
+            <div class="top-right">
+
+                <div class="system-online">
+
+                    <span class="online-dot"></span>
+
+                    SYSTEM ONLINE
+
+                </div>
+
+
+                <div
+                    class="clock"
+                    id="liveClock"
+                >
+                    00:00:00
+                </div>
+
+
+                <div class="avatar">
+                    CM
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             HERO
+             ================================================= -->
+
+        <section class="hero">
+
+            <small>
+                WELCOME BACK, CYBER WARRIOR
+            </small>
 
             <h1>
                 Master Cybersecurity.
             </h1>
 
-
             <p>
-
-                Continue your cybersecurity journey,
-                complete interactive lessons, practice
-                simulations, solve challenges and improve
-                your security score.
-
+                Learn cybersecurity concepts, complete interactive
+                simulations, solve challenges, improve your security
+                score, and become a stronger cyber defender.
             </p>
 
 
             <div class="hero-buttons">
 
-
                 <a
                     href="lessoon/lesson1/lesson1.html"
                     class="btn btn-primary"
                 >
-                    ▶ Continue Learning
+                    ▶ CONTINUE LEARNING
                 </a>
 
 
@@ -2098,586 +2176,506 @@ body{
                     href="quiz.html"
                     class="btn btn-secondary"
                 >
-                    ✦ Take a Quiz
+                    🧠 TAKE A QUIZ
                 </a>
 
-
             </div>
 
-
-        </div>
-
-
-    </section>
+        </section>
 
 
+        <!-- =================================================
+             STATS
+             ================================================= -->
 
-    <!-- =====================================================
-         STAT CARDS
-         ===================================================== -->
-
-    <div class="stats">
-
-
-        <div class="stat-card stat-green">
-
-            <div class="stat-icon">
-                ◈
-            </div>
-
-            <div class="stat-number">
-                07
-            </div>
-
-            <div class="stat-name">
-                LESSONS COMPLETED
-            </div>
-
-        </div>
+        <section class="stats">
 
 
-        <div class="stat-card stat-cyan">
+            <div class="stat-card">
 
-            <div class="stat-icon">
-                ⚡
-            </div>
-
-            <div class="stat-number">
-                05
-            </div>
-
-            <div class="stat-name">
-                SIMULATIONS COMPLETED
-            </div>
-
-        </div>
-
-
-        <div class="stat-card stat-purple">
-
-            <div class="stat-icon">
-                🎯
-            </div>
-
-            <div class="stat-number">
-                12
-            </div>
-
-            <div class="stat-name">
-                CHALLENGES SOLVED
-            </div>
-
-        </div>
-
-
-        <div class="stat-card stat-pink">
-
-            <div class="stat-icon">
-                🏆
-            </div>
-
-            <div class="stat-number">
-                01
-            </div>
-
-            <div class="stat-name">
-                CERTIFICATES EARNED
-            </div>
-
-        </div>
-
-
-    </div>
-
-
-
-    <div class="section-head">
-
-
-        <h2>
-            Learning <span>Hub</span>
-        </h2>
-
-
-        <a href="lessoon/lessons.html">
-            VIEW ALL MODULES →
-        </a>
-
-
-    </div>
-
-
-
-    <!-- =====================================================
-         LEARNING + SCORE
-         ===================================================== -->
-
-    <div class="content-grid">
-
-
-        <!-- LEARNING -->
-
-        <div class="learning-card">
-
-
-            <div class="lesson-row">
-
-
-                <div class="lesson-number">
-                    01
+                <div class="stat-icon">
+                    📚
                 </div>
 
-
-                <div class="lesson-info">
-
-                    <strong>
-                        Introduction to Cybersecurity
-                    </strong>
-
-                    <small>
-                        Fundamentals • Completed
-                    </small>
-
+                <div class="stat-number">
+                    07
                 </div>
 
-
-                <div class="progress-mini">
-
-                    <div class="progress-bar">
-
-                        <div
-                            class="progress-fill"
-                            style="width:100%"
-                        ></div>
-
-                    </div>
-
-                    <span class="progress-text">
-                        100%
-                    </span>
-
+                <div class="stat-label">
+                    Lessons Completed
                 </div>
 
-
             </div>
 
 
+            <div class="stat-card">
 
-            <div class="lesson-row">
-
-
-                <div class="lesson-number">
-                    02
-                </div>
-
-
-                <div class="lesson-info">
-
-                    <strong>
-                        Password Security
-                    </strong>
-
-                    <small>
-                        Authentication • Completed
-                    </small>
-
-                </div>
-
-
-                <div class="progress-mini">
-
-                    <div class="progress-bar">
-
-                        <div
-                            class="progress-fill"
-                            style="width:100%"
-                        ></div>
-
-                    </div>
-
-                    <span class="progress-text">
-                        100%
-                    </span>
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="lesson-row">
-
-
-                <div class="lesson-number">
-                    03
-                </div>
-
-
-                <div class="lesson-info">
-
-                    <strong>
-                        Phishing & Social Engineering
-                    </strong>
-
-                    <small>
-                        Awareness • In Progress
-                    </small>
-
-                </div>
-
-
-                <div class="progress-mini">
-
-                    <div class="progress-bar">
-
-                        <div
-                            class="progress-fill"
-                            style="width:70%"
-                        ></div>
-
-                    </div>
-
-                    <span class="progress-text">
-                        70%
-                    </span>
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="lesson-row">
-
-
-                <div class="lesson-number">
-                    04
-                </div>
-
-
-                <div class="lesson-info">
-
-                    <strong>
-                        Malware & Ransomware
-                    </strong>
-
-                    <small>
-                        Threats • In Progress
-                    </small>
-
-                </div>
-
-
-                <div class="progress-mini">
-
-                    <div class="progress-bar">
-
-                        <div
-                            class="progress-fill"
-                            style="width:20%"
-                        ></div>
-
-                    </div>
-
-                    <span class="progress-text">
-                        20%
-                    </span>
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-        <!-- SECURITY SCORE -->
-
-        <div class="score-card">
-
-
-            <h3>
-                🛡️ Security Score
-            </h3>
-
-
-            <div class="score-circle">
-
-
-                <div class="score-value">
-                    87
-                </div>
-
-
-                <div class="score-label">
-                    / 100
-                </div>
-
-
-            </div>
-
-
-            <div class="score-status">
-                EXCELLENT SECURITY LEVEL
-            </div>
-
-
-            <div
-                style="
-                    color:#78849a;
-                    font-size:11px;
-                    margin-top:8px;
-                "
-            >
-                Keep learning to reach 100!
-            </div>
-
-
-        </div>
-
-
-    </div>
-
-
-
-    <!-- =====================================================
-         QUICK ACCESS
-         ===================================================== -->
-
-    <div class="section-head">
-
-
-        <h2>
-            Cyber <span>Tools & Activities</span>
-        </h2>
-
-
-    </div>
-
-
-    <div class="quick-grid">
-
-
-        <a
-            href="simulation.html"
-            class="quick-card"
-        >
-
-            <div class="quick-icon">
-                ⚡
-            </div>
-
-            <div class="quick-title">
-                Simulations
-            </div>
-
-            <div class="quick-desc">
-                Practice real-world scenarios
-            </div>
-
-        </a>
-
-
-
-        <a
-            href="challenges.html"
-            class="quick-card"
-        >
-
-            <div class="quick-icon">
-                🎯
-            </div>
-
-            <div class="quick-title">
-                Challenges
-            </div>
-
-            <div class="quick-desc">
-                Solve tasks and earn points
-            </div>
-
-        </a>
-
-
-
-        <a
-            href="report.html"
-            class="quick-card"
-        >
-
-            <div class="quick-icon">
-                📄
-            </div>
-
-            <div class="quick-title">
-                Security Reports
-            </div>
-
-            <div class="quick-desc">
-                View your security reports
-            </div>
-
-        </a>
-
-
-
-        <a
-            href="certificate.html"
-            class="quick-card"
-        >
-
-            <div class="quick-icon">
-                🏆
-            </div>
-
-            <div class="quick-title">
-                Certificates
-            </div>
-
-            <div class="quick-desc">
-                View earned certificates
-            </div>
-
-        </a>
-
-
-    </div>
-
-
-
-    <!-- =====================================================
-         BOTTOM CARDS
-         ===================================================== -->
-
-    <div class="bottom-grid">
-
-
-        <!-- DAILY MISSION -->
-
-        <div class="small-card mission">
-
-
-            <div class="mission-icon">
-                ⚡
-            </div>
-
-
-            <h3>
-                Daily Mission
-            </h3>
-
-
-            <p>
-
-                Complete today's cybersecurity challenge
-                and earn additional security points.
-
-            </p>
-
-
-            <button
-                onclick="openChallenge()"
-            >
-                START MISSION →
-            </button>
-
-
-        </div>
-
-
-
-        <!-- ACHIEVEMENTS -->
-
-        <div class="small-card achievement">
-
-
-            <h3>
-                🏆 Recent Achievements
-            </h3>
-
-
-            <div>
-
-
-                <div class="badge">
-                    🛡️
-                </div>
-
-
-                <div class="badge">
-                    🔐
-                </div>
-
-
-                <div class="badge">
+                <div class="stat-icon">
                     ⚡
                 </div>
 
+                <div class="stat-number">
+                    05
+                </div>
+
+                <div class="stat-label">
+                    Simulations Completed
+                </div>
 
             </div>
 
 
-            <p
-                style="
-                    color:#858fa5;
-                    font-size:11px;
-                    margin-top:13px;
-                "
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏆
+                </div>
+
+                <div class="stat-number">
+                    12
+                </div>
+
+                <div class="stat-label">
+                    Challenges Solved
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🎓
+                </div>
+
+                <div class="stat-number">
+                    01
+                </div>
+
+                <div class="stat-label">
+                    Certificates Earned
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TWO COLUMNS
+             ================================================= -->
+
+        <div class="two-columns">
+
+
+            <!-- =============================================
+                 LEARNING HUB
+                 ============================================= -->
+
+            <section>
+
+                <div class="section-title">
+
+                    <h2>
+                        Learning Hub
+                    </h2>
+
+                    <span>
+                        YOUR TRAINING
+                    </span>
+
+                </div>
+
+
+                <div class="panel">
+
+
+                    <div class="lesson-row">
+
+                        <div class="lesson-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <div class="lesson-name">
+                                Introduction to Cybersecurity
+                            </div>
+
+                            <div class="lesson-status">
+                                ✓ Completed
+                            </div>
+
+                        </div>
+
+                        <div class="progress-area">
+
+                            <div class="progress-percent">
+                                100%
+                            </div>
+
+                            <div class="progress-bar">
+
+                                <div
+                                    class="progress-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="lesson-row">
+
+                        <div class="lesson-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <div class="lesson-name">
+                                Password Security
+                            </div>
+
+                            <div class="lesson-status">
+                                ✓ Completed
+                            </div>
+
+                        </div>
+
+                        <div class="progress-area">
+
+                            <div class="progress-percent">
+                                100%
+                            </div>
+
+                            <div class="progress-bar">
+
+                                <div
+                                    class="progress-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="lesson-row">
+
+                        <div class="lesson-number">
+                            03
+                        </div>
+
+                        <div>
+
+                            <div class="lesson-name">
+                                Phishing &amp; Social Engineering
+                            </div>
+
+                            <div class="lesson-status">
+                                ● In Progress
+                            </div>
+
+                        </div>
+
+                        <div class="progress-area">
+
+                            <div class="progress-percent">
+                                70%
+                            </div>
+
+                            <div class="progress-bar">
+
+                                <div
+                                    class="progress-fill"
+                                    style="width:70%;"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="lesson-row">
+
+                        <div class="lesson-number">
+                            04
+                        </div>
+
+                        <div>
+
+                            <div class="lesson-name">
+                                Malware &amp; Ransomware
+                            </div>
+
+                            <div class="lesson-status">
+                                ● In Progress
+                            </div>
+
+                        </div>
+
+                        <div class="progress-area">
+
+                            <div class="progress-percent">
+                                20%
+                            </div>
+
+                            <div class="progress-bar">
+
+                                <div
+                                    class="progress-fill"
+                                    style="width:20%;"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 SECURITY SCORE
+                 ============================================= -->
+
+            <section>
+
+                <div class="section-title">
+
+                    <h2>
+                        Security Score
+                    </h2>
+
+                    <span>
+                        LIVE RATING
+                    </span>
+
+                </div>
+
+
+                <div class="panel security-score">
+
+
+                    <div class="score-circle">
+
+                        <div class="score-content">
+
+                            <div class="score-number">
+                                87
+                            </div>
+
+                            <div class="score-total">
+                                / 100
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-level">
+                        EXCELLENT SECURITY LEVEL
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- =================================================
+             QUICK ACCESS
+             ================================================= -->
+
+        <div class="section-title">
+
+            <h2>
+                Quick Access
+            </h2>
+
+            <span>
+                COMMAND CENTER
+            </span>
+
+        </div>
+
+
+        <div class="quick-access">
+
+
+            <a
+                href="simulation.html"
+                class="quick-card"
             >
-                3 badges unlocked this week.
-            </p>
+
+                <div class="quick-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Simulations
+                </h3>
+
+                <p>
+                    Practice real-world security scenarios.
+                </p>
+
+            </a>
+
+
+            <a
+                href="challenges.html"
+                class="quick-card"
+            >
+
+                <div class="quick-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Challenges
+                </h3>
+
+                <p>
+                    Test your cybersecurity skills.
+                </p>
+
+            </a>
+
+
+            <a
+                href="report.html"
+                class="quick-card"
+            >
+
+                <div class="quick-icon">
+                    📄
+                </div>
+
+                <h3>
+                    Security Reports
+                </h3>
+
+                <p>
+                    Review your cybersecurity activity.
+                </p>
+
+            </a>
+
+
+            <a
+                href="certificate.html"
+                class="quick-card"
+            >
+
+                <div class="quick-icon">
+                    🎓
+                </div>
+
+                <h3>
+                    Certificates
+                </h3>
+
+                <p>
+                    View your earned certificates.
+                </p>
+
+            </a>
 
 
         </div>
 
 
+        <!-- =================================================
+             BOTTOM GRID
+             ================================================= -->
 
-        <!-- ACTIVITY -->
-
-        <div class="small-card activity">
-
-
-            <h3>
-                ◉ Recent Activity
-            </h3>
+        <div class="bottom-grid">
 
 
-            <div class="activity-item">
+            <div class="bottom-card">
 
-                <div class="activity-dot"></div>
+                <h3>
+                    ⚡ Daily Mission
+                </h3>
 
-                Completed Password Security
+                <p>
+                    Complete today's cybersecurity mission
+                    and improve your security knowledge.
+                </p>
 
-            </div>
+                <br>
 
-
-            <div class="activity-item">
-
-                <div class="activity-dot"></div>
-
-                Completed phishing simulation
-
-            </div>
-
-
-            <div class="activity-item">
-
-                <div class="activity-dot"></div>
-
-                Challenge completed
+                <p>
+                    Mission status: <strong style="color:#00ff66;">
+                    READY
+                    </strong>
+                </p>
 
             </div>
 
 
-            <div class="activity-item">
+            <div class="bottom-card">
 
-                <div class="activity-dot"></div>
+                <h3>
+                    🏆 Recent Achievements
+                </h3>
 
-                Security score updated
+                <ul>
+
+                    <li>
+                        Security Explorer
+                    </li>
+
+                    <li>
+                        Password Guardian
+                    </li>
+
+                    <li>
+                        Cyber Defender
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="bottom-card">
+
+                <h3>
+                    📡 Recent Activity
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Lesson completed
+                    </li>
+
+                    <li>
+                        Simulation completed
+                    </li>
+
+                    <li>
+                        Challenge solved
+                    </li>
+
+                </ul>
 
             </div>
 
@@ -2685,14 +2683,9 @@ body{
         </div>
 
 
-    </div>
-
-
-</main>
-
+    </main>
 
 </div>
-
 
 
 <!-- =========================================================
@@ -2701,95 +2694,198 @@ body{
 
 <script>
 
+/* =========================================================
+   USERNAME
+   ========================================================= */
+
+function loadUsername() {
+
+    const usernameElement =
+        document.getElementById("welcomeUsername");
+
+    const keys = [
+        "username",
+        "userName",
+        "name",
+        "user_name",
+        "loggedInUser"
+    ];
+
+    let username = "";
+
+    for (const key of keys) {
+
+        const value = localStorage.getItem(key);
+
+        if (value) {
+
+            try {
+
+                const parsed = JSON.parse(value);
+
+                if (typeof parsed === "string") {
+                    username = parsed;
+                }
+                else if (parsed && parsed.username) {
+                    username = parsed.username;
+                }
+                else if (parsed && parsed.name) {
+                    username = parsed.name;
+                }
+
+            } catch (error) {
+
+                username = value;
+
+            }
+
+            if (username) {
+                break;
+            }
+
+        }
+
+    }
+
+    if (username) {
+
+        usernameElement.textContent =
+            username.toUpperCase();
+
+    }
+
+}
+
+
+/* =========================================================
+   WELCOME POPUP
+   AUTO CLOSE AFTER 3 SECONDS
+   ========================================================= */
+
+function closeWelcome() {
+
+    const overlay =
+        document.getElementById("welcomeOverlay");
+
+    if (!overlay) return;
+
+    overlay.style.transition =
+        "opacity 0.4s ease";
+
+    overlay.style.opacity = "0";
+
+    setTimeout(function () {
+
+        overlay.style.display = "none";
+
+    }, 400);
+
+}
+
+
+/* =========================================================
+   START POPUP TIMER
+   ========================================================= */
+
+setTimeout(function () {
+
+    closeWelcome();
+
+}, 3000);
+
 
 /* =========================================================
    LIVE CLOCK
    ========================================================= */
 
-function updateClock(){
+function updateClock() {
+
+    const clock =
+        document.getElementById("liveClock");
+
+    if (!clock) return;
 
     const now = new Date();
 
-    let hours =
-        String(now.getHours()).padStart(2,"0");
+    clock.textContent =
+        now.toLocaleTimeString();
 
-    let minutes =
-        String(now.getMinutes()).padStart(2,"0");
-
-    let seconds =
-        String(now.getSeconds()).padStart(2,"0");
-
-
-    document.getElementById("clock").textContent =
-        hours + ":" + minutes + ":" + seconds;
 }
-
-
-setInterval(updateClock,1000);
 
 updateClock();
 
+setInterval(
+    updateClock,
+    1000
+);
 
 
 /* =========================================================
-   DAILY MISSION
+   LOAD USER
    ========================================================= */
 
-function openChallenge(){
-
-    window.location.href =
-        "challenges.html";
-}
-
+loadUsername();
 
 
 /* =========================================================
-   STAT CARD MOUSE GLOW
+   STAT CARD MOUSE EFFECT
    ========================================================= */
 
 document
-.querySelectorAll(".stat-card")
-.forEach(card => {
+    .querySelectorAll(".stat-card")
+    .forEach(function(card) {
+
+        card.addEventListener(
+            "mousemove",
+            function(event) {
+
+                const rect =
+                    card.getBoundingClientRect();
+
+                const x =
+                    event.clientX - rect.left;
+
+                const y =
+                    event.clientY - rect.top;
+
+                card.style.background =
+                    `
+                    radial-gradient(
+                        circle at ${x}px ${y}px,
+                        rgba(0,255,102,0.10),
+                        rgba(8,17,22,0.94) 45%
+                    )
+                    `;
+
+            }
+        );
 
 
-    card.addEventListener(
-        "mousemove",
-        function(e){
+        card.addEventListener(
+            "mouseleave",
+            function() {
 
-            const rect =
-                card.getBoundingClientRect();
+                card.style.background =
+                    "";
 
-            const x =
-                e.clientX - rect.left;
+            }
+        );
 
-            const y =
-                e.clientY - rect.top;
-
-
-            card.style.background =
-                `radial-gradient(
-                    circle at ${x}px ${y}px,
-                    rgba(0,255,136,.10),
-                    rgba(9,13,24,.88) 45%
-                )`;
-        }
-    );
+    });
 
 
-    card.addEventListener(
-        "mouseleave",
-        function(){
+/* =========================================================
+   CHALLENGE FUNCTION
+   ========================================================= */
 
-            card.style.background =
-                "rgba(9,13,24,.82)";
-        }
-    );
+function openChallenge() {
 
+    window.location.href =
+        "challenges.html";
 
-});
+}
 
 </script>
-
 
 </body>
 </html>
