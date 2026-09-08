@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Master - URL Safety Scanner</title>
+
+    <link rel="stylesheet" href="css/url-safety.css">
+</head>
+
+<body>
+
+    <div class="background-grid"></div>
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+
+    <main class="scanner-container">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="brand">
+
+                <span class="brand-icon">⬡</span>
+
+                <div>
+                    <h2>CYBER MASTER</h2>
+                    <p>CYBERSECURITY PLATFORM</p>
+                </div>
+
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <p class="eyebrow">
+                WEB SECURITY & THREAT ANALYSIS
+            </p>
+
+            <h1>
+                URL
+                <span>SAFETY SCANNER</span>
+            </h1>
+
+            <p class="description">
+                Analyze a website address for suspicious patterns,
+                unsafe characteristics and potential security risks.
+            </p>
+
+        </section>
+
+
+        <!-- WORKSPACE -->
+        <section class="workspace">
+
+
+            <!-- INPUT PANEL -->
+            <div class="panel input-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-label">
+                            URL INPUT
+                        </span>
+
+                        <h2>Analyze Website</h2>
+                    </div>
+
+                    <span class="panel-icon">🌐</span>
+
+                </div>
+
+
+                <div class="url-input-area">
+
+                    <label for="urlInput">
+                        WEBSITE URL
+                    </label>
+
+                    <div class="url-input-wrapper">
+
+                        <span class="url-prefix">🔗</span>
+
+                        <input
+                            type="text"
+                            id="urlInput"
+                            placeholder="https://example.com"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="action-buttons">
+
+                    <button
+                        type="button"
+                        id="scanButton"
+                        class="scan-button"
+                    >
+                        SCAN URL
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearButton"
+                        class="clear-button"
+                    >
+                        CLEAR
+                    </button>
+
+                </div>
+
+
+                <div class="privacy-notice">
+
+                    <span>🔒</span>
+
+                    <p>
+                        Enter only URLs that you are authorized
+                        to analyze. Do not submit private credentials
+                        or sensitive information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULT PANEL -->
+            <div class="panel result-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-label">
+                            SECURITY RESULT
+                        </span>
+
+                        <h2>Threat Analysis</h2>
+                    </div>
+
+                    <span class="panel-icon">🛡️</span>
+
+                </div>
+
+
+                <!-- STATUS -->
+                <div
+                    class="scan-status"
+                    id="scanStatus"
+                >
+
+                    <span class="result-dot"></span>
+
+                    <div>
+
+                        <span>
+                            SCANNER STATUS
+                        </span>
+
+                        <strong id="statusText">
+                            WAITING FOR URL
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RISK SCORE -->
+                <div class="risk-section">
+
+                    <div class="risk-header">
+
+                        <span>RISK SCORE</span>
+
+                        <strong id="riskScore">
+                            0 / 100
+                        </strong>
+
+                    </div>
+
+                    <div class="risk-bar">
+
+                        <div
+                            class="risk-progress"
+                            id="riskProgress"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="risk-label"
+                        id="riskLabel"
+                    >
+                        NOT ANALYZED
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY CHECKS -->
+                <div class="checks-section">
+
+                    <div class="check-item">
+
+                        <span
+                            class="check-icon"
+                            id="httpsCheck"
+                        >—</span>
+
+                        <div>
+                            <strong>HTTPS</strong>
+
+                            <p id="httpsText">
+                                Not checked
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="check-item">
+
+                        <span
+                            class="check-icon"
+                            id="domainCheck"
+                        >—</span>
+
+                        <div>
+                            <strong>DOMAIN FORMAT</strong>
+
+                            <p id="domainText">
+                                Not checked
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="check-item">
+
+                        <span
+                            class="check-icon"
+                            id="patternCheck"
+                        >—</span>
+
+                        <div>
+                            <strong>SUSPICIOUS PATTERNS</strong>
+
+                            <p id="patternText">
+                                Not checked
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="check-item">
+
+                        <span
+                            class="check-icon"
+                            id="lengthCheck"
+                        >—</span>
+
+                        <div>
+                            <strong>URL LENGTH</strong>
+
+                            <p id="lengthText">
+                                Not checked
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINDINGS -->
+        <section class="details-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="panel-label">
+                        ANALYSIS DETAILS
+                    </span>
+
+                    <h2>Security Findings</h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="findings"
+                id="findings"
+            >
+
+                <div class="empty-finding">
+
+                    <span>◈</span>
+
+                    <p>
+                        Enter a URL and start the scanner
+                        to view security findings.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY GUIDE -->
+        <section class="guide-panel">
+
+            <div class="guide-heading">
+
+                <span class="panel-label">
+                    SECURITY GUIDE
+                </span>
+
+                <h2>URL Safety Checklist</h2>
+
+            </div>
+
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+
+                    <span>01</span>
+
+                    <h3>Check HTTPS</h3>
+
+                    <p>
+                        Secure websites normally use HTTPS
+                        for encrypted communication.
+                    </p>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <span>02</span>
+
+                    <h3>Inspect Domain</h3>
+
+                    <p>
+                        Carefully check the domain name for
+                        unusual spelling or deceptive patterns.
+                    </p>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <span>03</span>
+
+                    <h3>Look for Suspicious Patterns</h3>
+
+                    <p>
+                        Be cautious of excessive symbols,
+                        redirects and unusual URL structures.
+                    </p>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <span>04</span>
+
+                    <h3>Verify Before Opening</h3>
+
+                    <p>
+                        Never trust a link simply because
+                        it looks familiar.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM BAR -->
+        <section class="system-bar">
+
+            <div class="system-item">
+                <span>
+                    SCANNER:
+                    <strong>ONLINE</strong>
+                </span>
+            </div>
+
+            <div class="system-item">
+                <span>
+                    ENGINE:
+                    <strong>
+                        CYBER MASTER SECURITY ENGINE
+                    </strong>
+                </span>
+            </div>
+
+            <div class="system-item">
+                <span>
+                    ANALYSIS:
+                    <strong>
+                        URL THREAT DETECTION
+                    </strong>
+                </span>
+            </div>
+
+        </section>
+
+
+        <footer>
+            CYBER MASTER © 2026 • URL SAFETY SCANNER
+        </footer>
+
+    </main>
+
+
+    <script src="js/url-safety.js"></script>
+
+</body>
+</html>
