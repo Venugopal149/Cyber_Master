@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Master - File Security</title>
+
+    <link rel="stylesheet" href="css/file-security.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background-grid"></div>
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <!-- Main Container -->
+    <main class="security-container">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="brand">
+                <span class="brand-icon">⬡</span>
+
+                <div>
+                    <h2>CYBER MASTER</h2>
+                    <p>CYBERSECURITY PLATFORM</p>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+
+        </header>
+
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <p class="eyebrow">FILE INTEGRITY & SECURITY</p>
+
+            <h1>
+                SHA-256
+                <span>FILE HASH ANALYZER</span>
+            </h1>
+
+            <p class="description">
+                Calculate a SHA-256 cryptographic hash to verify
+                the integrity and authenticity of a file.
+            </p>
+
+        </section>
+
+
+        <!-- Main Content -->
+        <section class="workspace">
+
+            <!-- Upload Panel -->
+            <div class="panel upload-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-label">FILE INPUT</span>
+                        <h2>Select File</h2>
+                    </div>
+
+                    <span class="panel-icon">📁</span>
+                </div>
+
+
+                <!-- Drop Zone -->
+                <div class="drop-zone" id="dropZone">
+
+                    <div class="upload-icon">
+                        ⇧
+                    </div>
+
+                    <h3>SELECT A FILE</h3>
+
+                    <p>
+                        Choose a file from your computer
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="selectFileButton"
+                    >
+                        SELECT FILE
+                    </button>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        hidden
+                    >
+
+                    <div
+                        class="selected-file"
+                        id="selectedFile"
+                    >
+                        No file selected
+                    </div>
+
+                </div>
+
+
+                <!-- File Information -->
+                <div class="file-information">
+
+                    <div class="info-item">
+                        <span>FILE NAME</span>
+                        <strong id="fileName">---</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>FILE SIZE</span>
+                        <strong id="fileSize">---</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>FILE TYPE</span>
+                        <strong id="fileType">---</strong>
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="analyze-button"
+                    id="hashButton"
+                    disabled
+                >
+                    CALCULATE SHA-256
+                </button>
+
+            </div>
+
+
+            <!-- Result Panel -->
+            <div class="panel result-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-label">SECURITY RESULT</span>
+                        <h2>Hash Analysis</h2>
+                    </div>
+
+                    <span class="panel-icon">🔐</span>
+
+                </div>
+
+
+                <!-- Status -->
+                <div
+                    class="result-status"
+                    id="resultStatus"
+                >
+                    <span class="result-dot"></span>
+
+                    <div>
+                        <span>ANALYZER STATUS</span>
+                        <strong id="statusText">
+                            WAITING FOR FILE
+                        </strong>
+                    </div>
+                </div>
+
+
+                <!-- Hash Display -->
+                <div class="hash-box">
+
+                    <div class="hash-title">
+                        <span>SHA-256 HASH</span>
+
+                        <button
+                            type="button"
+                            id="copyHashButton"
+                            disabled
+                        >
+                            COPY
+                        </button>
+                    </div>
+
+                    <div
+                        class="hash-value"
+                        id="hashValue"
+                    >
+                        Waiting for analysis...
+                    </div>
+
+                </div>
+
+
+                <!-- Integrity Check -->
+                <div class="integrity-card">
+
+                    <div class="integrity-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <span>FILE INTEGRITY</span>
+
+                        <h3 id="integrityStatus">
+                            NOT ANALYZED
+                        </h3>
+
+                        <p id="integrityMessage">
+                            Select a file and calculate
+                            its SHA-256 hash.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Hash Information -->
+                <div class="hash-info">
+
+                    <div>
+                        <span>ALGORITHM</span>
+                        <strong>SHA-256</strong>
+                    </div>
+
+                    <div>
+                        <span>HASH LENGTH</span>
+                        <strong>256 BITS</strong>
+                    </div>
+
+                    <div>
+                        <span>OUTPUT</span>
+                        <strong>64 HEX CHARACTERS</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+        <section class="guide-panel">
+
+            <div class="guide-heading">
+                <span class="panel-label">SECURITY GUIDE</span>
+
+                <h2>How SHA-256 Verification Works</h2>
+            </div>
+
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+                    <span>01</span>
+
+                    <h3>Select File</h3>
+
+                    <p>
+                        Choose the file you want to
+                        analyze.
+                    </p>
+                </div>
+
+
+                <div class="guide-card">
+                    <span>02</span>
+
+                    <h3>Generate Hash</h3>
+
+                    <p>
+                        The system calculates a unique
+                        SHA-256 hash.
+                    </p>
+                </div>
+
+
+                <div class="guide-card">
+                    <span>03</span>
+
+                    <h3>Record Hash</h3>
+
+                    <p>
+                        Save the generated hash for
+                        future verification.
+                    </p>
+                </div>
+
+
+                <div class="guide-card">
+                    <span>04</span>
+
+                    <h3>Verify Integrity</h3>
+
+                    <p>
+                        Compare hashes to determine
+                        whether a file has changed.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- System Information -->
+        <section class="system-bar">
+
+            <div class="system-item">
+                <span>
+                    ANALYZER:
+                    <strong>ONLINE</strong>
+                </span>
+            </div>
+
+            <div class="system-item">
+                <span>
+                    ENGINE:
+                    <strong>CYBER MASTER SECURITY ENGINE</strong>
+                </span>
+            </div>
+
+            <div class="system-item">
+                <span>
+                    ALGORITHM:
+                    <strong>SHA-256</strong>
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            CYBER MASTER © 2026 • FILE SECURITY ANALYZER
+        </footer>
+
+    </main>
+
+
+    <script src="js/file-security.js"></script>
+
+</body>
+</html>
