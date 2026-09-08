@@ -1,6 +1,6 @@
 /* =========================================================
    CYBER MASTER
-   MODULE 04 - PASSWORD SECURITY ANALYZER
+   PASSWORD SECURITY ANALYZER
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
             passwordInput.type = "text";
 
             togglePassword.textContent = "🙈";
+
             togglePassword.setAttribute(
                 "aria-label",
                 "Hide password"
@@ -41,6 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
             passwordInput.type = "password";
 
             togglePassword.textContent = "👁";
+
             togglePassword.setAttribute(
                 "aria-label",
                 "Show password"
@@ -101,16 +103,11 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             strengthText.textContent = "NOT ANALYZED";
-
             strengthText.style.color = "";
 
             return;
         }
 
-
-        /* ---------------------------------------------
-           Button loading state
-           --------------------------------------------- */
 
         const originalText = analyzeButton.innerHTML;
 
@@ -130,13 +127,11 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             /*
-             * Backend endpoint
-             *
-             * We try the Cyber Master password API first.
+             * Cyber Master backend API
              */
 
             const response = await fetch(
-                "http://127.0.0.1:5000/api/password-security/analyze",
+                "http://127.0.0.1:5000/api/password/analyze",
                 {
                     method: "POST",
 
@@ -165,18 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             /*
-             * Backend may return:
-             *
-             * {
-             *   success: true,
-             *   result: {...}
-             * }
-             *
-             * or directly:
-             *
-             * {
-             *   score: ...
-             * }
+             * Backend directly returns the analysis object.
              */
 
             const result =
@@ -186,6 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             displayResult(result);
+
 
         }
 
@@ -198,15 +183,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             /*
-             * If the backend endpoint has not been
-             * connected yet, perform the same analysis
-             * locally so the frontend can still work.
+             * Local fallback.
+             * This allows the analyzer to continue working
+             * if the backend temporarily cannot be reached.
              */
 
             const localResult =
                 analyzeLocally(password);
 
+
             displayResult(localResult);
+
 
             setStatus(
                 "LOCAL ANALYSIS",
@@ -244,17 +231,16 @@ document.addEventListener("DOMContentLoaded", function () {
         strengthText.textContent = strength;
 
 
-        /* ---------------------------------------------
-           Strength percentage
-           --------------------------------------------- */
+        /* Strength percentage */
 
         strengthProgress.style.width =
-            Math.max(0, Math.min(score, 100)) + "%";
+            Math.max(
+                0,
+                Math.min(score, 100)
+            ) + "%";
 
 
-        /* ---------------------------------------------
-           Strength color
-           --------------------------------------------- */
+        /* Strength color */
 
         if (strength === "Very Weak") {
 
@@ -327,9 +313,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* ---------------------------------------------
-           Security checks
-           --------------------------------------------- */
+        /* =================================================
+           SECURITY CHECKS
+           ================================================= */
 
         updateCheck(
             "lengthCheck",
@@ -384,9 +370,8 @@ document.addEventListener("DOMContentLoaded", function () {
         /*
          * Common password is a negative condition.
          *
-         * Therefore:
-         * common_password = true  -> FAIL
-         * common_password = false -> PASS
+         * true  = common password = FAIL
+         * false = not common = PASS
          */
 
         updateCheck(
@@ -399,9 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
 
-        /* ---------------------------------------------
-           Suggestions
-           --------------------------------------------- */
+        /* Suggestions */
 
         displaySuggestions(
             result.suggestions || [],
@@ -445,7 +428,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             icon.textContent = "✓";
 
-        } else {
+        }
+
+        else {
 
             item.classList.add("fail");
 
@@ -476,7 +461,9 @@ document.addEventListener("DOMContentLoaded", function () {
             const perfect =
                 document.createElement("div");
 
-            perfect.className = "suggestion-item";
+            perfect.className =
+                "suggestion-item";
+
 
             perfect.innerHTML = `
                 <span class="suggestion-icon">✓</span>
@@ -486,6 +473,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     Continue using strong and unique passwords.
                 </p>
             `;
+
 
             suggestionsContainer.appendChild(
                 perfect
@@ -503,13 +491,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 item.className =
                     "suggestion-item";
 
+
                 item.innerHTML = `
                     <span class="suggestion-icon">⚠</span>
 
-                    <p>${escapeHTML(suggestion)}</p>
+                    <p>
+                        ${escapeHTML(suggestion)}
+                    </p>
                 `;
 
-                suggestionsContainer.appendChild(item);
+
+                suggestionsContainer.appendChild(
+                    item
+                );
 
             });
 
@@ -524,6 +518,7 @@ document.addEventListener("DOMContentLoaded", function () {
             recommendationBox.className =
                 "recommendation";
 
+
             recommendationBox.innerHTML = `
                 <div class="recommendation-title">
                     SECURITY RECOMMENDATION
@@ -533,6 +528,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     ${escapeHTML(recommendation)}
                 </p>
             `;
+
 
             suggestionsContainer.appendChild(
                 recommendationBox
@@ -552,20 +548,25 @@ document.addEventListener("DOMContentLoaded", function () {
         const length =
             password.length;
 
+
         const hasLowercase =
             /[a-z]/.test(password);
+
 
         const hasUppercase =
             /[A-Z]/.test(password);
 
+
         const hasDigit =
             /\d/.test(password);
+
 
         const hasSpecial =
             /[^a-zA-Z0-9]/.test(password);
 
 
         const commonPasswords = [
+
             "password",
             "password123",
             "123456",
@@ -585,6 +586,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "dragon",
             "football",
             "login"
+
         ];
 
 
@@ -596,6 +598,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const sequential =
             checkSequential(password);
+
 
         const repeated =
             /(.)\1{3,}/.test(password);
@@ -609,75 +612,101 @@ document.addEventListener("DOMContentLoaded", function () {
         /* Length */
 
         if (length >= 12) {
+
             score += 25;
+
         }
 
         else if (length >= 10) {
+
             score += 20;
+
         }
 
         else if (length >= 8) {
+
             score += 15;
+
         }
 
         else if (length >= 6) {
+
             score += 8;
+
         }
 
         else {
+
             suggestions.push(
                 "Use a longer password."
             );
+
         }
 
 
         /* Character diversity */
 
         if (hasLowercase) {
+
             score += 15;
+
         }
 
         else {
+
             suggestions.push(
                 "Add lowercase letters."
             );
+
         }
 
 
         if (hasUppercase) {
+
             score += 15;
+
         }
 
         else {
+
             suggestions.push(
                 "Add uppercase letters."
             );
+
         }
 
 
         if (hasDigit) {
+
             score += 15;
+
         }
 
         else {
+
             suggestions.push(
                 "Add numbers."
             );
+
         }
 
 
         if (hasSpecial) {
+
             score += 15;
+
         }
 
         else {
+
             suggestions.push(
                 "Add special characters such as !, @, # or $."
             );
+
         }
 
 
-        /* Common */
+        /* Common password */
 
         if (commonPassword) {
 
@@ -727,27 +756,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         if (commonPassword) {
+
             strength = "Very Weak";
+
         }
 
         else if (score < 30) {
+
             strength = "Very Weak";
+
         }
 
         else if (score < 50) {
+
             strength = "Weak";
+
         }
 
         else if (score < 70) {
+
             strength = "Moderate";
+
         }
 
         else if (score < 85) {
+
             strength = "Strong";
+
         }
 
         else {
+
             strength = "Very Strong";
+
         }
 
 
@@ -847,7 +888,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         for (const sequence of sequences) {
 
-            for (let length = 4; length <= 5; length++) {
+            for (
+                let length = 4;
+                length <= 5;
+                length++
+            ) {
 
                 for (
                     let i = 0;
@@ -863,7 +908,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                     if (value.includes(pattern)) {
+
                         return true;
+
                     }
 
                 }
@@ -890,12 +937,17 @@ document.addEventListener("DOMContentLoaded", function () {
         analysisStatus.textContent =
             text;
 
+
         analysisStatus.className =
             "analysis-status";
 
 
         if (type) {
-            analysisStatus.classList.add(type);
+
+            analysisStatus.classList.add(
+                type
+            );
+
         }
 
     }
@@ -907,15 +959,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function resetResults() {
 
-        scoreValue.textContent = "0";
+        scoreValue.textContent =
+            "0";
+
 
         strengthText.textContent =
             "NOT ANALYZED";
 
-        strengthText.style.color = "";
+
+        strengthText.style.color =
+            "";
+
 
         strengthProgress.style.width =
             "0%";
+
 
         strengthProgress.style.background =
             "";
@@ -927,9 +985,10 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
 
-        const checks = document.querySelectorAll(
-            ".check-item"
-        );
+        const checks =
+            document.querySelectorAll(
+                ".check-item"
+            );
 
 
         checks.forEach(function (item) {
@@ -940,10 +999,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 "warning"
             );
 
-            const icon =
-                item.querySelector(".check-icon");
 
-            icon.textContent = "○";
+            const icon =
+                item.querySelector(
+                    ".check-icon"
+                );
+
+
+            icon.textContent =
+                "○";
 
         });
 
@@ -1011,10 +1075,15 @@ document.addEventListener("DOMContentLoaded", function () {
     function escapeHTML(value) {
 
         return String(value)
+
             .replace(/&/g, "&amp;")
+
             .replace(/</g, "&lt;")
+
             .replace(/>/g, "&gt;")
+
             .replace(/"/g, "&quot;")
+
             .replace(/'/g, "&#039;");
 
     }
