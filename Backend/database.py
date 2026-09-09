@@ -1,5 +1,9 @@
 import os
 import mysql.connector
+from dotenv import load_dotenv
+
+# Load variables from .env
+load_dotenv()
 
 
 def get_connection():
