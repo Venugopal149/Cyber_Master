@@ -9,10 +9,13 @@ from lessons.lesson_routes import lesson_bp
 
 
 def create_app():
-    app = Flask(__name__)
-
     # Frontend location
     frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+
+    app = Flask(
+        __name__,
+        static_folder=str(frontend_dir)
+    )
 
     # Register lesson API
     app.register_blueprint(lesson_bp)
@@ -34,6 +37,7 @@ def create_app():
     def dashboard():
         try:
             return jsonify(get_dashboard_data())
+
         except Exception as error:
             print("Dashboard error:", error)
 
@@ -98,32 +102,27 @@ def create_app():
         password = payload.get("password", "")
         role = str(payload.get("role", "user")).strip().lower()
 
-        # Username validation
         if len(username) < 3:
             return jsonify({
                 "success": False,
                 "error": "Username must be at least 3 characters."
             }), 400
 
-        # Email validation
         if "@" not in email:
             return jsonify({
                 "success": False,
                 "error": "Enter a valid email address."
             }), 400
 
-        # Password validation
         if not isinstance(password, str) or not password:
             return jsonify({
                 "success": False,
                 "error": "Password is required."
             }), 400
 
-        # Allowed roles
         if role not in ("admin", "user"):
             role = "user"
 
-        # Password strength
         analysis = analyze_password(password)
 
         if analysis["score"] < 50:
@@ -177,11 +176,13 @@ def create_app():
     # -------------------------
     # FRONTEND
     # -------------------------
-    app.static_folder = str(frontend_dir)
-
     @app.get("/")
     def index():
         return app.send_static_file("index.html")
+
+    @app.get("/<path:filename>")
+    def frontend(filename):
+        return app.send_static_file(filename)
 
     return app
 
