@@ -1,0 +1,1649 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Master - Secure Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #020507;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ================================
+           MATRIX BACKGROUND
+        ================================= */
+
+        .matrix {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.28;
+        }
+
+        .matrix span {
+            position: absolute;
+            top: -120%;
+            color: #00ff66;
+            font-size: 15px;
+            line-height: 18px;
+            writing-mode: vertical-rl;
+            text-shadow:
+                0 0 5px #00ff66,
+                0 0 10px #00ff66;
+            animation: matrixFall linear infinite;
+        }
+
+        .matrix span:nth-child(1) {
+            left: 2%;
+            animation-duration: 8s;
+        }
+
+        .matrix span:nth-child(2) {
+            left: 7%;
+            animation-duration: 11s;
+        }
+
+        .matrix span:nth-child(3) {
+            left: 12%;
+            animation-duration: 9s;
+        }
+
+        .matrix span:nth-child(4) {
+            left: 18%;
+            animation-duration: 13s;
+        }
+
+        .matrix span:nth-child(5) {
+            left: 23%;
+            animation-duration: 7s;
+        }
+
+        .matrix span:nth-child(6) {
+            left: 28%;
+            animation-duration: 12s;
+        }
+
+        .matrix span:nth-child(7) {
+            left: 34%;
+            animation-duration: 10s;
+        }
+
+        .matrix span:nth-child(8) {
+            left: 40%;
+            animation-duration: 8s;
+        }
+
+        .matrix span:nth-child(9) {
+            left: 46%;
+            animation-duration: 14s;
+        }
+
+        .matrix span:nth-child(10) {
+            left: 52%;
+            animation-duration: 9s;
+        }
+
+        .matrix span:nth-child(11) {
+            left: 58%;
+            animation-duration: 12s;
+        }
+
+        .matrix span:nth-child(12) {
+            left: 64%;
+            animation-duration: 8s;
+        }
+
+        .matrix span:nth-child(13) {
+            left: 70%;
+            animation-duration: 11s;
+        }
+
+        .matrix span:nth-child(14) {
+            left: 76%;
+            animation-duration: 9s;
+        }
+
+        .matrix span:nth-child(15) {
+            left: 82%;
+            animation-duration: 13s;
+        }
+
+        .matrix span:nth-child(16) {
+            left: 88%;
+            animation-duration: 10s;
+        }
+
+        .matrix span:nth-child(17) {
+            left: 94%;
+            animation-duration: 8s;
+        }
+
+        @keyframes matrixFall {
+            0% {
+                transform: translateY(-20%);
+            }
+
+            100% {
+                transform: translateY(210%);
+            }
+        }
+
+        /* ================================
+           PERSPECTIVE GRID
+        ================================= */
+
+        .grid {
+            position: fixed;
+            left: -50%;
+            bottom: -35%;
+            width: 200%;
+            height: 70%;
+            z-index: 0;
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(rgba(0, 255, 100, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 100, 0.12) 1px, transparent 1px);
+
+            background-size: 45px 45px;
+
+            transform: perspective(450px) rotateX(60deg);
+
+            animation: gridMove 5s linear infinite;
+        }
+
+        @keyframes gridMove {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 0 45px;
+            }
+        }
+
+        /* ================================
+           GLOWING ORBS
+        ================================= */
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(5px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb1 {
+            width: 280px;
+            height: 280px;
+            left: -80px;
+            top: 10%;
+            background: rgba(0, 255, 100, 0.12);
+            box-shadow: 0 0 100px rgba(0, 255, 100, 0.25);
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        .orb2 {
+            width: 260px;
+            height: 260px;
+            right: -80px;
+            top: 15%;
+            background: rgba(0, 200, 255, 0.12);
+            box-shadow: 0 0 100px rgba(0, 200, 255, 0.25);
+            animation: float2 10s ease-in-out infinite;
+        }
+
+        .orb3 {
+            width: 230px;
+            height: 230px;
+            right: 15%;
+            bottom: -100px;
+            background: rgba(160, 0, 255, 0.10);
+            box-shadow: 0 0 100px rgba(160, 0, 255, 0.25);
+            animation: float3 9s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(40px, 50px);
+            }
+        }
+
+        @keyframes float2 {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-50px, 30px);
+            }
+        }
+
+        @keyframes float3 {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-30px, -50px);
+            }
+        }
+
+        /* ================================
+           MAIN
+        ================================= */
+
+        .page {
+            position: relative;
+            z-index: 2;
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px;
+        }
+
+        .container {
+            width: min(1150px, 100%);
+
+            display: grid;
+            grid-template-columns: 1fr 470px;
+
+            gap: 80px;
+
+            align-items: center;
+        }
+
+        /* ================================
+           LEFT SIDE
+        ================================= */
+
+        .brand {
+            animation: fadeIn 1s ease;
+        }
+
+        .brand-title {
+            font-size: clamp(45px, 6vw, 80px);
+            font-weight: 900;
+            letter-spacing: 5px;
+
+            background: linear-gradient(
+                90deg,
+                #00ff66,
+                #00eaff,
+                #3478ff,
+                #b000ff,
+                #ff28b5
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+
+            text-shadow:
+                0 0 25px rgba(0, 255, 100, 0.25);
+
+            margin-bottom: 12px;
+        }
+
+        .brand-subtitle {
+            color: #a8ffcb;
+            font-size: 19px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .description {
+            max-width: 570px;
+            color: #b9c8c2;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* ================================
+           FEATURE CARDS
+        ================================= */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 600px;
+        }
+
+        .feature {
+            position: relative;
+
+            padding: 18px;
+
+            border: 1px solid rgba(0, 255, 100, 0.25);
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0, 255, 100, 0.07),
+                    rgba(0, 180, 255, 0.04)
+                );
+
+            backdrop-filter: blur(8px);
+
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+
+            border-color: #00ff66;
+
+            box-shadow:
+                0 0 25px rgba(0, 255, 100, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .feature-title {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .feature-text {
+            color: #8fa9a0;
+            font-size: 13px;
+        }
+
+        /* ================================
+           LOGIN CARD
+        ================================= */
+
+        .login-card {
+            position: relative;
+
+            width: 100%;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(4, 14, 12, 0.94),
+                    rgba(2, 8, 15, 0.96)
+                );
+
+            border: 1px solid rgba(0, 255, 100, 0.35);
+
+            box-shadow:
+                0 0 30px rgba(0, 255, 100, 0.10),
+                0 0 80px rgba(0, 170, 255, 0.06);
+
+            backdrop-filter: blur(20px);
+
+            animation: cardIn 0.9s ease;
+        }
+
+        .login-card::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+
+            height: 2px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #00ff66,
+                #00eaff,
+                #b000ff,
+                transparent
+            );
+
+            box-shadow:
+                0 0 15px #00ff66;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .login-icon {
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 20px;
+
+            font-size: 35px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0, 255, 100, 0.15),
+                    rgba(0, 200, 255, 0.15)
+                );
+
+            border: 1px solid rgba(0, 255, 100, 0.45);
+
+            box-shadow:
+                0 0 25px rgba(0, 255, 100, 0.15);
+        }
+
+        .login-header h2 {
+            font-size: 30px;
+            margin-bottom: 7px;
+        }
+
+        .login-header p {
+            color: #789087;
+            font-size: 14px;
+        }
+
+        /* ================================
+           ROLE BUTTONS
+        ================================= */
+
+        .role-label {
+            color: #8ca69c;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .role-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .role-btn {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            background: rgba(255, 255, 255, 0.035);
+
+            color: #9eb3aa;
+
+            padding: 13px 10px;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.25s;
+        }
+
+        .role-btn:hover {
+            border-color: #00ff66;
+            color: #ffffff;
+
+            box-shadow:
+                0 0 15px rgba(0, 255, 100, 0.15);
+        }
+
+        .role-btn.active {
+            color: #ffffff;
+
+            border-color: #00ff66;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0, 255, 100, 0.15),
+                    rgba(0, 220, 255, 0.08)
+                );
+
+            box-shadow:
+                0 0 18px rgba(0, 255, 100, 0.20);
+        }
+
+        /* ================================
+           FORM
+        ================================= */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+
+            color: #b7cbc2;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            margin-bottom: 8px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 15px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 17px;
+
+            opacity: 0.8;
+
+            pointer-events: none;
+        }
+
+        .input-wrap input {
+            width: 100%;
+
+            padding: 14px 45px;
+
+            border-radius: 12px;
+
+            border: 1px solid rgba(0, 255, 100, 0.20);
+
+            outline: none;
+
+            background: rgba(0, 0, 0, 0.35);
+
+            color: #ffffff;
+
+            font-size: 14px;
+
+            transition: 0.25s;
+        }
+
+        .input-wrap input::placeholder {
+            color: #587067;
+        }
+
+        .input-wrap input:focus {
+            border-color: #00ff66;
+
+            box-shadow:
+                0 0 18px rgba(0, 255, 100, 0.12),
+                inset 0 0 10px rgba(0, 255, 100, 0.03);
+        }
+
+        .show-password {
+            position: absolute;
+
+            right: 12px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #7e9a90;
+
+            cursor: pointer;
+
+            font-size: 17px;
+
+            padding: 5px;
+        }
+
+        .show-password:hover {
+            color: #00ff66;
+        }
+
+        /* ================================
+           OPTIONS
+        ================================= */
+
+        .options {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            margin: 5px 0 22px;
+
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: #849a92;
+
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: #00ff66;
+        }
+
+        .forgot {
+            color: #00eaff;
+            text-decoration: none;
+        }
+
+        .forgot:hover {
+            color: #00ff66;
+        }
+
+        /* ================================
+           LOGIN BUTTON
+        ================================= */
+
+        .login-btn {
+            position: relative;
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 13px;
+
+            cursor: pointer;
+
+            color: #ffffff;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00a83b,
+                    #00d9a5,
+                    #00bde9,
+                    #4065ff,
+                    #a52cff,
+                    #ff299e
+                );
+
+            background-size: 300% 100%;
+
+            animation: gradientMove 5s linear infinite;
+
+            box-shadow:
+                0 0 20px rgba(0, 255, 100, 0.20);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 30px rgba(0, 255, 100, 0.35),
+                0 0 50px rgba(0, 180, 255, 0.15);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .btn-shine {
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 50%;
+            height: 100%;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.35),
+                transparent
+            );
+
+            transform: skewX(-20deg);
+
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+
+            45%,
+            100% {
+                left: 150%;
+            }
+        }
+
+        /* ================================
+           STATUS MESSAGE
+        ================================= */
+
+        .status {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 11px 13px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            text-align: center;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.error {
+            color: #ff9b9b;
+
+            border: 1px solid rgba(255, 70, 70, 0.35);
+
+            background: rgba(255, 50, 50, 0.07);
+        }
+
+        .status.success {
+            color: #8dffb5;
+
+            border: 1px solid rgba(0, 255, 100, 0.35);
+
+            background: rgba(0, 255, 100, 0.07);
+        }
+
+        /* ================================
+           REGISTER
+        ================================= */
+
+        .register {
+            text-align: center;
+
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+            color: #758b83;
+
+            font-size: 13px;
+        }
+
+        .register a {
+            color: #00ff66;
+
+            text-decoration: none;
+
+            font-weight: 700;
+        }
+
+        .register a:hover {
+            color: #00eaff;
+        }
+
+        /* ================================
+           SECURITY FOOTER
+        ================================= */
+
+        .security {
+            margin-top: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            color: #597068;
+
+            font-size: 11px;
+        }
+
+        .security-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #00ff66;
+
+            box-shadow:
+                0 0 10px #00ff66;
+
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.35;
+                transform: scale(0.7);
+            }
+        }
+
+        /* ================================
+           ANIMATIONS
+        ================================= */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        /* ================================
+           RESPONSIVE
+        ================================= */
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+
+                gap: 35px;
+
+                max-width: 550px;
+            }
+
+            .brand {
+                text-align: center;
+            }
+
+            .description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .features {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .page {
+                padding: 20px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-title {
+                font-size: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================================
+         MATRIX CODE
+    ================================= -->
+
+    <div class="matrix">
+        <span>010101100101101001001011010101010010110100101101010101</span>
+        <span>101001011010010101101001010010110101001101010010101010</span>
+        <span>001101010110101001010101101001011010010101010101001101</span>
+        <span>110101001010110101001101010010101101010101001010101001</span>
+        <span>010101010010110101101001010101001101010010110101001011</span>
+        <span>101010010101101001011010101001010110101010010101101001</span>
+        <span>001010110101001010101101010010110101010010101101010101</span>
+        <span>110010101010010110101001010101101001011010101001010101</span>
+        <span>010101101001010101001101010110101001010110101001011010</span>
+        <span>101010010101101010010110101001010101101001010110101010</span>
+        <span>001101010101001011010101001010110101010010110101001101</span>
+        <span>110101001010101101001010110101010010101101010010110101</span>
+        <span>010110101001010101101010010110101001010101101001010101</span>
+        <span>101001010101101001011010101001010110101001010101101010</span>
+        <span>001010101101010010101101001010110101010010101101001010</span>
+        <span>110101010010101101001011010101001010101101010010110101</span>
+        <span>010101001010110101010010101101001010101101010010101010</span>
+    </div>
+
+    <div class="grid"></div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- ================================
+         MAIN PAGE
+    ================================= -->
+
+    <main class="page">
+
+        <div class="container">
+
+            <!-- LEFT BRANDING -->
+
+            <section class="brand">
+
+                <h1 class="brand-title">CYBER MASTER</h1>
+
+                <div class="brand-subtitle">
+                    Cybersecurity Learning Platform
+                </div>
+
+                <p class="description">
+                    Learn cybersecurity through interactive lessons,
+                    security simulations, quizzes, challenges and
+                    practical assessments. Enter the Cyber Master
+                    system and begin your security journey.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <div class="feature-icon">🛡️</div>
+                        <div class="feature-title">
+                            Secure Learning
+                        </div>
+                        <div class="feature-text">
+                            Learn important cybersecurity concepts.
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">
+                            Interactive
+                        </div>
+                        <div class="feature-text">
+                            Practice through simulations and activities.
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">🔐</div>
+                        <div class="feature-title">
+                            Security Skills
+                        </div>
+                        <div class="feature-text">
+                            Improve your practical security knowledge.
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">🏆</div>
+                        <div class="feature-title">
+                            Achievements
+                        </div>
+                        <div class="feature-text">
+                            Track progress, scores and certificates.
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- LOGIN -->
+
+            <section class="login-card">
+
+                <div class="login-header">
+
+                    <div class="login-icon">
+                        🔐
+                    </div>
+
+                    <h2>SECURE LOGIN</h2>
+
+                    <p>
+                        Access your Cyber Master account
+                    </p>
+
+                </div>
+
+                <!-- ROLE -->
+
+                <div class="role-label">
+                    Select Account Type
+                </div>
+
+                <div class="role-buttons">
+
+                    <button
+                        type="button"
+                        class="role-btn active"
+                        id="userRole">
+                        👤 USER
+                    </button>
+
+                    <button
+                        type="button"
+                        class="role-btn"
+                        id="adminRole">
+                        🛡️ ADMIN
+                    </button>
+
+                </div>
+
+                <!-- LOGIN FORM -->
+
+                <form id="loginForm">
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">
+                                📧
+                            </span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">
+                                🔑
+                            </span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="showPassword"
+                                aria-label="Show password">
+                                👁
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OPTIONS -->
+
+                    <div class="options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe">
+
+                            <span>
+                                Remember Me
+                            </span>
+
+                        </label>
+
+                        <a
+                            href="#"
+                            class="forgot"
+                            id="forgotPassword">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                        id="loginButton">
+
+                        <span id="loginButtonText">
+                            LOGIN TO CYBER MASTER
+                        </span>
+
+                        <span class="btn-shine"></span>
+
+                    </button>
+
+                    <!-- STATUS -->
+
+                    <div
+                        class="status"
+                        id="statusMessage">
+                    </div>
+
+                </form>
+
+                <!-- REGISTER -->
+
+                <div class="register">
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Create Account
+                    </a>
+
+                </div>
+
+                <!-- SECURITY -->
+
+                <div class="security">
+
+                    <span class="security-dot"></span>
+
+                    <span>
+                        Secure connection • Cyber Master Protected
+                    </span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- ================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+        /* =================================
+           ELEMENTS
+        ================================= */
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const emailInput =
+            document.getElementById("email");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const showPassword =
+            document.getElementById("showPassword");
+
+        const userRole =
+            document.getElementById("userRole");
+
+        const adminRole =
+            document.getElementById("adminRole");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        const loginButtonText =
+            document.getElementById("loginButtonText");
+
+        const statusMessage =
+            document.getElementById("statusMessage");
+
+        const rememberMe =
+            document.getElementById("rememberMe");
+
+        const forgotPassword =
+            document.getElementById("forgotPassword");
+
+
+        /* =================================
+           SELECTED ROLE
+        ================================= */
+
+        let selectedRole = "user";
+
+
+        /* =================================
+           ROLE BUTTON - USER
+        ================================= */
+
+        userRole.addEventListener("click", function () {
+
+            selectedRole = "user";
+
+            userRole.classList.add("active");
+            adminRole.classList.remove("active");
+
+        });
+
+
+        /* =================================
+           ROLE BUTTON - ADMIN
+        ================================= */
+
+        adminRole.addEventListener("click", function () {
+
+            selectedRole = "admin";
+
+            adminRole.classList.add("active");
+            userRole.classList.remove("active");
+
+        });
+
+
+        /* =================================
+           SHOW / HIDE PASSWORD
+        ================================= */
+
+        showPassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                showPassword.textContent = "🙈";
+
+            } else {
+
+                passwordInput.type = "password";
+
+                showPassword.textContent = "👁";
+
+            }
+
+        });
+
+
+        /* =================================
+           STATUS MESSAGE
+        ================================= */
+
+        function showStatus(message, type) {
+
+            statusMessage.textContent = message;
+
+            statusMessage.className =
+                "status show " + type;
+
+        }
+
+
+        function hideStatus() {
+
+            statusMessage.textContent = "";
+
+            statusMessage.className =
+                "status";
+
+        }
+
+
+        /* =================================
+           REMEMBERED EMAIL
+        ================================= */
+
+        const savedEmail =
+            localStorage.getItem("cyberMasterEmail");
+
+        if (savedEmail) {
+
+            emailInput.value = savedEmail;
+
+            rememberMe.checked = true;
+
+        }
+
+
+        /* =================================
+           FORGOT PASSWORD
+        ================================= */
+
+        forgotPassword.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            alert(
+                "Password recovery will be added soon."
+            );
+
+        });
+
+
+        /* =================================
+           LOGIN
+        ================================= */
+
+        loginForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            hideStatus();
+
+            const email =
+                emailInput.value.trim().toLowerCase();
+
+            const password =
+                passwordInput.value;
+
+            if (!email || !password) {
+
+                showStatus(
+                    "Please enter your email and password.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            /* =============================
+               REMEMBER EMAIL
+            ============================= */
+
+            if (rememberMe.checked) {
+
+                localStorage.setItem(
+                    "cyberMasterEmail",
+                    email
+                );
+
+            } else {
+
+                localStorage.removeItem(
+                    "cyberMasterEmail"
+                );
+
+            }
+
+
+            /* =============================
+               LOADING
+            ============================= */
+
+            loginButton.disabled = true;
+
+            loginButtonText.textContent =
+                "AUTHENTICATING...";
+
+
+            try {
+
+                /* =============================
+                   FLASK API
+                ============================= */
+
+                const response = await fetch(
+                    "http://127.0.0.1:5000/api/auth/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            email: email,
+
+                            password: password,
+
+                            role: selectedRole
+
+                        })
+                    }
+                );
+
+
+                let data;
+
+                try {
+
+                    data = await response.json();
+
+                } catch (jsonError) {
+
+                    data = {
+                        success: false,
+                        error:
+                            "Invalid response from server."
+                    };
+
+                }
+
+
+                /* =============================
+                   LOGIN SUCCESS
+                ============================= */
+
+                if (
+                    response.ok &&
+                    data.success &&
+                    data.user
+                ) {
+
+                    showStatus(
+                        "Login successful! Opening Cyber Master...",
+                        "success"
+                    );
+
+
+                    /* =========================
+                       STORE REAL DATABASE ROLE
+                    ========================= */
+
+                    localStorage.setItem(
+                        "cyberMasterRole",
+                        data.user.role
+                    );
+
+
+                    /* =========================
+                       STORE USER INFORMATION
+                    ========================= */
+
+                    localStorage.setItem(
+                        "cyberMasterUser",
+                        JSON.stringify(data.user)
+                    );
+
+
+                    /* =========================
+                       STORE USER FOR DASHBOARD
+                       FIX FOR WELCOME USERNAME
+                    ========================= */
+
+                    localStorage.setItem(
+                        "loggedInUser",
+                        JSON.stringify(data.user)
+                    );
+
+
+                    /* =========================
+                       ALSO STORE USERNAME DIRECTLY
+                    ========================= */
+
+                    if (data.user.username) {
+
+                        localStorage.setItem(
+                            "username",
+                            data.user.username
+                        );
+
+                    }
+
+
+                    /* =========================
+                       REDIRECT
+                    ========================= */
+
+                    setTimeout(function () {
+
+                        if (
+                            data.user.role === "admin"
+                        ) {
+
+                            window.location.href =
+                                "../admin/admin.html";
+
+                        } else {
+
+                            window.location.href =
+                                "dashboard.html";
+
+                        }
+
+                    }, 700);
+
+
+                } else {
+
+                    showStatus(
+                        data.error ||
+                        "Invalid email or password.",
+                        "error"
+                    );
+
+                    loginButton.disabled = false;
+
+                    loginButtonText.textContent =
+                        "LOGIN TO CYBER MASTER";
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Login error:",
+                    error
+                );
+
+                showStatus(
+                    "Cannot connect to Cyber Master server. Make sure Flask is running.",
+                    "error"
+                );
+
+                loginButton.disabled = false;
+
+                loginButtonText.textContent =
+                    "LOGIN TO CYBER MASTER";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
