@@ -1276,7 +1276,7 @@
 
                     Already have an account?
 
-                    <a href="../login/login.html">
+                    <a href="login.html">
                         Login
                     </a>
 
@@ -1590,9 +1590,10 @@
                        FLASK API
                     ===================== */
 
-                    const response =
+                const response =
                         await fetch(
                             "http://127.0.0.1:5000/api/auth/register",
+                       
                             {
                                 method: "POST",
 
@@ -1606,6 +1607,7 @@
                                     username: username,
 
                                     email: email,
+
 
                                     password: password
 
@@ -1652,7 +1654,7 @@
                             function () {
 
                                 window.location.href =
-                                    "../login/login.html";
+                                    "login.html";
 
                             },
                             1200
