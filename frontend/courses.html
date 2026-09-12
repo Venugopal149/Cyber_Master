@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Master - Courses</title>
+
+    <link rel="stylesheet" href="css/courses.css">
+</head>
+
+<body>
+
+    <!-- Background effects -->
+    <div class="bg-grid"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-symbol">◈</span>
+            <span>CYBER MASTER</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="courses.html" class="active">Courses</a>
+            <a href="challenges.html">Challenges</a>
+            <a href="simulations.html">Simulations</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+    </header>
+
+
+    <!-- Main content -->
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    CYBERSECURITY LEARNING SYSTEM
+                </div>
+
+                <h1>
+                    MASTER
+                    <span>CYBERSECURITY</span>
+                </h1>
+
+                <p>
+                    Learn cybersecurity concepts, understand real-world threats,
+                    practice security skills and become a better cyber defender.
+                </p>
+
+                <div class="hero-stats">
+
+                    <div class="stat-box">
+                        <strong id="totalCourses">10</strong>
+                        <span>Courses</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>50+</strong>
+                        <span>Topics</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>10</strong>
+                        <span>Quizzes</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Course controls -->
+        <section class="course-controls">
+
+            <div class="section-heading">
+                <span class="small-title">LEARNING CENTER</span>
+                <h2>Cybersecurity Courses</h2>
+                <p>
+                    Choose a course and start building your cybersecurity knowledge.
+                </p>
+            </div>
+
+
+            <div class="controls">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="courseSearch"
+                        placeholder="Search courses..."
+                    >
+                </div>
+
+                <div class="filter-buttons">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all">
+                        All
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="beginner">
+                        Beginner
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="intermediate">
+                        Intermediate
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="advanced">
+                        Advanced
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Courses -->
+        <section class="courses-section">
+
+            <div class="courses-grid" id="coursesGrid">
+
+                <!-- Course 1 -->
+                <article
+                    class="course-card"
+                    data-level="beginner"
+                    data-title="Introduction to Cybersecurity">
+
+                    <div class="course-number">01</div>
+
+                    <div class="course-icon">🛡️</div>
+
+                    <div class="course-level beginner">
+                        BEGINNER
+                    </div>
+
+                    <h3>Introduction to Cybersecurity</h3>
+
+                    <p>
+                        Learn what cybersecurity is, why it matters,
+                        common threats and basic security concepts.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 6 Topics</span>
+                        <span>⏱ Beginner</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="1">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 2 -->
+                <article
+                    class="course-card"
+                    data-level="beginner"
+                    data-title="Cyber Threats and Attacks">
+
+                    <div class="course-number">02</div>
+
+                    <div class="course-icon">⚠️</div>
+
+                    <div class="course-level beginner">
+                        BEGINNER
+                    </div>
+
+                    <h3>Cyber Threats and Attacks</h3>
+
+                    <p>
+                        Understand malware, phishing, social engineering,
+                        password attacks and other common cyber threats.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 6 Topics</span>
+                        <span>⏱ Beginner</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="2">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 3 -->
+                <article
+                    class="course-card"
+                    data-level="beginner"
+                    data-title="CIA Triad">
+
+                    <div class="course-number">03</div>
+
+                    <div class="course-icon">🔐</div>
+
+                    <div class="course-level beginner">
+                        BEGINNER
+                    </div>
+
+                    <h3>CIA Triad</h3>
+
+                    <p>
+                        Learn Confidentiality, Integrity and Availability,
+                        the three fundamental principles of information security.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 5 Topics</span>
+                        <span>⏱ Beginner</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="3">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 4 -->
+                <article
+                    class="course-card"
+                    data-level="beginner"
+                    data-title="Network Security">
+
+                    <div class="course-number">04</div>
+
+                    <div class="course-icon">🌐</div>
+
+                    <div class="course-level beginner">
+                        BEGINNER
+                    </div>
+
+                    <h3>Network Security</h3>
+
+                    <p>
+                        Learn how networks are protected using firewalls,
+                        secure protocols and network monitoring.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 7 Topics</span>
+                        <span>⏱ Beginner</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="4">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 5 -->
+                <article
+                    class="course-card"
+                    data-level="intermediate"
+                    data-title="Web Security">
+
+                    <div class="course-number">05</div>
+
+                    <div class="course-icon">💻</div>
+
+                    <div class="course-level intermediate">
+                        INTERMEDIATE
+                    </div>
+
+                    <h3>Web Security</h3>
+
+                    <p>
+                        Understand common web application vulnerabilities
+                        and basic methods used to protect web applications.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 7 Topics</span>
+                        <span>⏱ Intermediate</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="5">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 6 -->
+                <article
+                    class="course-card"
+                    data-level="intermediate"
+                    data-title="Authentication and Password Security">
+
+                    <div class="course-number">06</div>
+
+                    <div class="course-icon">🔑</div>
+
+                    <div class="course-level intermediate">
+                        INTERMEDIATE
+                    </div>
+
+                    <h3>Authentication & Password Security</h3>
+
+                    <p>
+                        Learn authentication, strong passwords, password
+                        protection and secure account practices.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 6 Topics</span>
+                        <span>⏱ Intermediate</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="6">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 7 -->
+                <article
+                    class="course-card"
+                    data-level="intermediate"
+                    data-title="Cryptography">
+
+                    <div class="course-number">07</div>
+
+                    <div class="course-icon">🔒</div>
+
+                    <div class="course-level intermediate">
+                        INTERMEDIATE
+                    </div>
+
+                    <h3>Cryptography</h3>
+
+                    <p>
+                        Learn encryption, hashing, digital signatures and
+                        how cryptography protects information.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 8 Topics</span>
+                        <span>⏱ Intermediate</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="7">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 8 -->
+                <article
+                    class="course-card"
+                    data-level="intermediate"
+                    data-title="Security Monitoring">
+
+                    <div class="course-number">08</div>
+
+                    <div class="course-icon">📡</div>
+
+                    <div class="course-level intermediate">
+                        INTERMEDIATE
+                    </div>
+
+                    <h3>Security Monitoring</h3>
+
+                    <p>
+                        Understand security monitoring, suspicious activity,
+                        logs and basic incident detection.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 6 Topics</span>
+                        <span>⏱ Intermediate</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="8">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 9 -->
+                <article
+                    class="course-card"
+                    data-level="advanced"
+                    data-title="Incident Response">
+
+                    <div class="course-number">09</div>
+
+                    <div class="course-icon">🚨</div>
+
+                    <div class="course-level advanced">
+                        ADVANCED
+                    </div>
+
+                    <h3>Incident Response</h3>
+
+                    <p>
+                        Learn the basic incident response process and how
+                        security analysts respond to security incidents.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 7 Topics</span>
+                        <span>⏱ Advanced</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="9">
+                        Open Course →
+                    </button>
+
+                </article>
+
+
+                <!-- Course 10 -->
+                <article
+                    class="course-card"
+                    data-level="advanced"
+                    data-title="Cybersecurity Best Practices">
+
+                    <div class="course-number">10</div>
+
+                    <div class="course-icon">🧠</div>
+
+                    <div class="course-level advanced">
+                        ADVANCED
+                    </div>
+
+                    <h3>Cybersecurity Best Practices</h3>
+
+                    <p>
+                        Bring everything together with practical security
+                        practices used to protect systems and information.
+                    </p>
+
+                    <div class="course-info">
+                        <span>📚 8 Topics</span>
+                        <span>⏱ Advanced</span>
+                    </div>
+
+                    <div class="progress-area">
+
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: 0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="open-course"
+                        data-lesson="10">
+                        Open Course →
+                    </button>
+
+                </article>
+
+            </div>
+
+
+            <!-- No results -->
+            <div
+                class="no-results"
+                id="noResults"
+                style="display: none;">
+
+                <div class="no-results-icon">⌕</div>
+
+                <h3>No courses found</h3>
+
+                <p>
+                    Try a different search term or category.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-logo">
+            ◈ CYBER MASTER
+        </div>
+
+        <p>
+            Cybersecurity Learning, Practice & Simulation Platform
+        </p>
+
+        <span>
+            © 2026 Cyber Master
+        </span>
+
+    </footer>
+
+
+    <script src="js/courses.js"></script>
+
+</body>
+</html>
