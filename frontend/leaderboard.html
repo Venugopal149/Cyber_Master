@@ -1,0 +1,1312 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leaderboard | Cyber Master</title>
+
+    <style>
+
+        :root {
+            --green: #00ff66;
+            --cyan: #00eaff;
+            --blue: #268cff;
+            --purple: #9b4dff;
+            --pink: #ff2bd6;
+            --orange: #ff9d00;
+            --red: #ff3158;
+
+            --bg: #020508;
+            --panel: rgba(7, 14, 19, .92);
+            --text: #eafff4;
+            --muted: #8ca6a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: var(--text);
+
+            background: var(--bg);
+        }
+
+
+        /* BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+
+            z-index: -10;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(0,255,102,.08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(0,234,255,.08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 75% 80%,
+                    rgba(155,77,255,.09),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(255,43,214,.06),
+                    transparent 25%
+                ),
+                #020508;
+        }
+
+
+        /* TOP BAR */
+
+        .topbar {
+            height: 75px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 35px;
+
+            background:
+                rgba(3,10,14,.95);
+
+            border-bottom:
+                1px solid rgba(0,255,102,.2);
+        }
+
+
+        .logo {
+            font-size: 20px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            color: var(--green);
+
+            text-shadow:
+                0 0 10px
+                rgba(0,255,102,.7);
+        }
+
+
+        .logo span {
+            color: var(--cyan);
+
+            margin-right: 8px;
+        }
+
+
+        .dashboard-btn {
+            text-decoration: none;
+
+            color: var(--cyan);
+
+            padding:
+                10px 18px;
+
+            border:
+                1px solid
+                rgba(0,234,255,.35);
+
+            border-radius: 8px;
+
+            background:
+                rgba(0,234,255,.05);
+
+            transition: .25s;
+        }
+
+
+        .dashboard-btn:hover {
+            color: white;
+
+            border-color:
+                var(--cyan);
+
+            box-shadow:
+                0 0 15px
+                rgba(0,234,255,.25);
+        }
+
+
+        /* MAIN */
+
+        .container {
+            width: min(1100px, 92%);
+
+            margin:
+                45px auto;
+        }
+
+
+        .page-header {
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+
+        .small-title {
+            color: var(--green);
+
+            font-size: 13px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .page-header h1 {
+            font-size: 38px;
+
+            margin-bottom: 12px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--cyan),
+                    var(--purple),
+                    var(--pink)
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .page-header p {
+            color: var(--muted);
+
+            line-height: 1.6;
+        }
+
+
+        /* CURRENT USER */
+
+        .my-rank {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 22px 25px;
+
+            margin-bottom: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,255,102,.08),
+                    rgba(0,234,255,.04)
+                );
+
+            border:
+                1px solid
+                rgba(0,255,102,.25);
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 0 25px
+                rgba(0,255,102,.05);
+        }
+
+
+        .my-rank-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .my-rank-icon {
+            width: 50px;
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0,255,102,.08);
+
+            border:
+                1px solid
+                rgba(0,255,102,.3);
+
+            font-size: 24px;
+        }
+
+
+        .my-rank-title {
+            color: var(--muted);
+
+            font-size: 12px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .my-rank-name {
+            color: var(--green);
+
+            font-weight: bold;
+
+            font-size: 18px;
+        }
+
+
+        .my-rank-number {
+            color: var(--cyan);
+
+            font-size: 28px;
+
+            font-weight: bold;
+        }
+
+
+        /* TOP THREE */
+
+        .top-three {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .top-card {
+            background: var(--panel);
+
+            border:
+                1px solid
+                rgba(0,234,255,.16);
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            transition: .25s;
+        }
+
+
+        .top-card:hover {
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(0,234,255,.4);
+
+            box-shadow:
+                0 0 25px
+                rgba(0,234,255,.08);
+        }
+
+
+        .top-card.first {
+            border-color:
+                rgba(255,157,0,.45);
+        }
+
+
+        .top-card.second {
+            border-color:
+                rgba(0,234,255,.35);
+        }
+
+
+        .top-card.third {
+            border-color:
+                rgba(155,77,255,.35);
+        }
+
+
+        .rank-medal {
+            font-size: 42px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .top-username {
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+
+        .top-score {
+            color: var(--cyan);
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            margin-bottom: 5px;
+        }
+
+
+        .top-label {
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+
+        /* LEADERBOARD */
+
+        .leaderboard {
+            background: var(--panel);
+
+            border:
+                1px solid
+                rgba(0,255,102,.17);
+
+            border-radius: 16px;
+
+            overflow: hidden;
+        }
+
+
+        .leaderboard-header {
+            padding: 22px 25px;
+
+            border-bottom:
+                1px solid
+                rgba(0,255,102,.12);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .leaderboard-header h2 {
+            font-size: 20px;
+        }
+
+
+        .online-status {
+            color: var(--green);
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 700px;
+        }
+
+
+        th {
+            text-align: left;
+
+            padding: 15px 20px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            letter-spacing: 1px;
+
+            background:
+                rgba(255,255,255,.025);
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.06);
+        }
+
+
+        td {
+            padding: 17px 20px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.04);
+
+            font-size: 14px;
+        }
+
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        tr.current-user {
+            background:
+                rgba(0,255,102,.06);
+        }
+
+
+        tr:hover {
+            background:
+                rgba(0,234,255,.035);
+        }
+
+
+        .rank {
+            color: var(--cyan);
+
+            font-weight: bold;
+
+            width: 70px;
+        }
+
+
+        .rank.top {
+            color: var(--orange);
+        }
+
+
+        .player {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0,234,255,.07);
+
+            border:
+                1px solid
+                rgba(0,234,255,.2);
+        }
+
+
+        .player-name {
+            font-weight: bold;
+        }
+
+
+        .you {
+            color: var(--green);
+
+            font-size: 10px;
+
+            margin-left: 6px;
+        }
+
+
+        .score {
+            color: var(--cyan);
+
+            font-weight: bold;
+        }
+
+
+        .badges {
+            color: var(--purple);
+
+            font-weight: bold;
+        }
+
+
+        .activities {
+            color: var(--muted);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            padding:
+                35px 0 45px;
+        }
+
+
+        @media (max-width: 750px) {
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .top-three {
+                grid-template-columns: 1fr;
+            }
+
+            .my-rank {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="background"></div>
+
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+    <div class="logo">
+        <span>◈</span>
+        CYBER MASTER
+    </div>
+
+
+    <a
+        href="dashboard.html"
+        class="dashboard-btn">
+
+        ← Dashboard
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <div class="small-title">
+            CYBER MASTER // GLOBAL RANKING
+        </div>
+
+        <h1>
+            Leaderboard
+        </h1>
+
+        <p>
+            Compare your cybersecurity progress
+            with other Cyber Master users.
+        </p>
+
+    </section>
+
+
+    <!-- CURRENT USER -->
+
+    <section class="my-rank">
+
+        <div class="my-rank-left">
+
+            <div class="my-rank-icon">
+                🛡️
+            </div>
+
+            <div>
+
+                <div class="my-rank-title">
+                    YOUR CURRENT RANK
+                </div>
+
+                <div
+                    class="my-rank-name"
+                    id="myUsername">
+                    CYBER WARRIOR
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="my-rank-number"
+            id="myRank">
+            #--
+        </div>
+
+    </section>
+
+
+    <!-- TOP THREE -->
+
+    <section class="top-three">
+
+        <div class="top-card first">
+
+            <div class="rank-medal">
+                🥇
+            </div>
+
+            <div
+                class="top-username"
+                id="firstName">
+                CyberKnight
+            </div>
+
+            <div
+                class="top-score"
+                id="firstScore">
+                950
+            </div>
+
+            <div class="top-label">
+                SECURITY SCORE
+            </div>
+
+        </div>
+
+
+        <div class="top-card second">
+
+            <div class="rank-medal">
+                🥈
+            </div>
+
+            <div
+                class="top-username"
+                id="secondName">
+                NetGuardian
+            </div>
+
+            <div
+                class="top-score"
+                id="secondScore">
+                875
+            </div>
+
+            <div class="top-label">
+                SECURITY SCORE
+            </div>
+
+        </div>
+
+
+        <div class="top-card third">
+
+            <div class="rank-medal">
+                🥉
+            </div>
+
+            <div
+                class="top-username"
+                id="thirdName">
+                CyberFox
+            </div>
+
+            <div
+                class="top-score"
+                id="thirdScore">
+                810
+            </div>
+
+            <div class="top-label">
+                SECURITY SCORE
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEADERBOARD -->
+
+    <section class="leaderboard">
+
+        <div class="leaderboard-header">
+
+            <h2>
+                📈 Global Rankings
+            </h2>
+
+            <div class="online-status">
+                ● RANKINGS ACTIVE
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            RANK
+                        </th>
+
+                        <th>
+                            USER
+                        </th>
+
+                        <th>
+                            SCORE
+                        </th>
+
+                        <th>
+                            BADGES
+                        </th>
+
+                        <th>
+                            ACTIVITIES
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="leaderboardBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<footer>
+    CYBER MASTER © 2026 — Cybersecurity Learning & Practice Platform
+</footer>
+
+
+<script>
+
+    /*
+        DEMO LEADERBOARD DATA
+
+        Later this will come from
+        the Cyber Master MySQL database.
+    */
+
+    const players = [
+
+        {
+            username: "CyberKnight",
+            score: 950,
+            badges: 8,
+            activities: 25
+        },
+
+        {
+            username: "NetGuardian",
+            score: 875,
+            badges: 7,
+            activities: 22
+        },
+
+        {
+            username: "CyberFox",
+            score: 810,
+            badges: 6,
+            activities: 20
+        },
+
+        {
+            username: "SecurityPro",
+            score: 760,
+            badges: 5,
+            activities: 18
+        },
+
+        {
+            username: "ByteDefender",
+            score: 690,
+            badges: 5,
+            activities: 16
+        },
+
+        {
+            username: "CyberLearner",
+            score: 620,
+            badges: 4,
+            activities: 14
+        },
+
+        {
+            username: "NetWatcher",
+            score: 550,
+            badges: 3,
+            activities: 12
+        },
+
+        {
+            username: "PacketHunter",
+            score: 480,
+            badges: 3,
+            activities: 10
+        }
+
+    ];
+
+
+    /*
+        GET CURRENT USER
+    */
+
+    function getCurrentUser() {
+
+        const stored =
+            localStorage.getItem(
+                "cyberMasterUser"
+            );
+
+
+        if (stored) {
+
+            try {
+
+                return JSON.parse(stored);
+
+            } catch (error) {
+
+                return null;
+
+            }
+
+        }
+
+
+        return null;
+    }
+
+
+    /*
+        LOAD USER DATA
+    */
+
+    function loadCurrentUser() {
+
+        const user =
+            getCurrentUser();
+
+
+        let username =
+            "Cyber Warrior";
+
+
+        if (
+            user &&
+            user.username
+        ) {
+
+            username =
+                user.username;
+
+        } else {
+
+            const storedUsername =
+                localStorage.getItem(
+                    "username"
+                );
+
+            if (storedUsername) {
+
+                username =
+                    storedUsername;
+
+            }
+
+        }
+
+
+        document.getElementById(
+            "myUsername"
+        ).textContent =
+            username;
+
+
+        /*
+            Add current user if not already
+            present in demo leaderboard.
+        */
+
+        let currentPlayer =
+            players.find(
+                function(player) {
+
+                    return (
+                        player.username
+                            .toLowerCase() ===
+                        username.toLowerCase()
+                    );
+
+                }
+            );
+
+
+        if (!currentPlayer) {
+
+            const quizScore =
+                parseInt(
+                    localStorage.getItem(
+                        "quizScore"
+                    ) || "0"
+                );
+
+
+            const quizTotal =
+                parseInt(
+                    localStorage.getItem(
+                        "quizTotal"
+                    ) || "5"
+                );
+
+
+            const lessons =
+                parseInt(
+                    localStorage.getItem(
+                        "lessonsCompleted"
+                    ) || "0"
+                );
+
+
+            const simulations =
+                parseInt(
+                    localStorage.getItem(
+                        "simulationsCompleted"
+                    ) || "0"
+                );
+
+
+            const challenges =
+                parseInt(
+                    localStorage.getItem(
+                        "challengesCompleted"
+                    ) || "0"
+                );
+
+
+            const calculatedScore =
+                (quizScore * 10) +
+                (lessons * 20) +
+                (simulations * 30) +
+                (challenges * 25);
+
+
+            currentPlayer = {
+
+                username:
+                    username,
+
+                score:
+                    calculatedScore,
+
+                badges:
+                    0,
+
+                activities:
+                    lessons +
+                    simulations +
+                    challenges
+
+            };
+
+
+            players.push(
+                currentPlayer
+            );
+
+        }
+
+
+        /*
+            SORT BY SCORE
+        */
+
+        players.sort(
+            function(a, b) {
+
+                return b.score - a.score;
+
+            }
+        );
+
+
+        /*
+            FIND CURRENT USER RANK
+        */
+
+        const rank =
+            players.indexOf(
+                currentPlayer
+            ) + 1;
+
+
+        document.getElementById(
+            "myRank"
+        ).textContent =
+            "#" + rank;
+
+
+        /*
+            UPDATE TOP THREE
+        */
+
+        if (players[0]) {
+
+            document.getElementById(
+                "firstName"
+            ).textContent =
+                players[0].username;
+
+            document.getElementById(
+                "firstScore"
+            ).textContent =
+                players[0].score;
+
+        }
+
+
+        if (players[1]) {
+
+            document.getElementById(
+                "secondName"
+            ).textContent =
+                players[1].username;
+
+            document.getElementById(
+                "secondScore"
+            ).textContent =
+                players[1].score;
+
+        }
+
+
+        if (players[2]) {
+
+            document.getElementById(
+                "thirdName"
+            ).textContent =
+                players[2].username;
+
+            document.getElementById(
+                "thirdScore"
+            ).textContent =
+                players[2].score;
+
+        }
+
+
+        /*
+            BUILD TABLE
+        */
+
+        const body =
+            document.getElementById(
+                "leaderboardBody"
+            );
+
+
+        body.innerHTML = "";
+
+
+        players.forEach(
+            function(player, index) {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                const isCurrentUser =
+                    player ===
+                    currentPlayer;
+
+
+                if (isCurrentUser) {
+
+                    row.classList.add(
+                        "current-user"
+                    );
+
+                }
+
+
+                let rankText =
+                    "#" + (index + 1);
+
+
+                if (index === 0) {
+
+                    rankText =
+                        "🥇";
+
+                } else if (index === 1) {
+
+                    rankText =
+                        "🥈";
+
+                } else if (index === 2) {
+
+                    rankText =
+                        "🥉";
+
+                }
+
+
+                row.innerHTML = `
+
+                    <td class="${
+                        index < 3
+                            ? "rank top"
+                            : "rank"
+                    }">
+
+                        ${rankText}
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="player">
+
+                            <div class="avatar">
+                                🛡️
+                            </div>
+
+                            <div class="player-name">
+
+                                ${player.username}
+
+                                ${
+                                    isCurrentUser
+                                        ? '<span class="you">YOU</span>'
+                                        : ''
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td class="score">
+                        ${player.score}
+                    </td>
+
+
+                    <td class="badges">
+                        🏆 ${player.badges}
+                    </td>
+
+
+                    <td class="activities">
+                        ${player.activities}
+                    </td>
+
+                `;
+
+
+                body.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+    /*
+        START
+    */
+
+    loadCurrentUser();
+
+</script>
+
+</body>
+</html>
+```
