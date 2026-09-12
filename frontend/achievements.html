@@ -1,0 +1,845 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Achievements | Cyber Master</title>
+
+    <style>
+        :root {
+            --green: #00ff66;
+            --cyan: #00eaff;
+            --blue: #268cff;
+            --purple: #9b4dff;
+            --pink: #ff2bd6;
+            --red: #ff3158;
+            --bg: #020508;
+            --panel: rgba(7, 14, 19, .92);
+            --text: #eafff4;
+            --muted: #8ca6a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(0,255,102,.08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(0,234,255,.08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 75% 80%,
+                    rgba(155,77,255,.09),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(255,43,214,.06),
+                    transparent 25%
+                ),
+                #020508;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 35px;
+
+            background: rgba(3,10,14,.95);
+
+            border-bottom:
+                1px solid rgba(0,255,102,.2);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+
+            color: var(--green);
+
+            text-shadow:
+                0 0 10px rgba(0,255,102,.7);
+        }
+
+        .logo span {
+            color: var(--cyan);
+            margin-right: 8px;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+
+            color: var(--cyan);
+
+            padding: 10px 18px;
+
+            border:
+                1px solid rgba(0,234,255,.35);
+
+            border-radius: 8px;
+
+            background:
+                rgba(0,234,255,.05);
+
+            transition: .25s;
+        }
+
+        .dashboard-btn:hover {
+            color: white;
+
+            border-color: var(--cyan);
+
+            box-shadow:
+                0 0 15px rgba(0,234,255,.25);
+        }
+
+        /* MAIN */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 45px auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .small-title {
+            color: var(--green);
+
+            font-size: 13px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+
+            margin-bottom: 12px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--cyan),
+                    var(--purple),
+                    var(--pink)
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+        .summary-card {
+            background: var(--panel);
+
+            border:
+                1px solid rgba(0,234,255,.16);
+
+            border-radius: 15px;
+
+            padding: 22px;
+
+            text-align: center;
+        }
+
+        .summary-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .summary-number {
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: var(--cyan);
+
+            margin-bottom: 5px;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* BADGE GRID */
+
+        .section-title {
+            font-size: 21px;
+
+            margin-bottom: 18px;
+
+            color: var(--text);
+        }
+
+        .badge-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+        /* BADGE CARD */
+
+        .badge-card {
+            position: relative;
+
+            min-height: 245px;
+
+            padding: 25px 18px;
+
+            text-align: center;
+
+            background: var(--panel);
+
+            border:
+                1px solid rgba(0,255,102,.16);
+
+            border-radius: 16px;
+
+            transition: .25s;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(0,234,255,.45);
+
+            box-shadow:
+                0 0 25px rgba(0,234,255,.08);
+        }
+
+        .badge-card.earned {
+            border-color:
+                rgba(0,255,102,.45);
+
+            box-shadow:
+                0 0 20px rgba(0,255,102,.08);
+        }
+
+        .badge-icon {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 42px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0,255,102,.06);
+
+            border:
+                1px solid rgba(0,255,102,.25);
+
+            filter: grayscale(1);
+
+            opacity: .4;
+        }
+
+        .badge-card.earned .badge-icon {
+            filter: none;
+            opacity: 1;
+
+            background:
+                rgba(0,255,102,.10);
+
+            border-color:
+                var(--green);
+
+            box-shadow:
+                0 0 22px rgba(0,255,102,.18);
+        }
+
+        .badge-name {
+            font-size: 17px;
+
+            font-weight: bold;
+
+            margin-bottom: 9px;
+        }
+
+        .badge-description {
+            min-height: 42px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            margin-bottom: 14px;
+        }
+
+        .badge-status {
+            display: inline-block;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            color: var(--muted);
+
+            background:
+                rgba(255,255,255,.04);
+        }
+
+        .badge-card.earned .badge-status {
+            color: var(--green);
+
+            background:
+                rgba(0,255,102,.08);
+
+            border:
+                1px solid rgba(0,255,102,.25);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            padding: 35px 0 45px;
+        }
+
+        @media (max-width: 900px) {
+
+            .badge-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .badge-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+    <div class="logo">
+        <span>◈</span>
+        CYBER MASTER
+    </div>
+
+    <a
+        href="dashboard.html"
+        class="dashboard-btn">
+        ← Dashboard
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <div class="small-title">
+            CYBER MASTER // ACHIEVEMENT SYSTEM
+        </div>
+
+        <h1>
+            Badge Collection
+        </h1>
+
+        <p>
+            Complete cybersecurity activities to unlock
+            achievements and become a Cyber Master.
+        </p>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🏆
+            </div>
+
+            <div
+                class="summary-number"
+                id="earnedCount">
+                0
+            </div>
+
+            <div class="summary-label">
+                Badges Earned
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🔒
+            </div>
+
+            <div
+                class="summary-number"
+                id="lockedCount">
+                8
+            </div>
+
+            <div class="summary-label">
+                Badges Locked
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🎯
+            </div>
+
+            <div
+                class="summary-number"
+                id="completionCount">
+                0%
+            </div>
+
+            <div class="summary-label">
+                Achievement Progress
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BADGES -->
+
+    <h2 class="section-title">
+        🏆 Available Badges
+    </h2>
+
+
+    <section
+        class="badge-grid"
+        id="badgeGrid">
+    </section>
+
+
+</main>
+
+
+<footer>
+    CYBER MASTER © 2026 — Cybersecurity Learning & Practice Platform
+</footer>
+
+
+<script>
+
+    /*
+        BADGE DEFINITIONS
+
+        A badge becomes earned when
+        its required activity is completed.
+    */
+
+    const badges = [
+
+        {
+            icon: "🛡️",
+            name: "Cyber Beginner",
+            description:
+                "Complete Lesson 1 and begin your cybersecurity journey.",
+            type: "lesson1"
+        },
+
+        {
+            icon: "🧪",
+            name: "Simulation Starter",
+            description:
+                "Complete your first cybersecurity simulation.",
+            type: "simulation1"
+        },
+
+        {
+            icon: "⚡",
+            name: "Challenge Solver",
+            description:
+                "Complete your first cybersecurity challenge.",
+            type: "challenge1"
+        },
+
+        {
+            icon: "🔐",
+            name: "Password Guardian",
+            description:
+                "Successfully complete the Password Security activity.",
+            type: "password"
+        },
+
+        {
+            icon: "🌐",
+            name: "URL Defender",
+            description:
+                "Successfully complete the URL Safety activity.",
+            type: "url"
+        },
+
+        {
+            icon: "📁",
+            name: "Hash Hunter",
+            description:
+                "Successfully complete the File Security activity.",
+            type: "file"
+        },
+
+        {
+            icon: "🧠",
+            name: "Cyber Scholar",
+            description:
+                "Complete at least 5 cybersecurity lessons.",
+            type: "scholar"
+        },
+
+        {
+            icon: "👑",
+            name: "Cyber Master",
+            description:
+                "Complete 5 lessons, 3 simulations and 3 challenges.",
+            type: "master"
+        }
+
+    ];
+
+
+    /*
+        CHECK WHETHER AN ACTIVITY
+        HAS BEEN COMPLETED
+    */
+
+    function isCompleted(key) {
+
+        const value =
+            localStorage.getItem(key);
+
+        return (
+            value === "true" ||
+            value === "1" ||
+            value === "completed"
+        );
+    }
+
+
+    /*
+        GET NUMBER FROM LOCAL STORAGE
+    */
+
+    function getNumber(key) {
+
+        return parseInt(
+            localStorage.getItem(key) || "0"
+        );
+    }
+
+
+    /*
+        CHECK BADGE CONDITION
+    */
+
+    function badgeEarned(type) {
+
+        if (type === "lesson1") {
+
+            return isCompleted(
+                "lesson1Completed"
+            );
+
+        }
+
+
+        if (type === "simulation1") {
+
+            return isCompleted(
+                "simulation1Completed"
+            );
+
+        }
+
+
+        if (type === "challenge1") {
+
+            return isCompleted(
+                "challenge1Completed"
+            );
+
+        }
+
+
+        if (type === "password") {
+
+            return isCompleted(
+                "passwordSecurityCompleted"
+            );
+
+        }
+
+
+        if (type === "url") {
+
+            return isCompleted(
+                "urlSafetyCompleted"
+            );
+
+        }
+
+
+        if (type === "file") {
+
+            return isCompleted(
+                "fileSecurityCompleted"
+            );
+
+        }
+
+
+        if (type === "scholar") {
+
+            return (
+                getNumber("lessonsCompleted") >= 5
+            );
+
+        }
+
+
+        if (type === "master") {
+
+            return (
+                getNumber("lessonsCompleted") >= 5 &&
+                getNumber("simulationsCompleted") >= 3 &&
+                getNumber("challengesCompleted") >= 3
+            );
+
+        }
+
+
+        return false;
+    }
+
+
+    /*
+        DISPLAY BADGES
+    */
+
+    function loadBadges() {
+
+        const badgeGrid =
+            document.getElementById("badgeGrid");
+
+
+        badgeGrid.innerHTML = "";
+
+
+        let earned = 0;
+
+
+        badges.forEach(
+            function(badge) {
+
+                const isEarned =
+                    badgeEarned(badge.type);
+
+
+                if (isEarned) {
+                    earned++;
+                }
+
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className =
+                    "badge-card" +
+                    (isEarned
+                        ? " earned"
+                        : "");
+
+
+                card.innerHTML = `
+
+                    <div class="badge-icon">
+                        ${badge.icon}
+                    </div>
+
+                    <div class="badge-name">
+                        ${badge.name}
+                    </div>
+
+                    <div class="badge-description">
+                        ${badge.description}
+                    </div>
+
+                    <div class="badge-status">
+                        ${
+                            isEarned
+                                ? "✓ EARNED"
+                                : "🔒 LOCKED"
+                        }
+                    </div>
+
+                `;
+
+
+                badgeGrid.appendChild(card);
+
+            }
+        );
+
+
+        const total =
+            badges.length;
+
+
+        const locked =
+            total - earned;
+
+
+        const percentage =
+            Math.round(
+                (earned / total) * 100
+            );
+
+
+        document.getElementById(
+            "earnedCount"
+        ).textContent = earned;
+
+
+        document.getElementById(
+            "lockedCount"
+        ).textContent = locked;
+
+
+        document.getElementById(
+            "completionCount"
+        ).textContent =
+            percentage + "%";
+
+    }
+
+
+    /*
+        LOAD BADGES
+    */
+
+    loadBadges();
+
+</script>
+
+</body>
+</html>
+```
