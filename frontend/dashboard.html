@@ -10,8 +10,7 @@
 
 /* =========================================================
    CYBER MASTER DASHBOARD
-   COLORFUL CYBER THEME
-   ========================================================= */
+========================================================= */
 
 :root {
     --green: #00ff66;
@@ -23,18 +22,15 @@
     --red: #ff3158;
 
     --bg: #030609;
-    --panel: rgba(7, 14, 19, 0.88);
-    --panel2: rgba(10, 20, 27, 0.92);
+    --panel: rgba(7,14,19,.88);
 
     --text: #eafff4;
     --muted: #8ca6a0;
-
-    --border: rgba(0, 255, 102, 0.25);
 }
 
 /* =========================================================
    RESET
-   ========================================================= */
+========================================================= */
 
 * {
     margin: 0;
@@ -55,19 +51,20 @@ body {
 }
 
 /* =========================================================
-   ANIMATED CYBER BACKGROUND
-   ========================================================= */
+   BACKGROUND
+========================================================= */
 
 .cyber-background {
     position: fixed;
     inset: 0;
     z-index: -10;
     overflow: hidden;
+
     background:
-        radial-gradient(circle at 15% 20%, rgba(0,255,102,0.08), transparent 25%),
-        radial-gradient(circle at 85% 15%, rgba(0,234,255,0.08), transparent 25%),
-        radial-gradient(circle at 75% 80%, rgba(155,77,255,0.09), transparent 28%),
-        radial-gradient(circle at 20% 80%, rgba(255,43,214,0.06), transparent 25%),
+        radial-gradient(circle at 15% 20%, rgba(0,255,102,.08), transparent 25%),
+        radial-gradient(circle at 85% 15%, rgba(0,234,255,.08), transparent 25%),
+        radial-gradient(circle at 75% 80%, rgba(155,77,255,.09), transparent 28%),
+        radial-gradient(circle at 20% 80%, rgba(255,43,214,.06), transparent 25%),
         #020508;
 }
 
@@ -77,19 +74,15 @@ body {
     inset: 0;
 
     background-image:
-        linear-gradient(rgba(0,255,102,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,234,255,0.035) 1px, transparent 1px);
-
+        linear-gradient(rgba(0,255,102,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,234,255,.035) 1px, transparent 1px);
     background-size: 45px 45px;
-
     animation: gridMove 12s linear infinite;
 }
-
 @keyframes gridMove {
     from {
         transform: translateY(0);
     }
-
     to {
         transform: translateY(45px);
     }
@@ -97,15 +90,13 @@ body {
 
 /* =========================================================
    CIRCUITS
-   ========================================================= */
-
+========================================================= */
 .circuit {
     position: absolute;
     height: 2px;
-    opacity: 0.35;
-    filter: blur(0.3px);
+    opacity: .35;
+    filter: blur(.3px);
 }
-
 .circuit.one {
     width: 55%;
     top: 20%;
@@ -119,7 +110,6 @@ body {
     );
     animation: circuitMove1 8s linear infinite;
 }
-
 .circuit.two {
     width: 45%;
     top: 62%;
@@ -133,7 +123,6 @@ body {
     );
     animation: circuitMove2 10s linear infinite;
 }
-
 .circuit.three {
     width: 40%;
     top: 82%;
@@ -147,39 +136,34 @@ body {
     );
     animation: circuitMove1 12s linear infinite;
 }
-
 @keyframes circuitMove1 {
     from {
         transform: translateX(-20%);
     }
-
     to {
         transform: translateX(220%);
     }
 }
-
 @keyframes circuitMove2 {
     from {
         transform: translateX(120%);
     }
-
     to {
         transform: translateX(-220%);
     }
 }
 
 /* =========================================================
-   FLOATING GLOWS
-   ========================================================= */
+   GLOW
+========================================================= */
 
 .glow {
     position: absolute;
     border-radius: 50%;
     filter: blur(100px);
-    opacity: 0.12;
+    opacity: .12;
     pointer-events: none;
 }
-
 .glow.green {
     width: 350px;
     height: 350px;
@@ -188,7 +172,6 @@ body {
     left: 20%;
     animation: floatGlow 8s ease-in-out infinite;
 }
-
 .glow.pink {
     width: 300px;
     height: 300px;
@@ -197,7 +180,6 @@ body {
     top: 35%;
     animation: floatGlow 10s ease-in-out infinite reverse;
 }
-
 .glow.blue {
     width: 320px;
     height: 320px;
@@ -206,120 +188,86 @@ body {
     bottom: 0;
     animation: floatGlow 9s ease-in-out infinite;
 }
-
 @keyframes floatGlow {
-    0%, 100% {
-        transform: translate(0, 0);
+    0%,100% {
+        transform: translate(0,0);
     }
-
     50% {
-        transform: translate(40px, -30px);
+        transform: translate(40px,-30px);
     }
-}
-
-/* =========================================================
-   APP
-   ========================================================= */
-
-.app {
-    min-height: 100vh;
 }
 
 /* =========================================================
    SIDEBAR
-   ========================================================= */
+========================================================= */
 
 .sidebar {
     position: fixed;
     left: 0;
     top: 0;
     bottom: 0;
-
     width: 275px;
-
     padding: 25px 18px;
-
     background:
         linear-gradient(
             180deg,
-            rgba(3,12,15,0.97),
-            rgba(5,9,15,0.96)
+            rgba(3,12,15,.97),
+            rgba(5,9,15,.96)
         );
-
-    border-right: 1px solid rgba(0,255,102,0.22);
-
+    border-right: 1px solid rgba(0,255,102,.22);
     box-shadow:
-        5px 0 40px rgba(0,255,102,0.05),
-        inset -1px 0 rgba(0,234,255,0.08);
-
+        5px 0 40px rgba(0,255,102,.05),
+        inset -1px 0 rgba(0,234,255,.08);
     z-index: 100;
-
     overflow-y: auto;
 }
 
 /* =========================================================
    LOGO
-   ========================================================= */
-
+========================================================= */
 .logo-area {
     display: flex;
     align-items: center;
     justify-content: center;
-
     min-height: 80px;
-
     margin-bottom: 28px;
-
     padding-bottom: 20px;
-
-    border-bottom: 1px solid rgba(0,255,102,0.15);
+    border-bottom: 1px solid rgba(0,255,102,.15);
 }
-
 .logo-area img {
     max-width: 205px;
     max-height: 70px;
-
     object-fit: contain;
-
     filter:
-        drop-shadow(0 0 8px rgba(0,255,102,0.55))
-        drop-shadow(0 0 18px rgba(0,234,255,0.22));
-
-    transition: 0.3s ease;
+        drop-shadow(0 0 8px rgba(0,255,102,.55))
+        drop-shadow(0 0 18px rgba(0,234,255,.22));
+    transition: .3s ease;
 }
-
 .logo-area img:hover {
     filter:
-        drop-shadow(0 0 12px rgba(0,255,102,0.8))
-        drop-shadow(0 0 25px rgba(0,234,255,0.4));
+        drop-shadow(0 0 12px rgba(0,255,102,.8))
+        drop-shadow(0 0 25px rgba(0,234,255,.4));
 }
-
-/* fallback */
 .logo-text {
     font-size: 21px;
     font-weight: 900;
     letter-spacing: 3px;
-
     color: var(--green);
-
-    text-shadow:
+        text-shadow:
         0 0 8px var(--green),
-        0 0 18px rgba(0,255,102,0.5);
+        0 0 18px rgba(0,255,102,.5);
 }
 
 /* =========================================================
    NAVIGATION
-   ========================================================= */
-
-.nav-title {
+========================================================= */
+    .nav-title {
     color: #66827a;
     font-size: 10px;
     letter-spacing: 2px;
     font-weight: bold;
-
     margin: 20px 10px 10px;
 }
-
 .nav-link {
     position: relative;
 
@@ -340,7 +288,7 @@ body {
 
     border: 1px solid transparent;
 
-    transition: 0.25s ease;
+    transition: .25s ease;
 
     overflow: hidden;
 }
@@ -359,7 +307,7 @@ body {
 
     transform: scaleY(0);
 
-    transition: 0.25s ease;
+    transition: .25s ease;
 }
 
 .nav-link:hover {
@@ -370,15 +318,15 @@ body {
     background:
         linear-gradient(
             90deg,
-            rgba(0,255,102,0.10),
-            rgba(0,234,255,0.05),
+            rgba(0,255,102,.10),
+            rgba(0,234,255,.05),
             transparent
         );
 
-    border-color: rgba(0,255,102,0.18);
+    border-color: rgba(0,255,102,.18);
 
     box-shadow:
-        0 0 15px rgba(0,255,102,0.08);
+        0 0 15px rgba(0,255,102,.08);
 }
 
 .nav-link:hover::before {
@@ -391,16 +339,16 @@ body {
     background:
         linear-gradient(
             90deg,
-            rgba(0,255,102,0.16),
-            rgba(0,234,255,0.07),
+            rgba(0,255,102,.16),
+            rgba(0,234,255,.07),
             transparent
         );
 
-    border-color: rgba(0,255,102,0.28);
+    border-color: rgba(0,255,102,.28);
 
     box-shadow:
-        0 0 20px rgba(0,255,102,0.10),
-        inset 0 0 20px rgba(0,255,102,0.03);
+        0 0 20px rgba(0,255,102,.10),
+        inset 0 0 20px rgba(0,255,102,.03);
 }
 
 .nav-link.active::before {
@@ -408,8 +356,8 @@ body {
 }
 
 /* =========================================================
-   COLORFUL NAV ICONS
-   ========================================================= */
+   ICONS
+========================================================= */
 
 .icon {
     width: 30px;
@@ -424,80 +372,18 @@ body {
 
     font-size: 17px;
 
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,.04);
 
-    transition: 0.3s ease;
+    transition: .3s ease;
 }
 
 .nav-link:hover .icon {
     transform: scale(1.12) rotate(-3deg);
 }
 
-/* individual colors */
-
-.nav-link:nth-of-type(1) .icon {
-    color: var(--green);
-    text-shadow: 0 0 10px var(--green);
-    background: rgba(0,255,102,0.09);
-}
-
-.nav-link:nth-of-type(2) .icon {
-    color: var(--cyan);
-    text-shadow: 0 0 10px var(--cyan);
-    background: rgba(0,234,255,0.09);
-}
-
-.nav-link:nth-of-type(3) .icon {
-    color: var(--red);
-    text-shadow: 0 0 10px var(--red);
-    background: rgba(255,49,88,0.09);
-}
-
-.nav-link:nth-of-type(4) .icon {
-    color: var(--purple);
-    text-shadow: 0 0 10px var(--purple);
-    background: rgba(155,77,255,0.09);
-}
-
-.nav-link:nth-of-type(5) .icon {
-    color: var(--orange);
-    text-shadow: 0 0 10px var(--orange);
-    background: rgba(255,157,0,0.09);
-}
-
-.nav-link:nth-of-type(6) .icon {
-    color: var(--blue);
-    text-shadow: 0 0 10px var(--blue);
-    background: rgba(38,140,255,0.09);
-}
-
-.nav-link:nth-of-type(7) .icon {
-    color: var(--pink);
-    text-shadow: 0 0 10px var(--pink);
-    background: rgba(255,43,214,0.09);
-}
-
-.nav-link:nth-of-type(8) .icon {
-    color: var(--cyan);
-    text-shadow: 0 0 10px var(--cyan);
-    background: rgba(0,234,255,0.09);
-}
-
-.nav-link:nth-of-type(9) .icon {
-    color: var(--orange);
-    text-shadow: 0 0 10px var(--orange);
-    background: rgba(255,157,0,0.09);
-}
-
-.nav-link:nth-of-type(10) .icon {
-    color: var(--green);
-    text-shadow: 0 0 10px var(--green);
-    background: rgba(0,255,102,0.09);
-}
-
 /* =========================================================
    MAIN
-   ========================================================= */
+========================================================= */
 
 .main {
     margin-left: 275px;
@@ -506,7 +392,7 @@ body {
 
 /* =========================================================
    TOPBAR
-   ========================================================= */
+========================================================= */
 
 .topbar {
     display: flex;
@@ -514,19 +400,18 @@ body {
     justify-content: space-between;
 
     padding: 15px 20px;
-
     margin-bottom: 25px;
 
-    background: rgba(5,12,16,0.76);
+    background: rgba(5,12,16,.76);
 
-    border: 1px solid rgba(0,255,102,0.13);
+    border: 1px solid rgba(0,255,102,.13);
 
     border-radius: 12px;
 
     backdrop-filter: blur(12px);
 
     box-shadow:
-        0 0 25px rgba(0,255,102,0.04);
+        0 0 25px rgba(0,255,102,.04);
 }
 
 .platform-title {
@@ -536,13 +421,13 @@ body {
     font-weight: bold;
     letter-spacing: 2px;
 
-    text-shadow: 0 0 8px rgba(0,234,255,0.45);
+    text-shadow:
+        0 0 8px rgba(0,234,255,.45);
 }
 
 .command-title {
     font-size: 20px;
     font-weight: 800;
-
     margin-top: 4px;
 
     background:
@@ -557,6 +442,7 @@ body {
 
     -webkit-background-clip: text;
     background-clip: text;
+
     color: transparent;
 }
 
@@ -593,14 +479,15 @@ body {
 }
 
 @keyframes pulse {
-    0%, 100% {
+
+    0%,100% {
         opacity: 1;
         transform: scale(1);
     }
 
     50% {
-        opacity: 0.5;
-        transform: scale(0.75);
+        opacity: .5;
+        transform: scale(.75);
     }
 }
 
@@ -633,18 +520,17 @@ body {
     font-weight: 900;
 
     box-shadow:
-        0 0 15px rgba(0,255,102,0.25);
+        0 0 15px rgba(0,255,102,.25);
 }
 
 /* =========================================================
    HERO
-   ========================================================= */
+========================================================= */
 
 .hero {
     position: relative;
 
     padding: 38px;
-
     margin-bottom: 25px;
 
     border-radius: 16px;
@@ -654,17 +540,17 @@ body {
     background:
         linear-gradient(
             135deg,
-            rgba(0,255,102,0.08),
-            rgba(0,234,255,0.04),
-            rgba(155,77,255,0.06),
-            rgba(255,43,214,0.03)
+            rgba(0,255,102,.08),
+            rgba(0,234,255,.04),
+            rgba(155,77,255,.06),
+            rgba(255,43,214,.03)
         ),
-        rgba(5,12,16,0.88);
+        rgba(5,12,16,.88);
 
-    border: 1px solid rgba(0,255,102,0.22);
+    border: 1px solid rgba(0,255,102,.22);
 
     box-shadow:
-        0 0 35px rgba(0,255,102,0.07);
+        0 0 35px rgba(0,255,102,.07);
 }
 
 .hero::before {
@@ -689,7 +575,7 @@ body {
         );
 
     box-shadow:
-        0 0 15px rgba(0,234,255,0.6);
+        0 0 15px rgba(0,234,255,.6);
 }
 
 .hero::after {
@@ -709,7 +595,7 @@ body {
 
     filter: blur(100px);
 
-    opacity: 0.08;
+    opacity: .08;
 }
 
 .hero small {
@@ -723,7 +609,7 @@ body {
 .hero h1 {
     margin-top: 10px;
 
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: clamp(30px,4vw,48px);
 
     line-height: 1.1;
 
@@ -738,85 +624,57 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-
-    text-shadow:
-        0 0 25px rgba(0,255,102,0.10);
 }
-
 .hero p {
     margin-top: 12px;
-
     max-width: 650px;
-
     color: #8da49f;
-
     line-height: 1.6;
 }
 
 /* =========================================================
    BUTTONS
-   ========================================================= */
-
+======================================================== */
 .hero-buttons {
     display: flex;
     gap: 13px;
-
     margin-top: 25px;
-
     flex-wrap: wrap;
 }
-
 .btn {
     position: relative;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 13px 20px;
-
     border-radius: 9px;
-
     text-decoration: none;
-
     font-size: 12px;
     font-weight: 800;
-
-    letter-spacing: 0.8px;
-
+    letter-spacing: .8px;
     overflow: hidden;
-
-    transition: 0.3s ease;
+    transition: .3s ease;
 }
-
 .btn::before {
     content: "";
-
     position: absolute;
-
     top: 0;
     left: -120%;
-
     width: 80%;
     height: 100%;
-
     background:
         linear-gradient(
             90deg,
             transparent,
-            rgba(255,255,255,0.35),
+            rgba(255,255,255,.35),
             transparent
         );
-
     transform: skewX(-20deg);
-
-    transition: 0.6s;
+    transition: .6s;
 }
-
 .btn:hover::before {
     left: 130%;
 }
-
 .btn-primary {
     color: #001006;
 
@@ -828,51 +686,49 @@ body {
         );
 
     box-shadow:
-        0 0 12px rgba(0,255,102,0.25),
-        0 0 25px rgba(0,234,255,0.12);
+        0 0 12px rgba(0,255,102,.25),
+        0 0 25px rgba(0,234,255,.12);
 }
-
 .btn-primary:hover {
     transform: translateY(-3px);
 
     box-shadow:
-        0 0 18px rgba(0,255,102,0.45),
-        0 0 35px rgba(0,234,255,0.22);
+        0 0 18px rgba(0,255,102,.45),
+        0 0 35px rgba(0,234,255,.22);
 }
-
 .btn-secondary {
     color: white;
 
     background:
         linear-gradient(
             135deg,
-            rgba(155,77,255,0.85),
-            rgba(255,43,214,0.75)
+            rgba(155,77,255,.85),
+            rgba(255,43,214,.75)
         );
 
-    border: 1px solid rgba(255,43,214,0.45);
+    border: 1px solid rgba(255,43,214,.45);
 
     box-shadow:
-        0 0 15px rgba(155,77,255,0.16);
+        0 0 15px rgba(155,77,255,.16);
 }
 
 .btn-secondary:hover {
     transform: translateY(-3px);
 
     box-shadow:
-        0 0 20px rgba(255,43,214,0.32),
-        0 0 35px rgba(155,77,255,0.2);
+        0 0 20px rgba(255,43,214,.32),
+        0 0 35px rgba(155,77,255,.2);
 }
 
 /* =========================================================
    STATS
-   ========================================================= */
+========================================================= */
 
 .stats {
     display: grid;
 
     grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+        repeat(4,minmax(0,1fr));
 
     gap: 16px;
 
@@ -880,8 +736,6 @@ body {
 }
 
 .stat-card {
-    --accent: var(--green);
-
     position: relative;
 
     padding: 22px;
@@ -891,94 +745,42 @@ body {
     background:
         linear-gradient(
             145deg,
-            rgba(10,20,25,0.94),
-            rgba(5,10,14,0.94)
+            rgba(10,20,25,.94),
+            rgba(5,10,14,.94)
         );
 
-    border: 1px solid color-mix(
-        in srgb,
-        var(--accent) 25%,
-        transparent
-    );
+    border: 1px solid rgba(0,255,102,.20);
 
     overflow: hidden;
 
-    transition: 0.3s ease;
+    transition: .3s ease;
 }
 
 .stat-card:nth-child(1) {
-    --accent: var(--green);
+    border-color: rgba(0,255,102,.25);
 }
 
 .stat-card:nth-child(2) {
-    --accent: var(--cyan);
+    border-color: rgba(0,234,255,.25);
 }
 
 .stat-card:nth-child(3) {
-    --accent: var(--purple);
+    border-color: rgba(155,77,255,.25);
 }
 
 .stat-card:nth-child(4) {
-    --accent: var(--pink);
-}
-
-.stat-card::before {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    right: 0;
-    top: 0;
-
-    height: 2px;
-
-    background: var(--accent);
-
-    box-shadow:
-        0 0 12px var(--accent);
-}
-
-.stat-card::after {
-    content: "";
-
-    position: absolute;
-
-    width: 100px;
-    height: 100px;
-
-    right: -35px;
-    bottom: -45px;
-
-    border-radius: 50%;
-
-    background: var(--accent);
-
-    filter: blur(45px);
-
-    opacity: 0.10;
+    border-color: rgba(255,43,214,.25);
 }
 
 .stat-card:hover {
     transform: translateY(-5px);
 
-    border-color: var(--accent);
-
     box-shadow:
-        0 0 25px color-mix(
-            in srgb,
-            var(--accent) 15%,
-            transparent
-        );
+        0 0 25px rgba(0,255,102,.10);
 }
 
 .stat-icon {
     font-size: 23px;
-
-    color: var(--accent);
-
-    text-shadow:
-        0 0 10px var(--accent);
 }
 
 .stat-number {
@@ -996,12 +798,11 @@ body {
     color: #849b95;
 
     font-size: 11px;
-    letter-spacing: 0.5px;
 }
 
 /* =========================================================
    SECTION TITLE
-   ========================================================= */
+========================================================= */
 
 .section-title {
     display: flex;
@@ -1013,7 +814,6 @@ body {
 
 .section-title h2 {
     font-size: 17px;
-
     color: white;
 }
 
@@ -1026,15 +826,15 @@ body {
 }
 
 /* =========================================================
-   MAIN GRID
-   ========================================================= */
+   TWO COLUMNS
+========================================================= */
 
 .two-columns {
     display: grid;
 
     grid-template-columns:
-        minmax(0, 1.6fr)
-        minmax(300px, 0.8fr);
+        minmax(0,1.6fr)
+        minmax(300px,.8fr);
 
     gap: 20px;
 
@@ -1042,8 +842,8 @@ body {
 }
 
 /* =========================================================
-   PANELS
-   ========================================================= */
+   PANEL
+========================================================= */
 
 .panel {
     position: relative;
@@ -1055,11 +855,11 @@ body {
     background:
         linear-gradient(
             145deg,
-            rgba(8,17,22,0.94),
-            rgba(4,9,13,0.94)
+            rgba(8,17,22,.94),
+            rgba(4,9,13,.94)
         );
 
-    border: 1px solid rgba(0,255,102,0.15);
+    border: 1px solid rgba(0,255,102,.15);
 
     overflow: hidden;
 }
@@ -1084,13 +884,11 @@ body {
             var(--purple),
             transparent
         );
-
-    opacity: 0.65;
 }
 
 /* =========================================================
    LEARNING HUB
-   ========================================================= */
+========================================================= */
 
 .lesson-row {
     position: relative;
@@ -1098,9 +896,7 @@ body {
     display: grid;
 
     grid-template-columns:
-        55px
-        1fr
-        100px;
+        55px 1fr 100px;
 
     align-items: center;
 
@@ -1112,53 +908,21 @@ body {
 
     border-radius: 10px;
 
-    background: rgba(255,255,255,0.025);
+    background: rgba(255,255,255,.025);
 
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,.06);
 
-    transition: 0.3s ease;
+    transition: .3s ease;
 
     overflow: hidden;
-}
-
-.lesson-row::before {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    top: 0;
-    bottom: 0;
-
-    width: 3px;
-
-    background: var(--green);
-
-    box-shadow:
-        0 0 12px var(--green);
-}
-
-.lesson-row:nth-child(2)::before {
-    background: var(--cyan);
-    box-shadow: 0 0 12px var(--cyan);
-}
-
-.lesson-row:nth-child(3)::before {
-    background: var(--purple);
-    box-shadow: 0 0 12px var(--purple);
-}
-
-.lesson-row:nth-child(4)::before {
-    background: var(--pink);
-    box-shadow: 0 0 12px var(--pink);
 }
 
 .lesson-row:hover {
     transform: translateX(4px);
 
-    background: rgba(0,255,102,0.045);
+    background: rgba(0,255,102,.045);
 
-    border-color: rgba(0,234,255,0.20);
+    border-color: rgba(0,234,255,.20);
 }
 
 .lesson-number {
@@ -1171,24 +935,10 @@ body {
         0 0 10px var(--green);
 }
 
-.lesson-row:nth-child(2) .lesson-number {
-    color: var(--cyan);
-    text-shadow: 0 0 10px var(--cyan);
-}
-
-.lesson-row:nth-child(3) .lesson-number {
-    color: var(--purple);
-    text-shadow: 0 0 10px var(--purple);
-}
-
-.lesson-row:nth-child(4) .lesson-number {
-    color: var(--pink);
-    text-shadow: 0 0 10px var(--pink);
-}
-
 .lesson-name {
     font-size: 13px;
     font-weight: bold;
+
     color: white;
 }
 
@@ -1222,7 +972,7 @@ body {
 
     border-radius: 20px;
 
-    background: rgba(255,255,255,0.07);
+    background: rgba(255,255,255,.07);
 
     overflow: hidden;
 }
@@ -1241,30 +991,12 @@ body {
         );
 
     box-shadow:
-        0 0 10px rgba(0,255,102,0.35);
-}
-
-.lesson-row:nth-child(3) .progress-fill {
-    background:
-        linear-gradient(
-            90deg,
-            var(--purple),
-            var(--pink)
-        );
-}
-
-.lesson-row:nth-child(4) .progress-fill {
-    background:
-        linear-gradient(
-            90deg,
-            var(--orange),
-            var(--pink)
-        );
+        0 0 10px rgba(0,255,102,.35);
 }
 
 /* =========================================================
    SECURITY SCORE
-   ========================================================= */
+========================================================= */
 
 .security-score {
     text-align: center;
@@ -1290,12 +1022,12 @@ body {
             var(--cyan) 145deg,
             var(--blue) 260deg,
             var(--purple) 313deg,
-            rgba(255,255,255,0.07) 313deg
+            rgba(255,255,255,.07) 313deg
         );
 
     box-shadow:
-        0 0 20px rgba(0,255,102,0.15),
-        0 0 40px rgba(0,234,255,0.08);
+        0 0 20px rgba(0,255,102,.15),
+        0 0 40px rgba(0,234,255,.08);
 
     animation: scoreGlow 3s ease-in-out infinite;
 }
@@ -1318,7 +1050,8 @@ body {
 }
 
 @keyframes scoreGlow {
-    0%, 100% {
+
+    0%,100% {
         filter: brightness(1);
     }
 
@@ -1345,6 +1078,7 @@ body {
 
     -webkit-background-clip: text;
     background-clip: text;
+
     color: transparent;
 }
 
@@ -1363,18 +1097,18 @@ body {
     letter-spacing: 2px;
 
     text-shadow:
-        0 0 8px rgba(0,255,102,0.45);
+        0 0 8px rgba(0,255,102,.45);
 }
 
 /* =========================================================
    QUICK ACCESS
-   ========================================================= */
+========================================================= */
 
 .quick-access {
     display: grid;
 
     grid-template-columns:
-        repeat(4, 1fr);
+        repeat(4,1fr);
 
     gap: 13px;
 
@@ -1390,90 +1124,28 @@ body {
 
     border-radius: 12px;
 
-    background: rgba(7,15,20,0.9);
+    background: rgba(7,15,20,.9);
 
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,.08);
 
     text-decoration: none;
 
     overflow: hidden;
 
-    transition: 0.3s ease;
-}
-
-.quick-card:nth-child(1) {
-    --quick: var(--cyan);
-}
-
-.quick-card:nth-child(2) {
-    --quick: var(--purple);
-}
-
-.quick-card:nth-child(3) {
-    --quick: var(--pink);
-}
-
-.quick-card:nth-child(4) {
-    --quick: var(--orange);
-}
-
-.quick-card::before {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    right: 0;
-    top: 0;
-
-    height: 2px;
-
-    background: var(--quick);
-
-    box-shadow:
-        0 0 12px var(--quick);
-}
-
-.quick-card::after {
-    content: "";
-
-    position: absolute;
-
-    width: 90px;
-    height: 90px;
-
-    right: -30px;
-    bottom: -30px;
-
-    border-radius: 50%;
-
-    background: var(--quick);
-
-    filter: blur(35px);
-
-    opacity: 0.10;
+    transition: .3s ease;
 }
 
 .quick-card:hover {
     transform: translateY(-5px) scale(1.015);
 
-    border-color: var(--quick);
+    border-color: var(--cyan);
 
     box-shadow:
-        0 0 25px color-mix(
-            in srgb,
-            var(--quick) 14%,
-            transparent
-        );
+        0 0 25px rgba(0,234,255,.12);
 }
 
 .quick-icon {
     font-size: 27px;
-
-    color: var(--quick);
-
-    text-shadow:
-        0 0 12px var(--quick);
 }
 
 .quick-card h3 {
@@ -1490,35 +1162,95 @@ body {
     color: #718781;
 
     font-size: 10px;
+
+    line-height: 1.5;
 }
 
 /* =========================================================
-   BOTTOM CARDS
-   ========================================================= */
+   MODULE ACCESS
+========================================================= */
+
+.module-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 13px;
+
+    margin-bottom: 25px;
+}
+
+.module-card {
+    display: block;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    background: rgba(7,15,20,.9);
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--purple);
+
+    box-shadow:
+        0 0 20px rgba(155,77,255,.12);
+}
+
+.module-icon {
+    font-size: 25px;
+}
+
+.module-card h3 {
+    margin-top: 10px;
+
+    font-size: 13px;
+
+    color: white;
+}
+
+.module-card p {
+    margin-top: 6px;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    color: #718781;
+}
+
+/* =========================================================
+   BOTTOM GRID
+========================================================= */
 
 .bottom-grid {
     display: grid;
 
     grid-template-columns:
-        repeat(3, 1fr);
+        repeat(3,1fr);
 
     gap: 18px;
 }
 
 .bottom-card {
-    position: relative;
-
     padding: 21px;
 
     min-height: 170px;
 
     border-radius: 13px;
 
-    background: rgba(6,13,18,0.92);
+    background: rgba(6,13,18,.92);
 
-    border: 1px solid rgba(255,255,255,0.07);
-
-    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.07);
 }
 
 .bottom-card:nth-child(1) {
@@ -1566,7 +1298,7 @@ body {
 
 /* =========================================================
    WELCOME POPUP
-   ========================================================= */
+========================================================= */
 
 .welcome-overlay {
     position: fixed;
@@ -1576,22 +1308,25 @@ body {
     z-index: 9999;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     background:
         radial-gradient(
             circle at center,
-            rgba(0,255,102,0.10),
-            rgba(0,0,0,0.94) 60%
+            rgba(0,255,102,.10),
+            rgba(0,0,0,.94) 60%
         );
 
     backdrop-filter: blur(8px);
 
-    animation: overlayIn 0.4s ease;
+    animation: overlayIn .4s ease;
 }
 
 @keyframes overlayIn {
+
     from {
         opacity: 0;
     }
@@ -1604,7 +1339,7 @@ body {
 .welcome-box {
     position: relative;
 
-    width: min(520px, 90%);
+    width: min(520px,90%);
 
     padding: 38px;
 
@@ -1615,15 +1350,15 @@ body {
     background:
         linear-gradient(
             145deg,
-            rgba(7,20,18,0.97),
-            rgba(7,12,20,0.97)
+            rgba(7,20,18,.97),
+            rgba(7,12,20,.97)
         );
 
-    border: 1px solid rgba(0,255,102,0.35);
+    border: 1px solid rgba(0,255,102,.35);
 
     box-shadow:
-        0 0 30px rgba(0,255,102,0.12),
-        0 0 70px rgba(0,234,255,0.07);
+        0 0 30px rgba(0,255,102,.12),
+        0 0 70px rgba(0,234,255,.07);
 
     overflow: hidden;
 }
@@ -1648,29 +1383,6 @@ body {
             var(--purple),
             var(--pink)
         );
-
-    box-shadow:
-        0 0 18px var(--cyan);
-}
-
-.welcome-box::after {
-    content: "";
-
-    position: absolute;
-
-    width: 200px;
-    height: 200px;
-
-    right: -90px;
-    bottom: -100px;
-
-    border-radius: 50%;
-
-    background: var(--purple);
-
-    filter: blur(80px);
-
-    opacity: 0.12;
 }
 
 .welcome-icon {
@@ -1680,6 +1392,7 @@ body {
     margin: 0 auto 20px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -1690,15 +1403,12 @@ body {
     background:
         linear-gradient(
             135deg,
-            rgba(0,255,102,0.15),
-            rgba(0,234,255,0.12),
-            rgba(155,77,255,0.12)
+            rgba(0,255,102,.15),
+            rgba(0,234,255,.12),
+            rgba(155,77,255,.12)
         );
 
-    border: 1px solid rgba(0,255,102,0.25);
-
-    box-shadow:
-        0 0 20px rgba(0,255,102,0.12);
+    border: 1px solid rgba(0,255,102,.25);
 }
 
 .welcome-small {
@@ -1726,15 +1436,21 @@ body {
         );
 
     -webkit-background-clip: text;
+
     background-clip: text;
+
     color: transparent;
 }
+
 #welcomeUsername {
     display: block;
+
     margin-top: 8px;
 
     font-size: 30px;
+
     font-weight: 800;
+
     letter-spacing: 2px;
 
     color: #00f5ff;
@@ -1742,7 +1458,7 @@ body {
     text-shadow:
         0 0 8px #00f5ff,
         0 0 18px #00f5ff,
-        0 0 35px rgba(0, 245, 255, 0.7);
+        0 0 35px rgba(0,245,255,.7);
 }
 
 .welcome-box p {
@@ -1766,9 +1482,9 @@ body {
 
     color: var(--green);
 
-    background: rgba(0,255,102,0.06);
+    background: rgba(0,255,102,.06);
 
-    border: 1px solid rgba(0,255,102,0.18);
+    border: 1px solid rgba(0,255,102,.18);
 
     font-size: 10px;
 
@@ -1785,7 +1501,7 @@ body {
 
 /* =========================================================
    SCROLLBAR
-   ========================================================= */
+========================================================= */
 
 ::-webkit-scrollbar {
     width: 7px;
@@ -1808,30 +1524,35 @@ body {
 
 /* =========================================================
    RESPONSIVE
-   ========================================================= */
+========================================================= */
 
-@media (max-width: 1100px) {
+@media (max-width:1100px) {
 
     .stats {
         grid-template-columns:
-            repeat(2, 1fr);
+            repeat(2,1fr);
     }
 
     .quick-access {
         grid-template-columns:
-            repeat(2, 1fr);
+            repeat(2,1fr);
+    }
+
+    .module-grid {
+        grid-template-columns:
+            repeat(2,1fr);
     }
 
     .two-columns {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 
     .bottom-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 }
 
-@media (max-width: 800px) {
+@media (max-width:800px) {
 
     .sidebar {
         position: relative;
@@ -1842,7 +1563,7 @@ body {
 
         border-right: none;
 
-        border-bottom: 1px solid rgba(0,255,102,0.2);
+        border-bottom: 1px solid rgba(0,255,102,.2);
     }
 
     .main {
@@ -1853,7 +1574,9 @@ body {
 
     .topbar {
         flex-direction: column;
+
         align-items: flex-start;
+
         gap: 15px;
     }
 
@@ -1864,34 +1587,37 @@ body {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width:600px) {
 
     .stats {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 
     .quick-access {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
+    }
+
+    .module-grid {
+        grid-template-columns:1fr;
     }
 
     .lesson-row {
         grid-template-columns:
-            45px
-            1fr;
+            45px 1fr;
     }
 
     .progress-area {
-        grid-column: 2;
+        grid-column:2;
 
-        text-align: left;
+        text-align:left;
     }
 
     .hero {
-        padding: 25px;
+        padding:25px;
     }
 
     .welcome-box {
-        padding: 28px 20px;
+        padding:28px 20px;
     }
 }
 
@@ -1902,7 +1628,7 @@ body {
 
 <!-- =========================================================
      CYBER BACKGROUND
-     ========================================================= -->
+========================================================= -->
 
 <div class="cyber-background">
 
@@ -1919,7 +1645,7 @@ body {
 
 <!-- =========================================================
      WELCOME POPUP
-     ========================================================= -->
+========================================================= -->
 
 <div class="welcome-overlay" id="welcomeOverlay">
 
@@ -1940,7 +1666,8 @@ body {
 
         <p>
             Your cybersecurity command center is ready.
-            Continue your training and strengthen your security skills.
+            Continue your training, practice your skills,
+            solve challenges and complete simulations.
         </p>
 
         <div class="welcome-status">
@@ -1961,14 +1688,13 @@ body {
 
 <!-- =========================================================
      APP
-     ========================================================= -->
+========================================================= -->
 
 <div class="app">
 
-
     <!-- =====================================================
          SIDEBAR
-         ===================================================== -->
+    ===================================================== -->
 
     <aside class="sidebar">
 
@@ -1977,7 +1703,10 @@ body {
             <img
                 src="images/cyber-master-logo.png"
                 alt="Cyber Master"
-                onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';"
+                onerror="
+                    this.style.display='none';
+                    document.getElementById('fallbackLogo').style.display='block';
+                "
             >
 
             <div
@@ -1996,6 +1725,8 @@ body {
         </div>
 
 
+        <!-- DASHBOARD -->
+
         <a
             href="dashboard.html"
             class="nav-link active"
@@ -2004,6 +1735,8 @@ body {
             <span>Dashboard</span>
         </a>
 
+
+        <!-- LESSONS -->
 
         <a
             href="lessoon/lessons.html"
@@ -2014,68 +1747,121 @@ body {
         </a>
 
 
-        <a
-            href="simulation.html"
-            class="nav-link"
-        >
-            <span class="icon">⚡</span>
-            <span>Simulations</span>
-        </a>
-
+        <!-- QUIZ -->
 
         <a
             href="quiz.html"
             class="nav-link"
         >
             <span class="icon">🧠</span>
-            <span>Quizzes</span>
+            <span>Quiz & Assessment</span>
         </a>
 
+
+        <!-- CHALLENGES -->
 
         <a
             href="challenges.html"
             class="nav-link"
         >
-            <span class="icon">🏆</span>
+            <span class="icon">⚡</span>
             <span>Challenges</span>
         </a>
 
 
+        <!-- SIMULATIONS -->
+
         <a
-            href="progress.html"
+            href="simulations.html"
             class="nav-link"
         >
-            <span class="icon">📊</span>
-            <span>Progress</span>
+            <span class="icon">🧪</span>
+            <span>Simulations</span>
         </a>
 
 
+        <div class="nav-title">
+            SECURITY TOOLS
+        </div>
+
+
+        <!-- PASSWORD SECURITY -->
+
         <a
-            href="security-score.html"
+            href="password-security.html"
             class="nav-link"
         >
-            <span class="icon">🛡️</span>
-            <span>Security Score</span>
+            <span class="icon">🔐</span>
+            <span>Password Security</span>
         </a>
 
 
+        <!-- FILE SECURITY -->
+
         <a
-            href="report.html"
+            href="file-security.html"
             class="nav-link"
         >
-            <span class="icon">📄</span>
-            <span>Reports</span>
+            <span class="icon">📁</span>
+            <span>File Security</span>
         </a>
 
 
+        <!-- URL SAFETY -->
+
         <a
-            href="certificate.html"
+            href="url-safety.html"
             class="nav-link"
         >
-            <span class="icon">🎓</span>
-            <span>Certificates</span>
+            <span class="icon">🌐</span>
+            <span>URL Safety</span>
         </a>
 
+
+        <div class="nav-title">
+            PRACTICE
+        </div>
+
+
+        <!-- ACHIEVEMENTS -->
+
+        <a
+            href="achievements.html"
+            class="nav-link"
+        >
+            <span class="icon">🏆</span>
+            <span>Achievements</span>
+        </a>
+
+
+        <!-- LEADERBOARD -->
+
+        <a
+            href="leaderboard.html"
+            class="nav-link"
+        >
+            <span class="icon">📈</span>
+            <span>Leaderboard</span>
+        </a>
+
+
+        <!-- PRACTICE LAB -->
+
+        <a
+            href="practice-lab.html"
+            class="nav-link"
+        >
+            <span class="icon">🧰</span>
+            <span>Practice Lab</span>
+        </a>
+
+
+        <div class="nav-title">
+            ACCOUNT
+        </div>
+
+
+        <!-- PROFILE -->
 
         <a
             href="profile.html"
@@ -2086,14 +1872,39 @@ body {
         </a>
 
 
+        <!-- PROGRESS -->
+
+        <a
+            href="progress.html"
+            class="nav-link"
+        >
+            <span class="icon">📊</span>
+            <span>Progress</span>
+        </a>
+
+
+        <!-- CERTIFICATE -->
+
+        <a
+            href="certificate.html"
+            class="nav-link"
+        >
+            <span class="icon">🎓</span>
+            <span>Certificate</span>
+        </a>
+
+
         <div class="nav-title">
             SYSTEM
         </div>
 
 
+        <!-- LOGOUT -->
+
         <a
             href="index.html"
             class="nav-link"
+            onclick="logoutUser()"
         >
             <span class="icon">⏻</span>
             <span>Logout</span>
@@ -2104,14 +1915,14 @@ body {
 
     <!-- =====================================================
          MAIN
-         ===================================================== -->
+    ===================================================== -->
 
     <main class="main">
 
 
         <!-- =================================================
              TOPBAR
-             ================================================= -->
+        ================================================= -->
 
         <div class="topbar">
 
@@ -2158,7 +1969,7 @@ body {
 
         <!-- =================================================
              HERO
-             ================================================= -->
+        ================================================= -->
 
         <section class="hero">
 
@@ -2171,9 +1982,9 @@ body {
             </h1>
 
             <p>
-                Learn cybersecurity concepts, complete interactive
-                simulations, solve challenges, improve your security
-                score, and become a stronger cyber defender.
+                Learn cybersecurity concepts, test your knowledge,
+                solve practical challenges, investigate simulations,
+                and improve your cybersecurity skills.
             </p>
 
 
@@ -2201,10 +2012,9 @@ body {
 
         <!-- =================================================
              STATS
-             ================================================= -->
+        ================================================= -->
 
         <section class="stats">
-
 
             <div class="stat-card">
 
@@ -2226,7 +2036,7 @@ body {
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    ⚡
+                    🧪
                 </div>
 
                 <div class="stat-number">
@@ -2243,7 +2053,7 @@ body {
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    🏆
+                    ⚡
                 </div>
 
                 <div class="stat-number">
@@ -2278,14 +2088,12 @@ body {
 
         <!-- =================================================
              TWO COLUMNS
-             ================================================= -->
+        ================================================= -->
 
         <div class="two-columns">
 
 
-            <!-- =============================================
-                 LEARNING HUB
-                 ============================================= -->
+            <!-- LEARNING HUB -->
 
             <section>
 
@@ -2390,7 +2198,7 @@ body {
                         <div>
 
                             <div class="lesson-name">
-                                Phishing &amp; Social Engineering
+                                Phishing & Social Engineering
                             </div>
 
                             <div class="lesson-status">
@@ -2428,7 +2236,7 @@ body {
                         <div>
 
                             <div class="lesson-name">
-                                Malware &amp; Ransomware
+                                Malware & Ransomware
                             </div>
 
                             <div class="lesson-status">
@@ -2462,9 +2270,7 @@ body {
             </section>
 
 
-            <!-- =============================================
-                 SECURITY SCORE
-                 ============================================= -->
+            <!-- SECURITY SCORE -->
 
             <section>
 
@@ -2515,7 +2321,7 @@ body {
 
         <!-- =================================================
              QUICK ACCESS
-             ================================================= -->
+        ================================================= -->
 
         <div class="section-title">
 
@@ -2534,20 +2340,20 @@ body {
 
 
             <a
-                href="simulation.html"
+                href="lessoon/lessons.html"
                 class="quick-card"
             >
 
                 <div class="quick-icon">
-                    ⚡
+                    📚
                 </div>
 
                 <h3>
-                    Simulations
+                    Lessons
                 </h3>
 
                 <p>
-                    Practice real-world security scenarios.
+                    Learn cybersecurity concepts and skills.
                 </p>
 
             </a>
@@ -2559,7 +2365,7 @@ body {
             >
 
                 <div class="quick-icon">
-                    🏆
+                    ⚡
                 </div>
 
                 <h3>
@@ -2567,47 +2373,47 @@ body {
                 </h3>
 
                 <p>
-                    Test your cybersecurity skills.
+                    Solve practical cybersecurity problems.
                 </p>
 
             </a>
 
 
             <a
-                href="report.html"
+                href="simulations.html"
                 class="quick-card"
             >
 
                 <div class="quick-icon">
-                    📄
+                    🧪
                 </div>
 
                 <h3>
-                    Security Reports
+                    Simulations
                 </h3>
 
                 <p>
-                    Review your cybersecurity activity.
+                    Practice realistic cybersecurity situations.
                 </p>
 
             </a>
 
 
             <a
-                href="certificate.html"
+                href="practice-lab.html"
                 class="quick-card"
             >
 
                 <div class="quick-icon">
-                    🎓
+                    🧰
                 </div>
 
                 <h3>
-                    Certificates
+                    Practice Lab
                 </h3>
 
                 <p>
-                    View your earned certificates.
+                    Practice the skills needed for challenges and simulations.
                 </p>
 
             </a>
@@ -2617,107 +2423,175 @@ body {
 
 
         <!-- =================================================
+             SECURITY TOOLS
+        ================================================= -->
+
+        <div class="section-title">
+
+            <h2>
+                Security Tools
+            </h2>
+
+            <span>
+                PRACTICAL SECURITY
+            </span>
+
+        </div>
+
+        <div class="module-grid">
+           <a
+                href="password-security.html"
+                class="module-card"
+            >
+                <div class="module-icon">
+                    🔐
+                </div>
+                <h3>
+                    Password Security
+                </h3>
+                <p>
+                    Analyze password strength and security.
+                </p>
+            </a>
+            <a
+                href="file-security.html"
+                class="module-card"
+            >
+                <div class="module-icon">
+                    📁
+                </div>
+                <h3>
+                    File Security
+                </h3>
+                <p>
+                    Generate and understand SHA-256 hashes.
+                </p>
+            </a>
+            <a
+                href="url-safety.html"
+                class="module-card"
+            >
+
+                <div class="module-icon">
+                    🌐
+                </div>
+                <h3>
+                    URL Safety
+                </h3>
+                <p>
+                    Analyze URLs for possible security risks.
+                </p>            </a>
+            <a
+                href="challenges.html"
+                class="module-card"
+            >
+                <div class="module-icon">
+                    🛡️
+                </div>
+                <h3>
+                    Security Challenges
+                </h3>
+                <p>
+                    Apply your cybersecurity knowledge.
+                </p>
+            </a>
+            <a
+                href="simulations.html"
+                class="module-card"
+            >
+
+                <div class="module-icon">
+                    🚨
+                </div>
+                <h3>
+                    Security Simulations
+                </h3>
+                <p>
+                    Make decisions in simulated incidents.
+                </p>
+            </a>
+            <a
+                href="practice-lab.html"
+                class="module-card"           >
+                <div class="module-icon">
+                    🧰
+                </div>
+                <h3>
+                    Cyber Practice Lab
+                </h3>
+                <p>
+                    Practice skills before solving challenges and simulations.
+                </p>
+            </a>
+        </div>
+
+        <!-- =================================================
              BOTTOM GRID
-             ================================================= -->
-
+        ================================================= -->
         <div class="bottom-grid">
-
-
             <div class="bottom-card">
-
                 <h3>
                     ⚡ Daily Mission
                 </h3>
-
                 <p>
                     Complete today's cybersecurity mission
                     and improve your security knowledge.
                 </p>
-
                 <br>
-
                 <p>
-                    Mission status: <strong style="color:#00ff66;">
-                    READY
+                    Mission status:
+                    <strong style="color:#00ff66;">
+                        READY
                     </strong>
                 </p>
-
             </div>
-
-
             <div class="bottom-card">
-
                 <h3>
                     🏆 Recent Achievements
                 </h3>
-
                 <ul>
-
                     <li>
                         Security Explorer
                     </li>
-
                     <li>
                         Password Guardian
                     </li>
-
                     <li>
                         Cyber Defender
                     </li>
-
                 </ul>
-
             </div>
-
-
             <div class="bottom-card">
-
                 <h3>
                     📡 Recent Activity
                 </h3>
-
                 <ul>
-
                     <li>
                         Lesson completed
                     </li>
-
                     <li>
                         Simulation completed
                     </li>
-
                     <li>
                         Challenge solved
                     </li>
-
                 </ul>
-
             </div>
-
-
-        </div>
-
-
+       </div>
     </main>
-
 </div>
-
 
 <!-- =========================================================
      JAVASCRIPT
-     ========================================================= -->
-
+========================================================= -->
 <script>
 
 /* =========================================================
-   USERNAME
-   ========================================================= */
-
+   LOAD USERNAME
+========================================================= */
 function loadUsername() {
-
     const usernameElement =
         document.getElementById("welcomeUsername");
-
     const keys = [
         "username",
         "userName",
@@ -2725,181 +2599,139 @@ function loadUsername() {
         "user_name",
         "loggedInUser"
     ];
-
     let username = "";
-
     for (const key of keys) {
-
-        const value = localStorage.getItem(key);
-
-        if (value) {
-
-            try {
-
-                const parsed = JSON.parse(value);
-
-                if (typeof parsed === "string") {
-                    username = parsed;
-                }
-                else if (parsed && parsed.username) {
-                    username = parsed.username;
-                }
-                else if (parsed && parsed.name) {
-                    username = parsed.name;
-                }
-
-            } catch (error) {
-
-                username = value;
-
-            }
-
-            if (username) {
-                break;
-            }
-
+        const value =
+            localStorage.getItem(key);
+        if (!value) {
+            continue;
         }
-
+        try {
+            const parsed =
+                JSON.parse(value);
+            if (typeof parsed === "string") {
+                username = parsed;
+            } else if (
+                parsed &&
+                parsed.username
+            ) {
+                username = parsed.username;
+            } else if (
+                parsed &&
+                parsed.name
+            ) {
+                username = parsed.name;
+            }
+        } catch (error) {
+            username = value;
+        }
+        if (username) {
+            break;
+        }
     }
-
     if (username) {
 
         usernameElement.textContent =
             username.toUpperCase();
-
     }
-
 }
-
 
 /* =========================================================
    WELCOME POPUP
-   AUTO CLOSE AFTER 3 SECONDS
-   ========================================================= */
-
+======================================================== */
 function closeWelcome() {
-
     const overlay =
         document.getElementById("welcomeOverlay");
-
-    if (!overlay) return;
+    if (!overlay) {
+        return;
+    }
     overlay.style.transition =
-        "opacity 0.4s ease";
-
+        "opacity .4s ease";
     overlay.style.opacity = "0";
-
-    setTimeout(function () {
-
+    setTimeout(function() {
         overlay.style.display = "none";
-
-    }, 400);
+    },400);
 
 }
 
-
 /* =========================================================
-   START POPUP TIMER
-   ========================================================= */
-
-setTimeout(function () {
-
+   AUTO CLOSE
+========================================================= */
+setTimeout(function() {
     closeWelcome();
-
-}, 3000);
-
+},3000);
 
 /* =========================================================
    LIVE CLOCK
-   ========================================================= */
-
+========================================================= */
 function updateClock() {
-
     const clock =
         document.getElementById("liveClock");
-
-    if (!clock) return;
-
+    if (!clock) {
+        return;
+    }
     const now = new Date();
-
     clock.textContent =
         now.toLocaleTimeString();
-
 }
-
 updateClock();
-
 setInterval(
     updateClock,
     1000
 );
 
-
 /* =========================================================
    LOAD USER
-   ========================================================= */
-
+========================================================= */
 loadUsername();
-
+/* =========================================================
+   LOGOUT
+========================================================= */
+function logoutUser() {
+    /*
+       We keep the current user data cleanup simple.
+       More complete server-side logout will be connected
+       when authentication is finalized.
+    */
+    localStorage.removeItem("loggedInUser");
+    localStorage.removeItem("username");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("name");
+    localStorage.removeItem("user_name");
+}
 
 /* =========================================================
    STAT CARD MOUSE EFFECT
-   ========================================================= */
-
+========================================================= */
 document
     .querySelectorAll(".stat-card")
     .forEach(function(card) {
-
         card.addEventListener(
             "mousemove",
             function(event) {
-
                 const rect =
                     card.getBoundingClientRect();
-
                 const x =
                     event.clientX - rect.left;
-
                 const y =
                     event.clientY - rect.top;
-
                 card.style.background =
-                    `
+                   `
                     radial-gradient(
                         circle at ${x}px ${y}px,
-                        rgba(0,255,102,0.10),
-                        rgba(8,17,22,0.94) 45%
+                        rgba(0,255,102,.10),
+                        rgba(8,17,22,.94) 45%
                     )
                     `;
-
             }
         );
-
-
-        card.addEventListener(
+      card.addEventListener(
             "mouseleave",
             function() {
-
-                card.style.background =
-                    "";
-
+                card.style.background = "";
             }
         );
-
     });
-
-
-/* =========================================================
-   CHALLENGE FUNCTION
-   ========================================================= */
-
-function openChallenge() {
-
-    window.location.href =
-        "challenges.html";
-
-}
-
 </script>
-
 </body>
 </html>
