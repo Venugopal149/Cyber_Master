@@ -1,0 +1,1008 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz & Assessment | Cyber Master</title>
+
+    <style>
+        :root {
+            --green: #00ff66;
+            --cyan: #00eaff;
+            --blue: #268cff;
+            --purple: #9b4dff;
+            --pink: #ff2bd6;
+            --red: #ff3158;
+            --bg: #020508;
+            --panel: rgba(7, 14, 19, 0.92);
+            --text: #eafff4;
+            --muted: #8ca6a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(0,255,102,.08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(0,234,255,.08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 75% 80%,
+                    rgba(155,77,255,.09),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(255,43,214,.06),
+                    transparent 25%
+                ),
+                #020508;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+
+            background: rgba(3, 10, 14, .95);
+            border-bottom: 1px solid rgba(0,255,102,.2);
+
+            box-shadow:
+                0 5px 30px rgba(0,255,102,.04);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--green);
+            text-shadow:
+                0 0 10px rgba(0,255,102,.7);
+        }
+
+        .logo span {
+            color: var(--cyan);
+            margin-right: 8px;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            color: var(--cyan);
+
+            padding: 10px 18px;
+
+            border: 1px solid rgba(0,234,255,.35);
+            border-radius: 8px;
+
+            background: rgba(0,234,255,.05);
+
+            transition: .25s;
+        }
+
+        .dashboard-btn:hover {
+            color: white;
+            border-color: var(--cyan);
+            box-shadow:
+                0 0 15px rgba(0,234,255,.25);
+        }
+
+        /* MAIN */
+
+        .container {
+            width: min(950px, 92%);
+            margin: 45px auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-header .small-title {
+            color: var(--green);
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--cyan),
+                    var(--purple)
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* QUIZ CARD */
+
+        .quiz-card {
+            background: var(--panel);
+
+            border: 1px solid rgba(0,255,102,.18);
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 0 35px rgba(0,255,102,.05);
+
+            backdrop-filter: blur(10px);
+        }
+
+        /* PROGRESS */
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: var(--cyan);
+            font-weight: bold;
+        }
+
+        .score-display {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+
+            background: rgba(255,255,255,.06);
+            border-radius: 10px;
+
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-fill {
+            width: 20%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--cyan)
+                );
+
+            box-shadow:
+                0 0 12px rgba(0,255,102,.5);
+
+            transition: width .3s;
+        }
+
+        /* QUESTION */
+
+        .question {
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 28px;
+        }
+
+        /* OPTIONS */
+
+        .options {
+            display: grid;
+            gap: 14px;
+        }
+
+        .option {
+            width: 100%;
+            padding: 17px 20px;
+
+            text-align: left;
+
+            color: var(--text);
+            background: rgba(255,255,255,.025);
+
+            border: 1px solid rgba(0,234,255,.15);
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            transition: .2s;
+        }
+
+        .option:hover {
+            border-color: var(--cyan);
+
+            background: rgba(0,234,255,.06);
+
+            box-shadow:
+                0 0 15px rgba(0,234,255,.08);
+        }
+
+        .option.selected {
+            border-color: var(--cyan);
+
+            background:
+                rgba(0,234,255,.10);
+
+            box-shadow:
+                0 0 15px rgba(0,234,255,.15);
+        }
+
+        .option.correct {
+            border-color: var(--green);
+            background: rgba(0,255,102,.10);
+        }
+
+        .option.wrong {
+            border-color: var(--red);
+            background: rgba(255,49,88,.10);
+        }
+
+        .option:disabled {
+            cursor: default;
+        }
+
+        /* FEEDBACK */
+
+        .feedback {
+            display: none;
+
+            margin-top: 20px;
+            padding: 15px;
+
+            border-radius: 10px;
+
+            background: rgba(0,255,102,.05);
+            border: 1px solid rgba(0,255,102,.2);
+
+            line-height: 1.6;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        /* BUTTONS */
+
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+
+            margin-top: 30px;
+        }
+
+        .next-btn,
+        .restart-btn {
+            border: none;
+            border-radius: 9px;
+
+            padding: 13px 25px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            color: #001b0d;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--green),
+                    var(--cyan)
+                );
+
+            box-shadow:
+                0 0 15px rgba(0,255,102,.2);
+
+            transition: .2s;
+        }
+
+        .next-btn:hover,
+        .restart-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 25px rgba(0,255,102,.35);
+        }
+
+        .next-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* RESULT */
+
+        .result {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .result h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+
+            color: var(--green);
+        }
+
+        .result-score {
+            font-size: 45px;
+            font-weight: bold;
+
+            color: var(--cyan);
+
+            margin: 20px 0;
+        }
+
+        .result-message {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+
+            font-size: 13px;
+
+            padding: 30px 0 40px;
+        }
+
+        @media (max-width: 600px) {
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .quiz-card {
+                padding: 22px;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .question {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+    <div class="logo">
+        <span>◈</span>
+        CYBER MASTER
+    </div>
+
+    <a href="dashboard.html" class="dashboard-btn">
+        ← Dashboard
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <div class="small-title">
+            CYBER MASTER // ASSESSMENT SYSTEM
+        </div>
+
+        <h1>
+            Quiz & Assessment
+        </h1>
+
+        <p>
+            Test your cybersecurity knowledge and measure
+            your understanding of the concepts you have learned.
+        </p>
+
+    </section>
+
+
+    <!-- QUIZ -->
+
+    <section class="quiz-card" id="quizCard">
+
+        <div class="quiz-top">
+
+            <div class="question-number" id="questionNumber">
+                Question 1 of 5
+            </div>
+
+            <div class="score-display">
+                Score: <span id="score">0</span>
+            </div>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+        </div>
+
+
+        <div id="questionArea">
+
+            <h2
+                class="question"
+                id="question">
+            </h2>
+
+            <div
+                class="options"
+                id="options">
+            </div>
+
+            <div
+                class="feedback"
+                id="feedback">
+            </div>
+
+            <div class="controls">
+
+                <button
+                    class="next-btn"
+                    id="nextButton"
+                    disabled>
+                    NEXT QUESTION →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            class="result"
+            id="result">
+
+            <div class="result-icon">
+                🛡️
+            </div>
+
+            <h2>
+                Quiz Completed
+            </h2>
+
+            <div
+                class="result-score"
+                id="finalScore">
+                0 / 5
+            </div>
+
+            <p
+                class="result-message"
+                id="resultMessage">
+            </p>
+
+            <button
+                class="restart-btn"
+                onclick="restartQuiz()">
+                RETAKE QUIZ
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    CYBER MASTER © 2026 — Cybersecurity Learning & Practice Platform
+</footer>
+
+
+<script>
+
+    /*
+        CYBER MASTER
+        QUIZ & ASSESSMENT
+    */
+
+    const questions = [
+
+        {
+            question:
+                "What does the CIA Triad represent in cybersecurity?",
+
+            options: [
+                "Confidentiality, Integrity and Availability",
+                "Control, Internet and Authentication",
+                "Cybersecurity, Internet and Access",
+                "Confidentiality, Internet and Authorization"
+            ],
+
+            answer: 0,
+
+            explanation:
+                "The CIA Triad represents Confidentiality, Integrity and Availability. These are three fundamental goals of information security."
+        },
+
+        {
+            question:
+                "Which of the following is a strong password?",
+
+            options: [
+                "password123",
+                "12345678",
+                "CyberMaster",
+                "T9#vL2@qP7!x"
+            ],
+
+            answer: 3,
+
+            explanation:
+                "A strong password should be difficult to guess and should use a combination of letters, numbers and special characters."
+        },
+
+        {
+            question:
+                "What is phishing?",
+
+            options: [
+                "A method used to physically protect computers",
+                "A social engineering attack used to trick users",
+                "A method of encrypting files",
+                "A type of computer hardware"
+            ],
+
+            answer: 1,
+
+            explanation:
+                "Phishing is a social engineering technique where attackers attempt to trick people into revealing information or performing unsafe actions."
+        },
+
+        {
+            question:
+                "What is the main purpose of a hash such as SHA-256?",
+
+            options: [
+                "To create a unique fixed-length representation of data",
+                "To increase internet speed",
+                "To remove malware automatically",
+                "To create a Wi-Fi connection"
+            ],
+
+            answer: 0,
+
+            explanation:
+                "SHA-256 produces a fixed-length hash value that can be used to verify whether data has changed."
+        },
+
+        {
+            question:
+                "What should a security analyst generally do when suspicious network activity is detected?",
+
+            options: [
+                "Immediately ignore it",
+                "Allow all access",
+                "Investigate the activity",
+                "Delete the operating system"
+            ],
+
+            answer: 2,
+
+            explanation:
+                "A security analyst should investigate suspicious activity and gather evidence before deciding on the appropriate response."
+        }
+
+    ];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+
+    const questionElement =
+        document.getElementById("question");
+
+    const optionsElement =
+        document.getElementById("options");
+
+    const questionNumberElement =
+        document.getElementById("questionNumber");
+
+    const scoreElement =
+        document.getElementById("score");
+
+    const progressFill =
+        document.getElementById("progressFill");
+
+    const feedbackElement =
+        document.getElementById("feedback");
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+    const questionArea =
+        document.getElementById("questionArea");
+
+    const resultElement =
+        document.getElementById("result");
+
+    const finalScoreElement =
+        document.getElementById("finalScore");
+
+    const resultMessageElement =
+        document.getElementById("resultMessage");
+
+
+    function loadQuestion() {
+
+        answered = false;
+
+        const question =
+            questions[currentQuestion];
+
+
+        questionNumberElement.textContent =
+            "Question " +
+            (currentQuestion + 1) +
+            " of " +
+            questions.length;
+
+
+        questionElement.textContent =
+            question.question;
+
+
+        optionsElement.innerHTML = "";
+
+        feedbackElement.classList.remove("show");
+        feedbackElement.innerHTML = "";
+
+        nextButton.disabled = true;
+
+
+        const progress =
+            ((currentQuestion + 1) /
+            questions.length) * 100;
+
+        progressFill.style.width =
+            progress + "%";
+
+
+        question.options.forEach(
+            function(option, index) {
+
+                const button =
+                    document.createElement("button");
+
+                button.className = "option";
+
+                button.textContent =
+                    option;
+
+                button.addEventListener(
+                    "click",
+                    function() {
+
+                        selectAnswer(
+                            index,
+                            button
+                        );
+
+                    }
+                );
+
+                optionsElement.appendChild(
+                    button
+                );
+
+            }
+        );
+
+    }
+
+
+    function selectAnswer(
+        selectedIndex,
+        selectedButton
+    ) {
+
+        if (answered) {
+            return;
+        }
+
+        answered = true;
+
+
+        const question =
+            questions[currentQuestion];
+
+
+        const optionButtons =
+            document.querySelectorAll(".option");
+
+
+        optionButtons.forEach(
+            function(button) {
+                button.disabled = true;
+            }
+        );
+
+
+        if (
+            selectedIndex ===
+            question.answer
+        ) {
+
+            score++;
+
+            scoreElement.textContent =
+                score;
+
+            selectedButton.classList.add(
+                "correct"
+            );
+
+            feedbackElement.innerHTML =
+                "<strong>✓ Correct!</strong><br>" +
+                question.explanation;
+
+        } else {
+
+            selectedButton.classList.add(
+                "wrong"
+            );
+
+            optionButtons[
+                question.answer
+            ].classList.add("correct");
+
+            feedbackElement.innerHTML =
+                "<strong>✗ Incorrect</strong><br>" +
+                question.explanation;
+        }
+
+
+        feedbackElement.classList.add(
+            "show"
+        );
+
+        nextButton.disabled = false;
+
+
+        if (
+            currentQuestion ===
+            questions.length - 1
+        ) {
+
+            nextButton.textContent =
+                "VIEW RESULT →";
+
+        }
+
+    }
+
+
+    nextButton.addEventListener(
+        "click",
+        function() {
+
+            if (!answered) {
+                return;
+            }
+
+
+            currentQuestion++;
+
+
+            if (
+                currentQuestion >=
+                questions.length
+            ) {
+
+                finishQuiz();
+
+                return;
+
+            }
+
+
+            loadQuestion();
+
+        }
+    );
+
+
+    function finishQuiz() {
+
+        questionArea.style.display =
+            "none";
+
+        resultElement.classList.add(
+            "show"
+        );
+
+
+        finalScoreElement.textContent =
+            score +
+            " / " +
+            questions.length;
+
+
+        let message;
+
+
+        if (score === questions.length) {
+
+            message =
+                "Excellent! You have demonstrated a strong understanding of the cybersecurity concepts.";
+
+        } else if (score >= 3) {
+
+            message =
+                "Good work! You understand the main concepts, but there is still more to learn.";
+
+        } else {
+
+            message =
+                "Keep learning! Review the lessons and try the quiz again.";
+
+        }
+
+
+        resultMessageElement.textContent =
+            message;
+
+
+        /*
+            SAVE QUIZ RESULT
+
+            These values can later be
+            connected to the MySQL database.
+        */
+
+        localStorage.setItem(
+            "quizScore",
+            score
+        );
+
+        localStorage.setItem(
+            "quizTotal",
+            questions.length
+        );
+
+        localStorage.setItem(
+            "quizCompleted",
+            "true"
+        );
+
+
+        /*
+            Achievement support
+
+            This can later unlock
+            a Quiz badge.
+        */
+
+        localStorage.setItem(
+            "quizBadgeEarned",
+            "true"
+        );
+
+    }
+
+
+    function restartQuiz() {
+
+        currentQuestion = 0;
+
+        score = 0;
+
+        answered = false;
+
+        scoreElement.textContent =
+            "0";
+
+
+        questionArea.style.display =
+            "block";
+
+        resultElement.classList.remove(
+            "show"
+        );
+
+
+        nextButton.textContent =
+            "NEXT QUESTION →";
+
+
+        loadQuestion();
+
+    }
+
+
+    loadQuestion();
+
+</script>
+
+</body>
+</html>
+```
