@@ -1335,6 +1335,142 @@
                 transition-duration: .01ms !important;
             }
         }
+
+/* =========================================================
+   CHALLENGES PREVIEW
+========================================================= */
+
+.challenge-section {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.challenge-info h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.challenge-info p {
+    color: #94a3b8;
+    line-height: 1.75;
+    margin-bottom: 24px;
+}
+
+.challenge-list {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.challenge-list li {
+    margin: 12px 0;
+    color: #cbd5e1;
+}
+
+.challenge-list li::before {
+    content: "✓";
+    margin-right: 10px;
+    color: #00eaff;
+    font-weight: bold;
+}
+
+.challenge-card {
+    padding: 28px;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,234,255,.06),
+            rgba(168,85,255,.06),
+            rgba(255,43,214,.05)
+        ),
+        rgba(7,10,18,.9);
+
+    border: 1px solid rgba(0,234,255,.22);
+
+    box-shadow:
+        0 0 35px rgba(0,234,255,.06);
+}
+
+.challenge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.challenge-title {
+    color: #00eaff;
+    font-family: monospace;
+    font-weight: 800;
+}
+
+.challenge-level {
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    color: #bfefff;
+    background: rgba(0,234,255,.1);
+
+    border: 1px solid rgba(0,234,255,.3);
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.challenge-task {
+    padding: 18px;
+
+    border-radius: 12px;
+
+    background: rgba(0,0,0,.3);
+    border: 1px solid rgba(255,255,255,.06);
+
+    font-family: monospace;
+}
+
+.challenge-task span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.challenge-task strong {
+    color: #fff;
+    line-height: 1.6;
+}
+
+.challenge-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.challenge-option {
+    padding: 11px;
+
+    text-align: center;
+
+    border-radius: 9px;
+
+    border: 1px solid rgba(168,85,255,.2);
+
+    color: #b879ff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    background: rgba(168,85,255,.04);
+}        
     </style>
 </head>
 
@@ -1422,9 +1558,7 @@
 
             <a href="#simulations">Simulations</a>
 
-            <a href="courses.html">Courses</a>
-
-            <a href="challenges.html">Challenges</a>
+            <a href="#challenges">Challenges</a>
 
             <a href="login.html" class="nav-btn">
                 Login
@@ -1674,10 +1808,6 @@
                         structured lessons and easy-to-understand
                         learning content.
                     </p>
-
-                    <a href="courses.html" class="feature-link">
-                        View Courses →
-                    </a>
 
                 </div>
 
@@ -2168,7 +2298,112 @@
             </div>
 
         </section>
+<!-- =====================================================
+     CHALLENGES
+====================================================== -->
 
+<section class="section reveal" id="challenges">
+
+    <div class="challenge-section">
+
+        <div class="challenge-info">
+
+            <span class="hero-tag">
+                ⚡ CYBERSECURITY CHALLENGES
+            </span>
+
+            <h2>
+                Solve Realistic
+                <span class="gradient-text">
+                    Security Problems
+                </span>
+            </h2>
+
+            <p>
+                Cyber Master challenges give you practical
+                cybersecurity problems to solve. Read the
+                situation, identify the security issue, choose
+                the best solution and learn from the result.
+            </p>
+
+            <ul class="challenge-list">
+
+                <li>
+                    Analyze cybersecurity problems
+                </li>
+
+                <li>
+                    Identify security risks
+                </li>
+
+                <li>
+                    Choose the correct solution
+                </li>
+
+                <li>
+                    Improve practical security skills
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="challenge-card">
+
+            <div class="challenge-header">
+
+                <span class="challenge-title">
+                    CYBER CHALLENGE
+                </span>
+
+                <span class="challenge-level">
+                    PRACTICE
+                </span>
+
+            </div>
+
+
+            <div class="challenge-task">
+
+                <span>
+                    SECURITY TASK
+                </span>
+
+                <strong>
+                    A user receives a suspicious email
+                    containing an unexpected link.
+                    Identify the safest action.
+                </strong>
+
+            </div>
+
+
+            <div class="challenge-options">
+
+                <div class="challenge-option">
+                    VERIFY
+                </div>
+
+                <div class="challenge-option">
+                    REPORT
+                </div>
+
+                <div class="challenge-option">
+                    OPEN LINK
+                </div>
+
+                <div class="challenge-option">
+                    IGNORE
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
         <!-- =====================================================
              CTA
@@ -2421,6 +2656,13 @@
         );
 
     </script>
+<script>
+    // If user is already logged in, do not show the homepage
+    const loggedInUser = localStorage.getItem("loggedInUser");
 
+    if (loggedInUser) {
+        window.location.replace("dashboard.html");
+    }
+</script>
 </body>
 </html>
