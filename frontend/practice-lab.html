@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Lab | Cyber Master</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(0, 220, 255, 0.12), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(170, 0, 255, 0.12), transparent 30%),
+                #05070d;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            background: rgba(5, 8, 18, 0.95);
+            border-bottom: 1px solid rgba(0, 220, 255, 0.25);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: #00eaff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #b700ff;
+            margin-right: 8px;
+        }
+
+        .back-btn {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border: 1px solid #00eaff;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #00eaff;
+            color: #000;
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            color: #00eaff;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #aeb8c9;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .lab-label {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 7px 15px;
+            border: 1px solid #00eaff;
+            border-radius: 20px;
+            color: #00eaff;
+            font-size: 13px;
+        }
+
+        /* PROGRESS */
+
+        .progress-area {
+            width: min(900px, 90%);
+            margin: 20px auto 35px;
+            padding: 20px;
+            background: rgba(12, 18, 32, 0.9);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            border-radius: 14px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #151b29;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00eaff, #9b00ff);
+            transition: width 0.3s;
+        }
+
+        /* LAB GRID */
+
+        .labs {
+            width: min(1100px, 92%);
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            padding-bottom: 50px;
+        }
+
+        .lab-card {
+            background: rgba(10, 15, 27, 0.96);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .lab-card:hover {
+            border-color: #00eaff;
+        }
+
+        .lab-number {
+            color: #00eaff;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .lab-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .lab-card p {
+            color: #9ba8bb;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: rgba(150, 0, 255, 0.15);
+            color: #d58cff;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #00bcd4, #8e24aa);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .start-btn:hover {
+            opacity: 0.85;
+        }
+
+        .completed {
+            border-color: #00ff9d;
+        }
+
+        .completed .start-btn {
+            background: #087f5b;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .modal-box {
+            width: min(700px, 95%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #090d17;
+            border: 1px solid #00eaff;
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .modal-box h2 {
+            color: #00eaff;
+            margin-bottom: 10px;
+        }
+
+        .scenario {
+            background: #050810;
+            border-left: 3px solid #00eaff;
+            padding: 18px;
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .evidence {
+            background: #02040a;
+            border: 1px solid #222c3d;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: Consolas, monospace;
+            color: #8fffd1;
+            white-space: pre-wrap;
+        }
+
+        .task {
+            color: #ffffff;
+            margin: 18px 0 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #050810;
+            border: 1px solid #344158;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        input:focus {
+            border-color: #00eaff;
+        }
+
+        .answer-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #344158;
+            border-radius: 8px;
+            background: #101728;
+            color: white;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .answer-btn:hover {
+            border-color: #00eaff;
+        }
+
+        .hint-btn {
+            margin-top: 15px;
+            padding: 9px 14px;
+            background: transparent;
+            color: #ffc107;
+            border: 1px solid #ffc107;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .hint {
+            display: none;
+            margin-top: 12px;
+            color: #ffc107;
+            line-height: 1.5;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .success {
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid #00ff9d;
+            color: #8fffd1;
+        }
+
+        .wrong {
+            background: rgba(255, 70, 70, 0.1);
+            border: 1px solid #ff5757;
+            color: #ff9999;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 11px 20px;
+            background: #151d2e;
+            border: 1px solid #555f73;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 750px) {
+            .labs {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .navbar {
+                padding: 0 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>◈</span> CYBER MASTER
+        </div>
+
+        <a href="dashboard.html" class="back-btn">
+            ← Dashboard
+        </a>
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="header">
+
+        <div class="lab-label">
+            🧪 CYBERSECURITY PRACTICE LAB
+        </div>
+
+        <h1>Practice. Investigate. Solve.</h1>
+
+        <p>
+            A safe, fictional cyber range where you can practice
+            decoding evidence, analyzing logs, investigating threats,
+            and solving cybersecurity problems before entering
+            advanced simulations and challenges.
+        </p>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+
+    <section class="progress-area">
+
+        <div class="progress-top">
+            <span>Lab Progress</span>
+            <span id="progressText">0 / 8 completed</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+    </section>
+
+
+    <!-- LABS -->
+
+    <main class="labs">
+
+        <!-- LAB 01 -->
+
+        <div class="lab-card" id="card1">
+
+            <div class="lab-number">LAB 01</div>
+
+            <h2>🧩 Decode the Evidence</h2>
+
+            <p>
+                A fictional security team recovered an encoded message.
+                Identify the encoding and decode the evidence.
+            </p>
+
+            <span class="difficulty">BEGINNER</span>
+
+            <button class="start-btn" onclick="openLab(1)">
+                START LAB
+            </button>
+
+        </div>
+
+
+        <!-- LAB 02 -->
+
+        <div class="lab-card" id="card2">
+
+            <div class="lab-number">LAB 02</div>
+
+            <h2>🖥️ Login Investigation</h2>
+
+            <p>
+                Analyze simulated login records and identify
+                suspicious authentication activity.
+            </p>
+
+            <span class="difficulty">BEGINNER</span>
+
+            <button class="start-btn" onclick="openLab(2)">
+                START LAB
+            </button>
+
+        </div>
+
+
+        <!-- LAB 03 -->
+
+        <div class="lab-card" id="card3">
+
+            <div class="lab-number">LAB 03</div>
+
+            <h2>📋 Find the Hidden Clue</h2>
+
+            <p>
+                Investigate fictional system logs and find the
+                important security event hidden among normal activity.
+            </p>
+
+            <span class="difficulty">BEGINNER</span>
+
+            <button class="start-btn" onclick="openLab(3)">
+                START LAB
+            </button>
+
+        </div>
+
+
+        <!-- LAB 04 -->
+
+        <div class="lab-card" id="card4">
+
+            <div class="lab-number">LAB 04</div>
+
+            <h2>📨 Phishing Investigation</h2>
+
+            <p>
+                Examine a simulated suspicious message and identify
+                the clues that indicate a phishing attempt.
+            </p>
+
+            <span class="difficulty">INTERMEDIATE</span>
+
+            <button class="start-btn" onclick="openLab(4)">
+                START LAB
+            </button>
+
+        </div>
+
+
+        <!-- LAB 05 -->
+
+        <div class="lab-card" id="card5">
+
+            <div class="lab-number">LAB 05</div>
+
+            <h2>🔐 Hash Investigation</h2>
+
+            <p>
+                Compare fictional SHA-256 hashes to determine whether
+                two simulated files appear unchanged or different.
+            </p>
+
+            <span class="difficulty">INTERMEDIATE</span>
+
+            <button class="start-btn" onclick="openLab(5)">
+                START LAB
+            </button>
+
+        </div>
+
+
+        <!-- LAB 06 -->
+
+        <div class="lab-card" id="card6">
+
+            <div class="lab-number">LAB 06</div>
+
+            <h2>🌐 Web Security Practice</h2>
+
+            <p>
+                Investigate a fictional training website and identify
+                the security issue using the clues provided.
+            </p>
+
+            <span class="difficulty">INTERMEDIATE</span>
+
+            <button class="start-btn" onclick="openLab(6)">
+                START LAB
+            </button>
+
+        </div>
+
+
+        <!-- LAB 07 -->
+
+        <div class="lab-card" id="card7">
+
+            <div class="lab-number">LAB 07</div>
+
+            <h2>🚨 Incident Response</h2>
+
+            <p>
+                Work through a simulated security incident and select
+                the correct defensive response.
+            </p>
+
+            <span class="difficulty">ADVANCED</span>
+
+            <button class="start-btn" onclick="openLab(7)">
+                START LAB
+            </button>
+
+        </div>
+
+
+        <!-- LAB 08 -->
+
+        <div class="lab-card" id="card8">
+
+            <div class="lab-number">LAB 08</div>
+
+            <h2>🏁 Mini Cyber CTF</h2>
+
+            <p>
+                Combine clues from a fictional investigation and
+                discover the hidden training flag.
+            </p>
+
+            <span class="difficulty">ADVANCED</span>
+
+            <button class="start-btn" onclick="openLab(8)">
+                START LAB
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL -->
+
+    <div class="modal" id="labModal">
+
+        <div class="modal-box">
+
+            <h2 id="modalTitle"></h2>
+
+            <div class="scenario" id="scenario"></div>
+
+            <div class="evidence" id="evidence"></div>
+
+            <div class="task" id="task"></div>
+
+            <div id="answerArea"></div>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 SHOW HINT
+            </button>
+
+            <div class="hint" id="hint"></div>
+
+            <div class="result" id="result"></div>
+
+            <button class="close-btn" onclick="closeLab()">
+                CLOSE LAB
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let currentLab = 0;
+
+        const labs = {
+
+            1: {
+                title: "LAB 01 — Decode the Evidence",
+
+                scenario:
+                    "The Cyber Master SOC received a fictional message from a training system. The message is encoded. Your task is to identify the encoding and recover the original training message.",
+
+                evidence:
+                    "Encoded evidence:\n\nQ1lCRVIgTUFTVEVSIFRFU1Q=", 
+
+                task:
+                    "What is the decoded message?",
+
+                type: "input",
+
+                answer: "CYBER MASTER TEST",
+
+                hint:
+                    "The evidence uses Base64 encoding. Base64 is an encoding format, not encryption."
+            },
+
+
+            2: {
+                title: "LAB 02 — Login Investigation",
+
+                scenario:
+                    "A fictional training server reports several login attempts. Most activity is normal, but one pattern requires investigation.",
+
+                evidence:
+                    "08:41  student01  SUCCESS\n08:45  student02  SUCCESS\n08:48  student03  FAILED\n08:49  student03  FAILED\n08:50  student03  FAILED\n08:51  student03  FAILED",
+
+                task:
+                    "Which account shows suspicious repeated failed login activity?",
+
+                type: "choices",
+
+                options: [
+                    "student01",
+                    "student02",
+                    "student03",
+                    "All accounts"
+                ],
+
+                answer: "student03",
+
+                hint:
+                    "Look for the account with multiple failed attempts in a short period."
+            },
+
+
+            3: {
+                title: "LAB 03 — Find the Hidden Clue",
+
+                scenario:
+                    "You are reviewing fictional server logs. Most entries are routine system activity. Find the entry that should receive security attention.",
+
+                evidence:
+                    "[09:10] Backup completed\n[09:12] User login successful\n[09:14] Database check completed\n[09:16] Security alert: repeated authentication failures\n[09:18] System health check completed",
+
+                task:
+                    "Which event is the important security clue?",
+
+                type: "choices",
+
+                options: [
+                    "Backup completed",
+                    "User login successful",
+                    "Database check completed",
+                    "Repeated authentication failures"
+                ],
+
+                answer: "Repeated authentication failures",
+
+                hint:
+                    "Security analysts pay attention to unusual authentication patterns."
+            },
+
+
+            4: {
+                title: "LAB 04 — Phishing Investigation",
+
+                scenario:
+                    "You received a fictional email asking a user to urgently verify an account. Inspect the clues before deciding whether it should be trusted.",
+
+                evidence:
+                    "From: security-alert@cybermaster-training.example\nSubject: URGENT — Verify your account now\nMessage: Your account requires immediate verification.\nLink text: Verify Account\nTraining clue: The message creates urgency and asks for account verification.",
+
+                task:
+                    "What is the most likely classification?",
+
+                type: "choices",
+
+                options: [
+                    "Normal notification",
+                    "Phishing attempt",
+                    "Software update",
+                    "System backup"
+                ],
+
+                answer: "Phishing attempt",
+
+                hint:
+                    "Urgency and unexpected account-verification requests are important warning signs."
+            },
+
+
+            5: {
+                title: "LAB 05 — Hash Investigation",
+
+                scenario:
+                    "Two fictional copies of a training file are being checked for integrity. Compare their SHA-256 values.",
+
+                evidence:
+                    "File A SHA-256:\n9f86d081884c7d659a2feaa0c55ad015\n\nFile B SHA-256:\n9f86d081884c7d659a2feaa0c55ad015",
+
+                task:
+                    "What does the matching hash indicate?",
+
+                type: "choices",
+
+                options: [
+                    "The hashes match",
+                    "The files definitely contain different data",
+                    "SHA-256 cannot be compared",
+                    "The hash is an IP address"
+                ],
+
+                answer: "The hashes match",
+
+                hint:
+                    "Compare the complete hash values shown for both files."
+            },
+
+
+            6: {
+                title: "LAB 06 — Web Security Practice",
+
+                scenario:
+                    "You are examining a fictional training website. The page contains a form and the training notes mention that user input is handled without proper validation.",
+
+                evidence:
+                    "Training Website: CYBERMASTER-TRAINING\n\nObservation:\n• User input is accepted by the application.\n• The application does not properly validate the input.\n• The training environment is intentionally designed for security learning.",
+
+                task:
+                    "Which security concept should you investigate first?",
+
+                type: "choices",
+
+                options: [
+                    "Input validation",
+                    "Monitor brightness",
+                    "Keyboard layout",
+                    "Screen resolution"
+                ],
+
+                answer: "Input validation",
+
+                hint:
+                    "The clue specifically mentions how user input is handled."
+            },
+
+
+            7: {
+                title: "LAB 07 — Incident Response",
+
+                scenario:
+                    "A fictional SOC receives a high-priority alert showing suspicious activity. You must choose the first appropriate defensive action.",
+
+                evidence:
+                    "ALERT: HIGH\nEvent: Suspicious network activity\nStatus: Investigation required\nSystem: TRAINING-SERVER-01\nNo confirmed damage reported.",
+
+                task:
+                    "What should the analyst do first?",
+
+                type: "choices",
+
+                options: [
+                    "Investigate the evidence",
+                    "Ignore the alert",
+                    "Delete all system files",
+                    "Share private user information publicly"
+                ],
+
+                answer: "Investigate the evidence",
+
+                hint:
+                    "An alert should be investigated before taking unnecessary actions."
+            },
+
+
+            8: {
+                title: "LAB 08 — Mini Cyber CTF",
+
+                scenario:
+                    "Welcome to the final fictional training lab. You found several clues during an investigation. Combine them to identify the training flag.",
+
+                evidence:
+                    "CLUE 1: CYBER\nCLUE 2: MASTER\nCLUE 3: 2026\n\nTraining flag format:\nCM{WORD-WORD-YEAR}",
+
+                task:
+                    "Enter the fictional training flag.",
+
+                type: "input",
+
+                answer: "CM{CYBER-MASTER-2026}",
+
+                hint:
+                    "Combine the three clues using the flag format shown."
+            }
+
+        };
+
+
+        function openLab(id) {
+
+            currentLab = id;
+
+            const lab = labs[id];
+
+            document.getElementById("modalTitle").textContent = lab.title;
+
+            document.getElementById("scenario").textContent = lab.scenario;
+
+            document.getElementById("evidence").textContent = lab.evidence;
+
+            document.getElementById("task").textContent = lab.task;
+
+            document.getElementById("hint").style.display = "none";
+
+            document.getElementById("hint").textContent = lab.hint;
+
+            document.getElementById("result").style.display = "none";
+
+            const answerArea = document.getElementById("answerArea");
+
+            answerArea.innerHTML = "";
+
+            if (lab.type === "input") {
+
+                answerArea.innerHTML = `
+                    <input
+                        type="text"
+                        id="userAnswer"
+                        placeholder="Enter your answer..."
+                    >
+
+                    <button
+                        class="start-btn"
+                        onclick="checkInput()"
+                    >
+                        SUBMIT ANSWER
+                    </button>
+                `;
+
+            }
+
+            if (lab.type === "choices") {
+
+                lab.options.forEach(option => {
+
+                    const button = document.createElement("button");
+
+                    button.className = "answer-btn";
+
+                    button.textContent = option;
+
+                    button.onclick = function () {
+                        checkChoice(option);
+                    };
+
+                    answerArea.appendChild(button);
+
+                });
+
+            }
+
+            document.getElementById("labModal").style.display = "flex";
+        }
+
+
+        function checkInput() {
+
+            const input =
+                document.getElementById("userAnswer").value.trim();
+
+            const lab = labs[currentLab];
+
+            if (
+                input.toLowerCase() ===
+                lab.answer.toLowerCase()
+            ) {
+
+                completeLab();
+
+                showResult(
+                    true,
+                    "Correct! You successfully completed this lab."
+                );
+
+            } else {
+
+                showResult(
+                    false,
+                    "Not quite. Review the evidence and try again."
+                );
+
+            }
+
+        }
+
+
+        function checkChoice(option) {
+
+            const lab = labs[currentLab];
+
+            if (option === lab.answer) {
+
+                completeLab();
+
+                showResult(
+                    true,
+                    "Correct! You identified the right answer."
+                );
+
+            } else {
+
+                showResult(
+                    false,
+                    "Incorrect. Review the evidence and try again."
+                );
+
+            }
+
+        }
+
+
+        function showResult(correct, message) {
+
+            const result =
+                document.getElementById("result");
+
+            result.style.display = "block";
+
+            result.className =
+                correct
+                    ? "result success"
+                    : "result wrong";
+
+            result.innerHTML =
+                correct
+                    ? "✓ " + message
+                    : "✗ " + message;
+
+        }
+
+
+        function showHint() {
+
+            document.getElementById("hint").style.display =
+                "block";
+
+        }
+
+
+        function completeLab() {
+
+            localStorage.setItem(
+                "practiceLab" + currentLab + "Completed",
+                "true"
+            );
+
+            updateProgress();
+
+        }
+
+
+        function updateProgress() {
+
+            let completed = 0;
+
+            for (let i = 1; i <= 8; i++) {
+
+                if (
+                    localStorage.getItem(
+                        "practiceLab" + i + "Completed"
+                    ) === "true"
+                ) {
+
+                    completed++;
+
+                    const card =
+                        document.getElementById("card" + i);
+
+                    card.classList.add("completed");
+
+                    const button =
+                        card.querySelector(".start-btn");
+
+                    button.textContent = "✓ LAB COMPLETED";
+
+                }
+
+            }
+
+            document.getElementById("progressText").textContent =
+                completed + " / 8 completed";
+
+            document.getElementById("progressFill").style.width =
+                ((completed / 8) * 100) + "%";
+
+        }
+
+
+        function closeLab() {
+
+            document.getElementById("labModal").style.display =
+                "none";
+
+        }
+
+
+        document.getElementById("labModal").addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+                    closeLab();
+                }
+
+            }
+        );
+
+
+        updateProgress();
+
+    </script>
+
+</body>
+</html>
