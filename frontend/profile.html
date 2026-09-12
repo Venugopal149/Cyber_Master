@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cyber Master - Profile</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+
+            --green: #00ff66;
+            --cyan: #00eaff;
+            --blue: #268cff;
+            --purple: #9b4dff;
+            --pink: #ff2bd6;
+            --orange: #ff9d00;
+            --red: #ff3158;
+
+            --bg: #020508;
+            --panel: rgba(7,14,19,.88);
+
+            --text: #eafff4;
+            --muted: #8ca6a0;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(0,255,102,.08),
+                    transparent 25%
+                ),
+
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(0,234,255,.08),
+                    transparent 25%
+                ),
+
+                radial-gradient(
+                    circle at 75% 80%,
+                    rgba(155,77,255,.09),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(255,43,214,.06),
+                    transparent 25%
+                ),
+
+                #020508;
+
+            overflow-x: hidden;
+        }
+
+
+        /* BACKGROUND GRID */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(0,234,255,.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(0,234,255,.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+
+            animation:
+                gridMove 15s linear infinite;
+
+            z-index: -2;
+        }
+
+        @keyframes gridMove {
+
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(45px);
+            }
+        }
+
+
+        /* GLOWING BACKGROUND ORBS */
+
+        .glow {
+
+            position: fixed;
+
+            width: 280px;
+            height: 280px;
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+
+            opacity: .15;
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+        .glow.one {
+
+            background: var(--cyan);
+
+            top: 5%;
+            left: 5%;
+
+            animation:
+                floatOne 8s ease-in-out infinite;
+        }
+
+        .glow.two {
+
+            background: var(--purple);
+
+            right: 5%;
+            bottom: 5%;
+
+            animation:
+                floatTwo 10s ease-in-out infinite;
+        }
+
+        .glow.three {
+
+            background: var(--pink);
+
+            left: 40%;
+            top: 45%;
+
+            animation:
+                floatThree 12s ease-in-out infinite;
+        }
+
+        @keyframes floatOne {
+
+            0%,100% {
+                transform: translate(0,0);
+            }
+
+            50% {
+                transform: translate(60px,40px);
+            }
+        }
+
+        @keyframes floatTwo {
+
+            0%,100% {
+                transform: translate(0,0);
+            }
+
+            50% {
+                transform: translate(-60px,-40px);
+            }
+        }
+
+        @keyframes floatThree {
+
+            0%,100% {
+                transform: translate(0,0);
+            }
+
+            50% {
+                transform: translate(40px,-50px);
+            }
+        }
+
+
+        /* TOP BAR */
+
+        .topbar {
+
+            width: 100%;
+
+            min-height: 75px;
+
+            padding:
+                15px 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            background:
+                rgba(3,9,13,.90);
+
+            border-bottom:
+                1px solid
+                rgba(0,234,255,.18);
+
+            box-shadow:
+                0 0 30px
+                rgba(0,234,255,.05);
+
+            backdrop-filter:
+                blur(12px);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            color: var(--cyan);
+
+            text-shadow:
+                0 0 12px
+                rgba(0,234,255,.65);
+        }
+
+
+        .logo span {
+
+            color: var(--green);
+
+            margin-right: 8px;
+        }
+
+
+        .dashboard-btn {
+
+            text-decoration: none;
+
+            color: var(--cyan);
+
+            border:
+                1px solid
+                rgba(0,234,255,.35);
+
+            padding:
+                10px 18px;
+
+            border-radius: 9px;
+
+            background:
+                rgba(0,234,255,.05);
+
+            transition:
+                .3s ease;
+        }
+
+        .dashboard-btn:hover {
+
+            color: white;
+
+            background:
+                rgba(0,234,255,.14);
+
+            box-shadow:
+                0 0 20px
+                rgba(0,234,255,.25);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* MAIN */
+
+        .container {
+
+            width: min(
+                1150px,
+                92%
+            );
+
+            margin:
+                40px auto 70px;
+        }
+
+
+        .page-title {
+
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+
+        .page-title .small {
+
+            color: var(--green);
+
+            font-size: 12px;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .page-title h1 {
+
+            font-size: 34px;
+
+            letter-spacing: 4px;
+
+            color: white;
+
+            text-shadow:
+                0 0 18px
+                rgba(0,234,255,.45);
+        }
+
+
+        .page-title p {
+
+            color: var(--muted);
+
+            margin-top: 10px;
+        }
+
+
+        /* PROFILE CARD */
+
+        .profile-card {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(8,18,24,.95),
+                    rgba(5,10,15,.92)
+                );
+
+            border:
+                1px solid
+                rgba(0,234,255,.22);
+
+            border-radius: 22px;
+
+            padding: 40px;
+
+            box-shadow:
+                0 0 35px
+                rgba(0,234,255,.06);
+
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom: 30px;
+        }
+
+
+        .profile-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 2px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--cyan),
+                    var(--purple),
+                    var(--pink),
+                    transparent
+                );
+
+            animation:
+                scanLine 4s linear infinite;
+        }
+
+
+        @keyframes scanLine {
+
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+
+        /* CHARACTER */
+
+        .avatar-section {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+
+        .avatar-frame {
+
+            width: 210px;
+
+            height: 210px;
+
+            margin:
+                0 auto 22px;
+
+            border-radius: 50%;
+
+            padding: 5px;
+
+            position: relative;
+
+            background:
+                conic-gradient(
+                    from 0deg,
+                    var(--cyan),
+                    var(--purple),
+                    var(--pink),
+                    var(--green),
+                    var(--cyan)
+                );
+
+            animation:
+                avatarRotate 8s linear infinite;
+
+            box-shadow:
+                0 0 25px
+                rgba(0,234,255,.35),
+
+                0 0 65px
+                rgba(155,77,255,.18);
+        }
+
+
+        .avatar-inner {
+
+            width: 100%;
+            height: 100%;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #10202a,
+                    #020508 75%
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .avatar-inner img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        @keyframes avatarRotate {
+
+            0% {
+                transform:
+                    rotate(0deg);
+            }
+
+            100% {
+                transform:
+                    rotate(360deg);
+            }
+        }
+
+
+        /* Stop character itself from rotating */
+
+        .avatar-inner img {
+
+            animation:
+                avatarCounterRotate 8s linear infinite;
+        }
+
+
+        @keyframes avatarCounterRotate {
+
+            0% {
+                transform:
+                    rotate(0deg);
+            }
+
+            100% {
+                transform:
+                    rotate(-360deg);
+            }
+        }
+
+
+        .avatar-section h2 {
+
+            font-size: 27px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+
+            color: white;
+
+            text-shadow:
+                0 0 12px
+                rgba(0,234,255,.5);
+        }
+
+
+        .avatar-status {
+
+            color: var(--green);
+
+            font-size: 12px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .change-photo-btn {
+
+            display: inline-block;
+
+            padding:
+                11px 20px;
+
+            border:
+                1px solid
+                rgba(0,234,255,.4);
+
+            border-radius: 10px;
+
+            color: var(--cyan);
+
+            background:
+                rgba(0,234,255,.05);
+
+            cursor: pointer;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .change-photo-btn:hover {
+
+            background:
+                rgba(0,234,255,.15);
+
+            box-shadow:
+                0 0 18px
+                rgba(0,234,255,.3);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* INFORMATION */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap: 18px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .info-box {
+
+            padding: 20px;
+
+            border:
+                1px solid
+                rgba(0,234,255,.13);
+
+            border-radius: 14px;
+
+            background:
+                rgba(0,0,0,.20);
+
+            transition:
+                .3s ease;
+        }
+
+
+        .info-box:hover {
+
+            border-color:
+                rgba(0,234,255,.4);
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 0 18px
+                rgba(0,234,255,.08);
+        }
+
+
+        .info-label {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .info-value {
+
+            color: white;
+
+            font-size: 16px;
+
+            word-break: break-word;
+        }
+
+
+        .role-user {
+
+            color: var(--cyan);
+        }
+
+
+        .role-admin {
+
+            color: var(--pink);
+        }
+
+
+        /* SECTION TITLE */
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 21px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .section-title span {
+
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+
+        /* PROGRESS */
+
+        .progress-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .progress-card {
+
+            background:
+                rgba(7,14,19,.88);
+
+            border:
+                1px solid
+                rgba(0,234,255,.15);
+
+            border-radius: 15px;
+
+            padding: 22px;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .progress-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            border-color:
+                rgba(0,234,255,.4);
+
+            box-shadow:
+                0 0 22px
+                rgba(0,234,255,.08);
+        }
+
+
+        .progress-icon {
+
+            font-size: 27px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .progress-name {
+
+            color: white;
+
+            font-size: 15px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .progress-bar {
+
+            width: 100%;
+
+            height: 8px;
+
+            background:
+                rgba(255,255,255,.06);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+
+        .progress-fill {
+
+            height: 100%;
+
+            width: 0%;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--cyan),
+                    var(--purple)
+                );
+
+            box-shadow:
+                0 0 12px
+                rgba(0,234,255,.45);
+
+            transition:
+                width 1s ease;
+        }
+
+
+        .progress-number {
+
+            margin-top: 9px;
+
+            color: var(--cyan);
+
+            font-size: 13px;
+
+            text-align: right;
+        }
+
+
+        /* BADGES */
+
+        .badges-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .badge {
+
+            min-height: 190px;
+
+            padding: 25px 15px;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            background:
+                rgba(7,14,19,.88);
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            transition:
+                .35s ease;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .badge.earned {
+
+            border-color:
+                rgba(0,255,102,.45);
+
+            box-shadow:
+                0 0 25px
+                rgba(0,255,102,.08);
+        }
+
+
+        .badge.locked {
+
+            opacity: .55;
+
+            filter:
+                grayscale(.7);
+        }
+
+
+        .badge:hover {
+
+            transform:
+                translateY(-5px);
+        }
+
+
+        .badge-icon {
+
+            font-size: 48px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .badge-name {
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            color: white;
+
+            margin-bottom: 9px;
+        }
+
+
+        .badge-description {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            min-height: 34px;
+        }
+
+
+        .badge-status {
+
+            margin-top: 15px;
+
+            font-size: 10px;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        .earned .badge-status {
+
+            color: var(--green);
+        }
+
+
+        .locked .badge-status {
+
+            color: #777;
+        }
+
+
+        /* CERTIFICATE */
+
+        .certificate {
+
+            padding: 30px;
+
+            border:
+                1px solid
+                rgba(155,77,255,.28);
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(155,77,255,.07),
+                    rgba(0,234,255,.04)
+                );
+
+            margin-bottom: 30px;
+        }
+
+
+        .certificate-content {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        .certificate-icon {
+
+            font-size: 50px;
+        }
+
+
+        .certificate h3 {
+
+            margin-bottom: 8px;
+
+            color: white;
+        }
+
+
+        .certificate p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        .certificate-btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            padding:
+                12px 20px;
+
+            border-radius: 9px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--purple),
+                    var(--pink)
+                );
+
+            box-shadow:
+                0 0 18px
+                rgba(155,77,255,.25);
+
+            transition:
+                .3s ease;
+        }
+
+
+        .certificate-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 0 28px
+                rgba(155,77,255,.4);
+        }
+
+
+        /* LOGOUT */
+
+        .logout-section {
+
+            text-align: center;
+
+            margin-top: 35px;
+        }
+
+
+        .logout-btn {
+
+            border:
+                1px solid
+                rgba(255,49,88,.45);
+
+            color:
+                #ff6680;
+
+            background:
+                rgba(255,49,88,.06);
+
+            padding:
+                12px 30px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .logout-btn:hover {
+
+            background:
+                rgba(255,49,88,.15);
+
+            box-shadow:
+                0 0 20px
+                rgba(255,49,88,.2);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+
+            text-align: center;
+
+            color: #50615d;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            padding:
+                20px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .info-grid,
+            .progress-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+            }
+
+            .badges-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .topbar {
+
+                padding:
+                    14px 18px;
+            }
+
+            .logo {
+
+                font-size: 17px;
+            }
+
+            .container {
+
+                width: 94%;
+
+                margin-top: 25px;
+            }
+
+            .profile-card {
+
+                padding: 25px 18px;
+            }
+
+            .info-grid,
+            .progress-grid,
+            .badges-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .certificate-content {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+            .page-title h1 {
+
+                font-size: 26px;
+            }
+
+            .avatar-frame {
+
+                width: 175px;
+
+                height: 175px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="glow one"></div>
+
+    <div class="glow two"></div>
+
+    <div class="glow three"></div>
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            <span>◈</span>
+            CYBER MASTER
+        </div>
+
+        <a
+            href="dashboard.html"
+            class="dashboard-btn"
+        >
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+
+        <div class="page-title">
+
+            <div class="small">
+                CYBER MASTER // USER PROFILE
+            </div>
+
+            <h1>
+                SECURITY OPERATIVE
+            </h1>
+
+            <p>
+                Manage your Cyber Master identity,
+                progress and achievements.
+            </p>
+
+        </div>
+
+
+        <!-- PROFILE -->
+
+        <section class="profile-card">
+
+
+            <!-- CHARACTER -->
+
+            <div class="avatar-section">
+
+                <div class="avatar-frame">
+
+                    <div class="avatar-inner">
+
+                        <img
+                            id="profileAvatar"
+                            src="images/cyber-character.png"
+                            alt="Cyber Master Character"
+                            onerror="
+                                this.style.display='none';
+                                document.getElementById('avatarFallback').style.display='flex';
+                            "
+                        >
+
+                        <div
+                            id="avatarFallback"
+                            style="
+                                display:none;
+                                width:100%;
+                                height:100%;
+                                align-items:center;
+                                justify-content:center;
+                                font-size:75px;
+                            "
+                        >
+                            🛡️
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h2 id="profileUsername">
+                    CYBER WARRIOR
+                </h2>
+
+
+                <div class="avatar-status">
+                    ● CYBER DEFENDER
+                </div>
+
+
+                <label class="change-photo-btn">
+
+                    📷 Change Photo
+
+                    <input
+                        type="file"
+                        id="photoInput"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </label>
+
+            </div>
+
+
+            <!-- USER INFORMATION -->
+
+            <div class="info-grid">
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        USERNAME
+                    </div>
+
+                    <div
+                        class="info-value"
+                        id="infoUsername"
+                    >
+                        Loading...
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        EMAIL
+                    </div>
+
+                    <div
+                        class="info-value"
+                        id="infoEmail"
+                    >
+                        Loading...
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        ROLE
+                    </div>
+
+                    <div
+                        class="info-value"
+                        id="infoRole"
+                    >
+                        USER
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="section-title">
+
+                <h2>
+                    📊 TRAINING PROGRESS
+                </h2>
+
+                <span>
+                    CYBER TRAINING STATUS
+                </span>
+
+            </div>
+
+
+            <div class="progress-grid">
+
+
+                <!-- LESSONS -->
+
+                <div class="progress-card">
+
+                    <div class="progress-icon">
+                        📚
+                    </div>
+
+                    <div class="progress-name">
+                        Lessons
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="lessonBar"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="progress-number"
+                        id="lessonProgressText"
+                    >
+                        0%
+                    </div>
+
+                </div>
+
+
+                <!-- CHALLENGES -->
+
+                <div class="progress-card">
+
+                    <div class="progress-icon">
+                        ⚡
+                    </div>
+
+                    <div class="progress-name">
+                        Challenges
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="challengeBar"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="progress-number"
+                        id="challengeProgressText"
+                    >
+                        0%
+                    </div>
+
+                </div>
+
+
+                <!-- SIMULATIONS -->
+
+                <div class="progress-card">
+
+                    <div class="progress-icon">
+                        🧪
+                    </div>
+
+                    <div class="progress-name">
+                        Simulations
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="simulationBar"
+                        ></div>
+
+                    </div>
+
+                    <div
+                        class="progress-number"
+                        id="simulationProgressText"
+                    >
+                        0%
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- BADGES -->
+
+            <div class="section-title">
+
+                <h2>
+                    🏆 BADGE COLLECTION
+                </h2>
+
+                <span>
+                    COMPLETE ACTIVITIES TO EARN BADGES
+                </span>
+
+            </div>
+
+
+            <div class="badges-grid">
+
+
+                <!-- BADGE 1 -->
+
+                <div
+                    class="badge locked"
+                    id="badgeLesson1"
+                >
+
+                    <div class="badge-icon">
+                        🛡️
+                    </div>
+
+                    <div class="badge-name">
+                        Cyber Beginner
+                    </div>
+
+                    <div class="badge-description">
+                        Complete Lesson 1
+                        Introduction to Cybersecurity.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+                <!-- BADGE 2 -->
+
+                <div
+                    class="badge locked"
+                    id="badgeSimulation1"
+                >
+
+                    <div class="badge-icon">
+                        🧪
+                    </div>
+
+                    <div class="badge-name">
+                        Simulation Starter
+                    </div>
+
+                    <div class="badge-description">
+                        Complete your first
+                        cybersecurity simulation.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+                <!-- BADGE 3 -->
+
+                <div
+                    class="badge locked"
+                    id="badgeChallenge1"
+                >
+
+                    <div class="badge-icon">
+                        ⚡
+                    </div>
+
+                    <div class="badge-name">
+                        Challenge Solver
+                    </div>
+
+                    <div class="badge-description">
+                        Complete your first
+                        cybersecurity challenge.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+                <!-- BADGE 4 -->
+
+                <div
+                    class="badge locked"
+                    id="badgePassword"
+                >
+
+                    <div class="badge-icon">
+                        🔐
+                    </div>
+
+                    <div class="badge-name">
+                        Password Guardian
+                    </div>
+
+                    <div class="badge-description">
+                        Complete the
+                        Password Security task.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+                <!-- BADGE 5 -->
+
+                <div
+                    class="badge locked"
+                    id="badgeURL"
+                >
+
+                    <div class="badge-icon">
+                        🌐
+                    </div>
+
+                    <div class="badge-name">
+                        URL Defender
+                    </div>
+
+                    <div class="badge-description">
+                        Complete the
+                        URL Safety Scanner task.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+                <!-- BADGE 6 -->
+
+                <div
+                    class="badge locked"
+                    id="badgeFile"
+                >
+
+                    <div class="badge-icon">
+                        📁
+                    </div>
+
+                    <div class="badge-name">
+                        Hash Hunter
+                    </div>
+
+                    <div class="badge-description">
+                        Complete the
+                        File Security task.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+                <!-- BADGE 7 -->
+
+                <div
+                    class="badge locked"
+                    id="badgeScholar"
+                >
+
+                    <div class="badge-icon">
+                        🧠
+                    </div>
+
+                    <div class="badge-name">
+                        Cyber Scholar
+                    </div>
+
+                    <div class="badge-description">
+                        Complete at least
+                        5 cybersecurity lessons.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+                <!-- BADGE 8 -->
+
+                <div
+                    class="badge locked"
+                    id="badgeMaster"
+                >
+
+                    <div class="badge-icon">
+                        👑
+                    </div>
+
+                    <div class="badge-name">
+                        Cyber Master
+                    </div>
+
+                    <div class="badge-description">
+                        Complete 5 lessons,
+                        3 simulations and
+                        3 challenges.
+                    </div>
+
+                    <div class="badge-status">
+                        🔒 LOCKED
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- CERTIFICATE -->
+
+            <div class="certificate">
+
+                <div class="certificate-content">
+
+                    <div
+                        class="certificate-icon"
+                    >
+                        🎓
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Cyber Master Certificate
+                        </h3>
+
+                        <p id="certificateStatus">
+                            ● NOT YET ISSUED
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="certificate.html"
+                        class="certificate-btn"
+                    >
+                        View Certificate
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <div class="logout-section">
+
+                <button
+                    class="logout-btn"
+                    onclick="logoutUser()"
+                >
+                    ⏻ Logout
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <div class="footer">
+
+        CYBER MASTER // SECURE PROFILE SYSTEM
+
+    </div>
+
+
+    <script>
+
+
+        /* =====================================
+           LOAD USER INFORMATION
+        ===================================== */
+
+        function loadUserData() {
+
+            let user = null;
+
+
+            const storedUser =
+                localStorage.getItem(
+                    "cyberMasterUser"
+                );
+
+
+            const loggedInUser =
+                localStorage.getItem(
+                    "loggedInUser"
+                );
+
+
+            if (storedUser) {
+
+                try {
+
+                    user =
+                        JSON.parse(
+                            storedUser
+                        );
+
+                } catch (error) {
+
+                    user = null;
+
+                }
+
+            }
+
+
+            if (!user && loggedInUser) {
+
+                try {
+
+                    user =
+                        JSON.parse(
+                            loggedInUser
+                        );
+
+                } catch (error) {
+
+                    user = null;
+
+                }
+
+            }
+
+
+            let username = "";
+            let email = "";
+            let role = "user";
+
+
+            if (user) {
+
+                username =
+                    user.username ||
+                    user.name ||
+                    "";
+
+                email =
+                    user.email ||
+                    "";
+
+                role =
+                    user.role ||
+                    "user";
+
+            }
+
+
+            if (!username) {
+
+                username =
+                    localStorage.getItem(
+                        "username"
+                    ) ||
+                    localStorage.getItem(
+                        "userName"
+                    ) ||
+                    localStorage.getItem(
+                        "name"
+                    ) ||
+                    "CYBER WARRIOR";
+
+            }
+
+
+            if (!email) {
+
+                email =
+                    localStorage.getItem(
+                        "email"
+                    ) ||
+                    "Not available";
+
+            }
+
+
+            document.getElementById(
+                "profileUsername"
+            ).textContent =
+                username.toUpperCase();
+
+
+            document.getElementById(
+                "infoUsername"
+            ).textContent =
+                username;
+
+
+            document.getElementById(
+                "infoEmail"
+            ).textContent =
+                email;
+
+
+            const roleElement =
+                document.getElementById(
+                    "infoRole"
+                );
+
+
+            roleElement.textContent =
+                role.toUpperCase();
+
+
+            if (
+                role.toLowerCase()
+                === "admin"
+            ) {
+
+                roleElement.className =
+                    "info-value role-admin";
+
+            } else {
+
+                roleElement.className =
+                    "info-value role-user";
+
+            }
+
+        }
+
+
+        /* =====================================
+           LOAD PROFILE PHOTO
+        ===================================== */
+
+        function loadProfilePhoto() {
+
+            const savedPhoto =
+                localStorage.getItem(
+                    "profilePhoto"
+                );
+
+
+            if (!savedPhoto) {
+
+                return;
+
+            }
+
+
+            const avatar =
+                document.getElementById(
+                    "profileAvatar"
+                );
+
+
+            const fallback =
+                document.getElementById(
+                    "avatarFallback"
+                );
+
+
+            avatar.src =
+                savedPhoto;
+
+
+            avatar.style.display =
+                "block";
+
+
+            fallback.style.display =
+                "none";
+
+        }
+
+
+        /* =====================================
+           CHANGE PROFILE PHOTO
+        ===================================== */
+
+        const photoInput =
+            document.getElementById(
+                "photoInput"
+            );
+
+
+        photoInput.addEventListener(
+            "change",
+            function () {
+
+                const file =
+                    this.files[0];
+
+
+                if (!file) {
+
+                    return;
+
+                }
+
+
+                if (
+                    !file.type.startsWith(
+                        "image/"
+                    )
+                ) {
+
+                    alert(
+                        "Please select an image file."
+                    );
+
+                    return;
+
+                }
+
+
+                const reader =
+                    new FileReader();
+
+
+                reader.onload =
+                    function (event) {
+
+                        const image =
+                            event.target.result;
+
+
+                        const avatar =
+                            document.getElementById(
+                                "profileAvatar"
+                            );
+
+
+                        const fallback =
+                            document.getElementById(
+                                "avatarFallback"
+                            );
+
+
+                        avatar.src =
+                            image;
+
+
+                        avatar.style.display =
+                            "block";
+
+
+                        fallback.style.display =
+                            "none";
+
+
+                        localStorage.setItem(
+                            "profilePhoto",
+                            image
+                        );
+
+                    };
+
+
+                reader.readAsDataURL(file);
+
+            }
+        );
+
+
+        /* =====================================
+           GET NUMBER FROM LOCAL STORAGE
+        ===================================== */
+
+        function getNumber(key) {
+
+            const value =
+                localStorage.getItem(key);
+
+
+            if (!value) {
+
+                return 0;
+
+            }
+
+
+            const number =
+                parseInt(
+                    value,
+                    10
+                );
+
+
+            if (
+                Number.isNaN(number)
+            ) {
+
+                return 0;
+
+            }
+
+
+            return number;
+
+        }
+
+
+        /* =====================================
+           GET PROGRESS
+        ===================================== */
+
+        function getProgress(key) {
+
+            const value =
+                localStorage.getItem(key);
+
+
+            if (!value) {
+
+                return 0;
+
+            }
+
+
+            if (
+                value === "true" ||
+                value === "completed"
+            ) {
+
+                return 100;
+
+            }
+
+
+            const number =
+                parseInt(
+                    value,
+                    10
+                );
+
+
+            if (
+                Number.isNaN(number)
+            ) {
+
+                return 0;
+
+            }
+
+
+            return Math.max(
+                0,
+                Math.min(
+                    100,
+                    number
+                )
+            );
+
+        }
+
+
+        /* =====================================
+           LOAD PROGRESS
+        ===================================== */
+
+        function loadProgress() {
+
+
+            let lessonProgress =
+                getProgress(
+                    "lessonProgress"
+                );
+
+
+            let challengeProgress =
+                getProgress(
+                    "challengeProgress"
+                );
+
+
+            let simulationProgress =
+                getProgress(
+                    "simulationProgress"
+                );
+
+
+            const lessonsCompleted =
+                getNumber(
+                    "lessonsCompleted"
+                );
+
+
+            const challengesCompleted =
+                getNumber(
+                    "challengesCompleted"
+                );
+
+
+            const simulationsCompleted =
+                getNumber(
+                    "simulationsCompleted"
+                );
+
+
+            /*
+             If completed counts exist,
+             calculate progress automatically.
+            */
+
+
+            if (
+                lessonsCompleted > 0
+            ) {
+
+                lessonProgress =
+                    Math.min(
+                        100,
+                        Math.round(
+                            (
+                                lessonsCompleted /
+                                10
+                            ) * 100
+                        )
+                    );
+
+            }
+
+
+            if (
+                challengesCompleted > 0
+            ) {
+
+                challengeProgress =
+                    Math.min(
+                        100,
+                        Math.round(
+                            (
+                                challengesCompleted /
+                                6
+                            ) * 100
+                        )
+                    );
+
+            }
+
+
+            if (
+                simulationsCompleted > 0
+            ) {
+
+                simulationProgress =
+                    Math.min(
+                        100,
+                        Math.round(
+                            (
+                                simulationsCompleted /
+                                5
+                            ) * 100
+                        )
+                    );
+
+            }
+
+
+            document.getElementById(
+                "lessonBar"
+            ).style.width =
+                lessonProgress + "%";
+
+
+            document.getElementById(
+                "challengeBar"
+            ).style.width =
+                challengeProgress + "%";
+
+
+            document.getElementById(
+                "simulationBar"
+            ).style.width =
+                simulationProgress + "%";
+
+
+            document.getElementById(
+                "lessonProgressText"
+            ).textContent =
+                lessonProgress + "%";
+
+
+            document.getElementById(
+                "challengeProgressText"
+            ).textContent =
+                challengeProgress + "%";
+
+
+            document.getElementById(
+                "simulationProgressText"
+            ).textContent =
+                simulationProgress + "%";
+
+        }
+
+
+        /* =====================================
+           COMPLETION CHECK
+        ===================================== */
+
+        function isCompleted(key) {
+
+            const value =
+                localStorage.getItem(key);
+
+
+            return (
+                value === "true" ||
+                value === "1" ||
+                value === "completed"
+            );
+
+        }
+
+
+        /* =====================================
+           UNLOCK BADGE
+        ===================================== */
+
+        function setBadge(
+            elementId,
+            earned
+        ) {
+
+            const badge =
+                document.getElementById(
+                    elementId
+                );
+
+
+            if (!badge) {
+
+                return;
+
+            }
+
+
+            const status =
+                badge.querySelector(
+                    ".badge-status"
+                );
+
+
+            if (earned) {
+
+                badge.classList.remove(
+                    "locked"
+                );
+
+                badge.classList.add(
+                    "earned"
+                );
+
+
+                status.textContent =
+                    "✓ EARNED";
+
+            } else {
+
+                badge.classList.remove(
+                    "earned"
+                );
+
+                badge.classList.add(
+                    "locked"
+                );
+
+
+                status.textContent =
+                    "🔒 LOCKED";
+
+            }
+
+        }
+
+
+        /* =====================================
+           LOAD BADGES
+        ===================================== */
+
+        function loadBadges() {
+
+
+            const lessonsCompleted =
+                getNumber(
+                    "lessonsCompleted"
+                );
+
+
+            const simulationsCompleted =
+                getNumber(
+                    "simulationsCompleted"
+                );
+
+
+            const challengesCompleted =
+                getNumber(
+                    "challengesCompleted"
+                );
+
+
+            /* Lesson 1 */
+
+            setBadge(
+                "badgeLesson1",
+                isCompleted(
+                    "lesson1Completed"
+                )
+            );
+
+
+            /* Simulation 1 */
+
+            setBadge(
+                "badgeSimulation1",
+                isCompleted(
+                    "simulation1Completed"
+                )
+            );
+
+
+            /* Challenge 1 */
+
+            setBadge(
+                "badgeChallenge1",
+                isCompleted(
+                    "challenge1Completed"
+                )
+            );
+
+
+            /* Password Security */
+
+            setBadge(
+                "badgePassword",
+                isCompleted(
+                    "passwordSecurityCompleted"
+                )
+            );
+
+
+            /* URL Safety */
+
+            setBadge(
+                "badgeURL",
+                isCompleted(
+                    "urlSafetyCompleted"
+                )
+            );
+
+
+            /* File Security */
+
+            setBadge(
+                "badgeFile",
+                isCompleted(
+                    "fileSecurityCompleted"
+                )
+            );
+
+
+            /* Cyber Scholar */
+
+            setBadge(
+                "badgeScholar",
+                lessonsCompleted >= 5
+            );
+
+
+            /* Cyber Master */
+
+            setBadge(
+                "badgeMaster",
+
+                lessonsCompleted >= 5 &&
+                simulationsCompleted >= 3 &&
+                challengesCompleted >= 3
+
+            );
+
+        }
+
+
+        /* =====================================
+           CERTIFICATE STATUS
+        ===================================== */
+
+        function loadCertificate() {
+
+            const certificate =
+                localStorage.getItem(
+                    "certificateIssued"
+                );
+
+
+            const status =
+                document.getElementById(
+                    "certificateStatus"
+                );
+
+
+            if (
+                certificate === "true" ||
+                certificate === "1"
+            ) {
+
+                status.textContent =
+                    "● CERTIFICATE ISSUED";
+
+
+                status.style.color =
+                    "#00ff66";
+
+            } else {
+
+                status.textContent =
+                    "● NOT YET ISSUED";
+
+            }
+
+        }
+
+
+        /* =====================================
+           LOGOUT
+        ===================================== */
+
+        function logoutUser() {
+
+
+            localStorage.removeItem(
+                "loggedInUser"
+            );
+
+
+            localStorage.removeItem(
+                "username"
+            );
+
+
+            localStorage.removeItem(
+                "userName"
+            );
+
+
+            localStorage.removeItem(
+                "name"
+            );
+
+
+            localStorage.removeItem(
+                "user_name"
+            );
+
+
+            localStorage.removeItem(
+                "email"
+            );
+
+
+            localStorage.removeItem(
+                "cyberMasterRole"
+            );
+
+
+            localStorage.removeItem(
+                "cyberMasterUser"
+            );
+
+
+            localStorage.removeItem(
+                "showDashboardWelcome"
+            );
+
+
+            window.location.href =
+                "index.html";
+
+        }
+
+
+        /* =====================================
+           START PROFILE
+        ===================================== */
+
+        loadUserData();
+
+        loadProfilePhoto();
+
+        loadProgress();
+
+        loadBadges();
+
+        loadCertificate();
+
+
+    </script>
+
+
+</body>
+
+</html>
