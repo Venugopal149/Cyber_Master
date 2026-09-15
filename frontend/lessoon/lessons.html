@@ -1867,7 +1867,7 @@ function renderLessons() {
 
                 <button
                     class="start-btn"
-                    onclick="openLesson(${index})"
+                    onclick="startLesson(${index})"
                 >
 
                     ${
@@ -1964,7 +1964,15 @@ function openLesson(index) {
     });
 
 }
+function startLesson(index) {
 
+    if (index === 0) {
+        window.location.href = "lesson1/lesson1.html";
+        return;
+    }
+
+    openLesson(index);
+}
 
 /* =========================================================
    UPDATE LESSON VIEW
