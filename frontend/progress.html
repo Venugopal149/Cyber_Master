@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Progress</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(0, 255, 255, 0.10), transparent 28%),
+                radial-gradient(circle at 85% 30%, rgba(170, 0, 255, 0.12), transparent 30%),
+                radial-gradient(circle at 50% 90%, rgba(0, 255, 120, 0.08), transparent 30%),
+                #05070d;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 45px 45px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .glow {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatGlow 7s ease-in-out infinite;
+        }
+
+        .glow.one {
+            background: #00ffff;
+            top: 100px;
+            left: -80px;
+        }
+
+        .glow.two {
+            background: #9d00ff;
+            right: -80px;
+            top: 350px;
+            animation-delay: 2s;
+        }
+
+        .glow.three {
+            background: #00ff88;
+            bottom: -100px;
+            left: 40%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        header {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.18);
+            background: rgba(3, 6, 14, 0.88);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #00ffff;
+            text-shadow: 0 0 12px rgba(0, 255, 255, 0.7);
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #b9c8d8;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: 0.25s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #00ffff;
+            background: rgba(0, 255, 255, 0.08);
+            box-shadow: 0 0 14px rgba(0, 255, 255, 0.12);
+        }
+
+        main {
+            width: min(1250px, 92%);
+            margin: 0 auto;
+            padding: 42px 0 60px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading .tag {
+            display: inline-block;
+            color: #00ff9d;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00ffff, #8f7cff, #ff55c8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-heading p {
+            color: #91a2b5;
+            max-width: 720px;
+            line-height: 1.6;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 28px;
+            padding: 28px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(0, 255, 255, 0.18);
+            border-radius: 18px;
+            background: rgba(9, 14, 26, 0.78);
+            box-shadow:
+                0 0 30px rgba(0, 255, 255, 0.06),
+                inset 0 0 30px rgba(255, 255, 255, 0.015);
+            animation: fadeUp 0.7s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-ring {
+            width: 190px;
+            height: 190px;
+            margin: auto;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle, #080c15 57%, transparent 58%),
+                conic-gradient(#00ffff 0deg, #7f5cff 0deg, #182334 0deg);
+            box-shadow:
+                0 0 25px rgba(0, 255, 255, 0.16),
+                inset 0 0 25px rgba(0, 255, 255, 0.08);
+            transition: 1s ease;
+        }
+
+        .ring-inner {
+            text-align: center;
+        }
+
+        .ring-number {
+            font-size: 40px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .ring-label {
+            color: #7f91a5;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .overview-info h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .overview-info > p {
+            color: #8fa0b4;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .stat {
+            padding: 17px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .stat small {
+            color: #7f91a5;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin: 35px 0 18px;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .module {
+            padding: 22px;
+            border-radius: 16px;
+            background: rgba(9, 14, 26, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module::after {
+            content: "";
+            position: absolute;
+            height: 2px;
+            left: 0;
+            right: 100%;
+            bottom: 0;
+            background: linear-gradient(90deg, #00ffff, #8f7cff, #ff55c8);
+            transition: 0.4s;
+        }
+
+        .module:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .module:hover::after {
+            right: 0;
+        }
+
+        .module-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .module-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .module-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: rgba(0, 255, 255, 0.08);
+            color: #00ffff;
+            font-size: 20px;
+        }
+
+        .module-name h3 {
+            font-size: 16px;
+        }
+
+        .module-name p {
+            font-size: 12px;
+            color: #718297;
+            margin-top: 4px;
+        }
+
+        .percentage {
+            font-weight: bold;
+            color: #00ffff;
+        }
+
+        .bar {
+            height: 8px;
+            background: #111b2a;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #00ffff, #7f5cff, #ff55c8);
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
+            transition: width 1s ease;
+        }
+
+        .module-bottom {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #708096;
+        }
+
+        .activity-box {
+            padding: 24px;
+            border-radius: 16px;
+            background: rgba(9, 14, 26, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .activity {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity-dot {
+            width: 10px;
+            height: 10px;
+            margin-top: 6px;
+            border-radius: 50%;
+            background: #00ff9d;
+            box-shadow: 0 0 12px rgba(0, 255, 157, 0.7);
+            flex-shrink: 0;
+        }
+
+        .activity h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .activity p {
+            color: #74859a;
+            font-size: 12px;
+        }
+
+        .loading {
+            color: #00ffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .overview {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            nav a:first-child {
+                display: block;
+            }
+        }
+
+        @media (max-width: 500px) {
+            main {
+                width: 94%;
+                padding-top: 28px;
+            }
+
+            .overview {
+                padding: 20px;
+            }
+
+            .progress-ring {
+                width: 160px;
+                height: 160px;
+            }
+
+            .ring-number {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+
+    <header>
+        <div class="logo">◈ <span>CYBER</span> MASTER</div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="progress.html" class="active">Progress</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+            <span class="tag">SYSTEM // LEARNING ANALYTICS</span>
+
+            <h1>Your Progress</h1>
+
+            <p>
+                Track your cybersecurity learning, practical activities,
+                challenges, assessments and overall security performance.
+            </p>
+        </section>
+
+        <section class="overview">
+
+            <div class="progress-ring" id="overallRing">
+
+                <div class="ring-inner">
+
+                    <div class="ring-number" id="overallPercentage">
+                        0%
+                    </div>
+
+                    <div class="ring-label">
+                        OVERALL PROGRESS
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="overview-info">
+
+                <h2>Learning Overview</h2>
+
+                <p>
+                    Your progress will be updated automatically as you complete
+                    activities inside Cyber Master.
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <strong id="completedCount">0</strong>
+                        <small>Modules Completed</small>
+                    </div>
+
+                    <div class="stat">
+                        <strong id="activeCount">0</strong>
+                        <small>Modules In Progress</small>
+                    </div>
+
+                    <div class="stat">
+                        <strong id="securityScore">0</strong>
+                        <small>Security Score</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Module Progress</h2>
+
+        <section class="module-grid" id="moduleGrid">
+
+            <div class="module">
+                <div class="module-top">
+
+                    <div class="module-name">
+                        <div class="module-icon">📚</div>
+
+                        <div>
+                            <h3>Lessons</h3>
+                            <p>Cybersecurity learning modules</p>
+                        </div>
+                    </div>
+
+                    <div class="percentage">0%</div>
+
+                </div>
+
+                <div class="bar">
+                    <div class="bar-fill"></div>
+                </div>
+
+                <div class="module-bottom">
+                    <span>Learning</span>
+                    <span>Not started</span>
+                </div>
+            </div>
+
+
+            <div class="module">
+                <div class="module-top">
+
+                    <div class="module-name">
+                        <div class="module-icon">🧪</div>
+
+                        <div>
+                            <h3>Practice Lab</h3>
+                            <p>Hands-on cybersecurity practice</p>
+                        </div>
+                    </div>
+
+                    <div class="percentage">0%</div>
+
+                </div>
+
+                <div class="bar">
+                    <div class="bar-fill"></div>
+                </div>
+
+                <div class="module-bottom">
+                    <span>Practice</span>
+                    <span>Not started</span>
+                </div>
+            </div>
+
+
+            <div class="module">
+                <div class="module-top">
+
+                    <div class="module-name">
+                        <div class="module-icon">🎯</div>
+
+                        <div>
+                            <h3>Challenges</h3>
+                            <p>Cybersecurity problem solving</p>
+                        </div>
+                    </div>
+
+                    <div class="percentage">0%</div>
+
+                </div>
+
+                <div class="bar">
+                    <div class="bar-fill"></div>
+                </div>
+
+                <div class="module-bottom">
+                    <span>Challenges</span>
+                    <span>Not started</span>
+                </div>
+            </div>
+
+
+            <div class="module">
+                <div class="module-top">
+
+                    <div class="module-name">
+                        <div class="module-icon">🛡️</div>
+
+                        <div>
+                            <h3>Simulations</h3>
+                            <p>Incident response scenarios</p>
+                        </div>
+                    </div>
+
+                    <div class="percentage">0%</div>
+
+                </div>
+
+                <div class="bar">
+                    <div class="bar-fill"></div>
+                </div>
+
+                <div class="module-bottom">
+                    <span>Simulation</span>
+                    <span>Not started</span>
+                </div>
+            </div>
+
+
+            <div class="module">
+                <div class="module-top">
+
+                    <div class="module-name">
+                        <div class="module-icon">📝</div>
+
+                        <div>
+                            <h3>Main Quiz</h3>
+                            <p>Advanced cybersecurity assessment</p>
+                        </div>
+                    </div>
+
+                    <div class="percentage">0%</div>
+
+                </div>
+
+                <div class="bar">
+                    <div class="bar-fill"></div>
+                </div>
+
+                <div class="module-bottom">
+                    <span>Assessment</span>
+                    <span>Locked</span>
+                </div>
+            </div>
+
+
+            <div class="module">
+                <div class="module-top">
+
+                    <div class="module-name">
+                        <div class="module-icon">🏆</div>
+
+                        <div>
+                            <h3>Achievements</h3>
+                            <p>Badges and rewards</p>
+                        </div>
+                    </div>
+
+                    <div class="percentage">0%</div>
+
+                </div>
+
+                <div class="bar">
+                    <div class="bar-fill"></div>
+                </div>
+
+                <div class="module-bottom">
+                    <span>Rewards</span>
+                    <span>Not started</span>
+                </div>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Recent Activity</h2>
+
+        <section class="activity-box" id="activityBox">
+
+            <div class="loading">
+                Loading progress...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        /*
+         * CYBER MASTER PROGRESS
+         *
+         * The login system returns:
+         * {
+         *     id,
+         *     username,
+         *     email,
+         *     role
+         * }
+         *
+         * We save this user object in localStorage
+         * and use the ID to request progress.
+         */
+
+        function getLoggedInUser() {
+
+            const possibleKeys = [
+                "user",
+                "currentUser",
+                "loggedInUser"
+            ];
+
+            for (const key of possibleKeys) {
+
+                const stored = localStorage.getItem(key);
+
+                if (!stored) {
+                    continue;
+                }
+
+                try {
+
+                    const user = JSON.parse(stored);
+
+                    if (user && user.id) {
+                        return user;
+                    }
+
+                } catch (error) {
+                    console.log("Invalid stored user:", key);
+                }
+            }
+
+            return null;
+        }
+
+
+        function updateOverallRing(value) {
+
+            value = Number(value) || 0;
+
+            value = Math.max(0, Math.min(value, 100));
+
+            const ring =
+                document.getElementById("overallRing");
+
+            const percentage =
+                document.getElementById("overallPercentage");
+
+            percentage.textContent = value + "%";
+
+            const degrees = value * 3.6;
+
+            ring.style.background =
+                `radial-gradient(circle, #080c15 57%, transparent 58%),
+                 conic-gradient(
+                    #00ffff 0deg,
+                    #7f5cff ${degrees * 0.65}deg,
+                    #ff55c8 ${degrees}deg,
+                    #182334 ${degrees}deg 360deg
+                 )`;
+        }
+
+
+        function updateModuleCards(data) {
+
+            const values = [
+
+                data.lessons || 0,
+
+                data.practice_lab || 0,
+
+                data.challenges || 0,
+
+                data.simulations || 0,
+
+                data.main_quiz || 0,
+
+                data.achievements || 0
+
+            ];
+
+            const cards =
+                document.querySelectorAll(".module");
+
+            cards.forEach((card, index) => {
+
+                const value =
+                    Math.max(
+                        0,
+                        Math.min(Number(values[index]), 100)
+                    );
+
+                const percentage =
+                    card.querySelector(".percentage");
+
+                const bar =
+                    card.querySelector(".bar-fill");
+
+                const status =
+                    card.querySelector(
+                        ".module-bottom span:last-child"
+                    );
+
+                percentage.textContent =
+                    value + "%";
+
+                setTimeout(() => {
+
+                    bar.style.width =
+                        value + "%";
+
+                }, 150 + (index * 80));
+
+
+                if (index === 4 && value === 0) {
+
+                    status.textContent = "Locked";
+
+                } else if (value >= 100) {
+
+                    status.textContent = "Completed";
+
+                } else if (value > 0) {
+
+                    status.textContent = "In progress";
+
+                } else {
+
+                    status.textContent = "Not started";
+
+                }
+
+            });
+        }
+
+
+        function showActivities(activities) {
+
+            const box =
+                document.getElementById("activityBox");
+
+            if (!activities || activities.length === 0) {
+
+                box.innerHTML = `
+                    <div class="loading">
+                        No recent activity yet.
+                    </div>
+                `;
+
+                return;
+            }
+
+            box.innerHTML = "";
+
+            activities.forEach(activity => {
+
+                const item =
+                    document.createElement("div");
+
+                item.className = "activity";
+
+                item.innerHTML = `
+                    <div class="activity-dot"></div>
+
+                    <div>
+                        <h4>
+                            ${escapeHTML(
+                                activity.module || "Activity"
+                            )}
+                        </h4>
+
+                        <p>
+                            Progress:
+                            ${escapeHTML(
+                                String(activity.progress || 0)
+                            )}%
+                            ${activity.status
+                                ? " • " + escapeHTML(activity.status)
+                                : ""}
+                        </p>
+                    </div>
+                `;
+
+                box.appendChild(item);
+
+            });
+        }
+
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+
+        async function loadProgress() {
+
+            const user =
+                getLoggedInUser();
+
+            if (!user || !user.id) {
+
+                console.log(
+                    "No logged-in user found."
+                );
+
+                document.getElementById(
+                    "activityBox"
+                ).innerHTML = `
+                    <div class="loading">
+                        Please login first to view your progress.
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            try {
+
+                const response = await fetch(
+                    `http://127.0.0.1:5000/api/progress?user_id=${encodeURIComponent(user.id)}`,
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok || data.success === false) {
+
+                    throw new Error(
+                        data.error ||
+                        "Progress API unavailable"
+                    );
+                }
+
+
+                updateOverallRing(
+                    data.overall_progress || 0
+                );
+
+
+                document.getElementById(
+                    "completedCount"
+                ).textContent =
+                    data.completed_modules || 0;
+
+
+                document.getElementById(
+                    "activeCount"
+                ).textContent =
+                    data.active_modules || 0;
+
+
+                document.getElementById(
+                    "securityScore"
+                ).textContent =
+                    data.security_score || 0;
+
+
+                updateModuleCards(
+                    data.modules || {}
+                );
+
+
+                showActivities(
+                    data.activities || []
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Progress error:",
+                    error
+                );
+
+                document.getElementById(
+                    "activityBox"
+                ).innerHTML = `
+                    <div class="loading">
+                        Unable to load progress.<br>
+                        <small>
+                            Make sure the Cyber Master backend is running.
+                        </small>
+                    </div>
+                `;
+            }
+        }
+
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            loadProgress
+        );
+
+    </script>
+
+</body>
+</html>
