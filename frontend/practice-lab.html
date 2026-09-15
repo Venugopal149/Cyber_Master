@@ -3,340 +3,701 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practice Lab | Cyber Master</title>
+
+    <title>Cyber Master - Practice Lab</title>
 
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             background:
-                radial-gradient(circle at top left, rgba(0, 220, 255, 0.12), transparent 30%),
-                radial-gradient(circle at bottom right, rgba(170, 0, 255, 0.12), transparent 30%),
-                #05070d;
-            color: #ffffff;
+                radial-gradient(circle at 20% 10%, rgba(0, 225, 255, 0.10), transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(170, 0, 255, 0.12), transparent 30%),
+                linear-gradient(135deg, #05060c, #090b18 50%, #05050b);
+            color: #eafaff;
             min-height: 100vh;
         }
 
-        /* NAVBAR */
+        /* =========================
+           HEADER
+        ========================= */
 
-        .navbar {
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
             height: 70px;
+
             display: flex;
             align-items: center;
             justify-content: space-between;
+
             padding: 0 35px;
-            background: rgba(5, 8, 18, 0.95);
+
+            background: rgba(5, 7, 15, 0.94);
             border-bottom: 1px solid rgba(0, 220, 255, 0.25);
+            backdrop-filter: blur(12px);
         }
 
         .logo {
-            font-size: 21px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
             font-weight: bold;
-            color: #00eaff;
             letter-spacing: 1px;
+            color: #00eaff;
         }
 
         .logo span {
-            color: #b700ff;
-            margin-right: 8px;
+            color: #b66cff;
         }
 
-        .back-btn {
-            color: #ffffff;
-            text-decoration: none;
-            padding: 10px 18px;
-            border: 1px solid #00eaff;
-            border-radius: 8px;
-            transition: 0.2s;
+        .status {
+            color: #65ff9b;
+            font-size: 13px;
+            letter-spacing: 1px;
         }
 
-        .back-btn:hover {
-            background: #00eaff;
-            color: #000;
+        /* =========================
+           MAIN
+        ========================= */
+
+        .container {
+            width: min(1200px, 94%);
+            margin: 30px auto 70px;
         }
 
-        /* HEADER */
+        .hero {
+            padding: 35px;
+            border-radius: 22px;
 
-        .header {
-            text-align: center;
-            padding: 45px 20px 25px;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0, 220, 255, 0.10),
+                    rgba(160, 70, 255, 0.10)
+                );
+
+            border: 1px solid rgba(0, 220, 255, 0.25);
+
+            box-shadow:
+                0 0 35px rgba(0, 200, 255, 0.08);
+
+            margin-bottom: 25px;
         }
 
-        .header h1 {
-            font-size: 38px;
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
             color: #00eaff;
-            margin-bottom: 12px;
         }
 
-        .header p {
-            color: #aeb8c9;
-            max-width: 700px;
-            margin: auto;
-            line-height: 1.6;
+        .hero p {
+            color: #aebbc9;
+            line-height: 1.7;
+            max-width: 850px;
         }
 
-        .lab-label {
-            display: inline-block;
-            margin-bottom: 15px;
-            padding: 7px 15px;
-            border: 1px solid #00eaff;
-            border-radius: 20px;
+        /* =========================
+           LAB SELECTOR
+        ========================= */
+
+        .lab-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .lab-card {
+            padding: 20px;
+            border-radius: 16px;
+            cursor: pointer;
+
+            background: rgba(13, 17, 31, 0.9);
+            border: 1px solid rgba(255,255,255,0.08);
+
+            transition: 0.25s;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-3px);
+            border-color: #00eaff;
+        }
+
+        .lab-card.active {
+            border-color: #00eaff;
+            box-shadow: 0 0 20px rgba(0, 234, 255, 0.15);
+        }
+
+        .lab-number {
             color: #00eaff;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .lab-card h3 {
+            margin-bottom: 7px;
+        }
+
+        .lab-card p {
+            color: #8998a8;
             font-size: 13px;
         }
 
-        /* PROGRESS */
+        /* =========================
+           PROGRESS
+        ========================= */
 
         .progress-area {
-            width: min(900px, 90%);
-            margin: 20px auto 35px;
-            padding: 20px;
-            background: rgba(12, 18, 32, 0.9);
-            border: 1px solid rgba(0, 234, 255, 0.2);
-            border-radius: 14px;
+            background: rgba(10, 13, 24, 0.9);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 25px;
         }
 
         .progress-top {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
-            color: #cbd5e1;
+            font-size: 14px;
         }
 
         .progress-bar {
-            height: 10px;
-            background: #151b29;
-            border-radius: 10px;
+            height: 9px;
+            background: #161b28;
+            border-radius: 20px;
             overflow: hidden;
         }
 
         .progress-fill {
-            width: 0%;
+            width: 14%;
             height: 100%;
-            background: linear-gradient(90deg, #00eaff, #9b00ff);
-            transition: width 0.3s;
+            background: linear-gradient(90deg, #00eaff, #a855f7);
+            transition: 0.4s;
         }
 
-        /* LAB GRID */
+        /* =========================
+           STEP NAVIGATION
+        ========================= */
 
-        .labs {
-            width: min(1100px, 92%);
-            margin: auto;
+        .steps {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .step {
+            padding: 9px 13px;
+            border-radius: 20px;
+            background: #111522;
+            border: 1px solid #252c3c;
+            color: #758396;
+            font-size: 12px;
+        }
+
+        .step.active {
+            color: #00eaff;
+            border-color: #00eaff;
+        }
+
+        .step.completed {
+            color: #65ff9b;
+            border-color: #65ff9b;
+        }
+
+        /* =========================
+           CONTENT CARD
+        ========================= */
+
+        .section {
+            display: none;
+
+            background: rgba(10, 13, 24, 0.94);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 28px;
+
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            color: #00eaff;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #8998a8;
+            margin-bottom: 22px;
+        }
+
+        /* =========================
+           VISUAL
+        ========================= */
+
+        .visual {
+            width: 100%;
+            max-height: 330px;
+            object-fit: contain;
+
+            display: block;
+            margin: 20px auto;
+
+            border-radius: 15px;
+            background: #070a12;
+            border: 1px solid rgba(0,234,255,0.12);
+        }
+
+        .visual-placeholder {
+            min-height: 180px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            border-radius: 15px;
+            border: 1px dashed #334154;
+            color: #68788b;
+            margin: 20px 0;
+        }
+
+        /* =========================
+           INFO BOX
+        ========================= */
+
+        .info-box {
+            padding: 18px;
+            margin: 18px 0;
+
+            background: rgba(0, 234, 255, 0.04);
+            border-left: 3px solid #00eaff;
+
+            border-radius: 8px;
+
+            color: #b8c6d4;
+            line-height: 1.7;
+        }
+
+        .warning-box {
+            border-left-color: #ffbd4a;
+            background: rgba(255, 189, 74, 0.05);
+        }
+
+        /* =========================
+           NETWORK MAP
+        ========================= */
+
+        .network-map {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-            padding-bottom: 50px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
         }
 
-        .lab-card {
-            background: rgba(10, 15, 27, 0.96);
-            border: 1px solid rgba(0, 234, 255, 0.2);
-            border-radius: 16px;
-            padding: 25px;
+        .network-node {
+            padding: 20px;
+            text-align: center;
+
+            background: #0d1220;
+            border: 1px solid #283348;
+            border-radius: 14px;
+
             transition: 0.2s;
         }
 
-        .lab-card:hover {
+        .network-node:hover {
             border-color: #00eaff;
+            transform: translateY(-2px);
         }
 
-        .lab-number {
+        .node-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .node-ip {
             color: #00eaff;
-            font-size: 13px;
-            margin-bottom: 10px;
+            font-family: monospace;
+            margin-top: 7px;
         }
 
-        .lab-card h2 {
-            margin-bottom: 10px;
-        }
+        /* =========================
+           TERMINAL
+        ========================= */
 
-        .lab-card p {
-            color: #9ba8bb;
-            line-height: 1.5;
-            margin-bottom: 18px;
-        }
-
-        .difficulty {
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 6px;
-            background: rgba(150, 0, 255, 0.15);
-            color: #d58cff;
-            font-size: 12px;
-            margin-bottom: 18px;
-        }
-
-        .start-btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: linear-gradient(90deg, #00bcd4, #8e24aa);
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .start-btn:hover {
-            opacity: 0.85;
-        }
-
-        .completed {
-            border-color: #00ff9d;
-        }
-
-        .completed .start-btn {
-            background: #087f5b;
-        }
-
-        /* MODAL */
-
-        .modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.82);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 10;
-        }
-
-        .modal-box {
-            width: min(700px, 95%);
-            max-height: 90vh;
-            overflow-y: auto;
-            background: #090d17;
-            border: 1px solid #00eaff;
-            border-radius: 16px;
-            padding: 30px;
-        }
-
-        .modal-box h2 {
-            color: #00eaff;
-            margin-bottom: 10px;
-        }
-
-        .scenario {
-            background: #050810;
-            border-left: 3px solid #00eaff;
-            padding: 18px;
+        .terminal {
+            background: #030509;
+            border: 1px solid #202a38;
+            border-radius: 14px;
+            overflow: hidden;
             margin: 20px 0;
-            line-height: 1.6;
-            color: #cbd5e1;
         }
 
-        .evidence {
-            background: #02040a;
-            border: 1px solid #222c3d;
-            padding: 18px;
-            border-radius: 8px;
-            margin: 15px 0;
+        .terminal-header {
+            padding: 10px 15px;
+            background: #0d111a;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            min-height: 210px;
+
+            color: #65ff9b;
             font-family: Consolas, monospace;
-            color: #8fffd1;
+            font-size: 14px;
+            line-height: 1.7;
+
             white-space: pre-wrap;
         }
 
-        .task {
-            color: #ffffff;
-            margin: 18px 0 10px;
-            font-weight: bold;
+        .command {
+            color: #00eaff;
         }
 
-        input {
-            width: 100%;
-            padding: 13px;
-            background: #050810;
-            border: 1px solid #344158;
-            border-radius: 8px;
-            color: white;
-            outline: none;
-            margin-bottom: 12px;
+        /* =========================
+           CHOICES
+        ========================= */
+
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
         }
 
-        input:focus {
-            border-color: #00eaff;
-        }
+        .choice {
+            padding: 15px;
 
-        .answer-btn {
-            width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            border: 1px solid #344158;
-            border-radius: 8px;
-            background: #101728;
-            color: white;
+            background: #0d1220;
+            border: 1px solid #283348;
+            color: #dbe7f0;
+
+            border-radius: 12px;
             cursor: pointer;
+
+            transition: 0.2s;
             text-align: left;
         }
 
-        .answer-btn:hover {
+        .choice:hover {
+            border-color: #00eaff;
+            background: #101a2a;
+        }
+
+        .choice.correct {
+            border-color: #65ff9b;
+            background: rgba(101,255,155,0.08);
+        }
+
+        .choice.wrong {
+            border-color: #ff5d73;
+            background: rgba(255,93,115,0.08);
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .result-table th,
+        .result-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #202838;
+        }
+
+        .result-table th {
+            color: #00eaff;
+            background: #0c111d;
+        }
+
+        .result-table td {
+            color: #b6c3d0;
+            font-family: monospace;
+        }
+
+        /* =========================
+           HINT
+        ========================= */
+
+        .hint {
+            display: none;
+            margin: 15px 0;
+            padding: 14px;
+
+            background: rgba(168, 85, 247, 0.08);
+            border-left: 3px solid #a855f7;
+
+            color: #cbb8e8;
+            border-radius: 8px;
+        }
+
+        .hint.show {
+            display: block;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+
+            cursor: pointer;
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: linear-gradient(90deg, #00cfe8, #8b5cf6);
+            color: white;
+        }
+
+        .primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 220, 255, 0.2);
+        }
+
+        .secondary {
+            background: #151b28;
+            color: #aebdcc;
+            border: 1px solid #293346;
+        }
+
+        .secondary:hover {
             border-color: #00eaff;
         }
 
         .hint-btn {
-            margin-top: 15px;
-            padding: 9px 14px;
             background: transparent;
-            color: #ffc107;
-            border: 1px solid #ffc107;
-            border-radius: 7px;
-            cursor: pointer;
+            color: #b66cff;
+            border: 1px solid #b66cff;
         }
 
-        .hint {
-            display: none;
-            margin-top: 12px;
-            color: #ffc107;
-            line-height: 1.5;
+        /* =========================
+           SCORE
+        ========================= */
+
+        .score-screen {
+            text-align: center;
+            padding: 30px 10px;
         }
 
-        .result {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 8px;
-            display: none;
-            line-height: 1.6;
+        .score-number {
+            font-size: 70px;
+            font-weight: bold;
+            color: #00eaff;
+            margin: 20px;
         }
 
-        .success {
-            background: rgba(0, 255, 157, 0.1);
-            border: 1px solid #00ff9d;
-            color: #8fffd1;
+        .score-message {
+            color: #9cabb9;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
         }
 
-        .wrong {
-            background: rgba(255, 70, 70, 0.1);
-            border: 1px solid #ff5757;
-            color: #ff9999;
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
         }
 
-        .close-btn {
-            margin-top: 20px;
-            padding: 11px 20px;
-            background: #151d2e;
-            border: 1px solid #555f73;
-            color: white;
-            border-radius: 8px;
-            cursor: pointer;
+        .stat {
+            padding: 18px;
+            background: #0d1220;
+            border: 1px solid #273146;
+            border-radius: 13px;
         }
 
-        @media (max-width: 750px) {
-            .labs {
+        .stat strong {
+            display: block;
+            font-size: 24px;
+            color: #00eaff;
+            margin-bottom: 5px;
+        }
+
+        .stat span {
+            color: #78879a;
+            font-size: 12px;
+        }
+/* =========================
+   TOPOLOGY LEARNING
+========================= */
+
+.topology-learning {
+    margin: 25px 0;
+}
+
+.topology-heading {
+    color: #00eaff;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.topology-intro {
+    color: #9aaabd;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.topology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.topology-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0, 234, 255, 0.05),
+            rgba(168, 85, 247, 0.05)
+        );
+
+    border: 1px solid rgba(0, 234, 255, 0.15);
+    border-radius: 16px;
+    padding: 16px;
+
+    transition: 0.25s;
+}
+
+.topology-card:hover {
+    transform: translateY(-4px);
+    border-color: #00eaff;
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.12);
+}
+
+.topology-gif {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+
+    display: block;
+    margin-bottom: 14px;
+
+    border-radius: 12px;
+    background: #050811;
+
+    border: 1px solid rgba(0, 234, 255, 0.12);
+}
+
+.topology-card h3 {
+    color: #eafaff;
+    margin-bottom: 8px;
+}
+
+.topology-card p {
+    color: #8998a8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+
+    .topology-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topology-gif {
+        height: 210px;
+    }
+}
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .lab-selector {
                 grid-template-columns: 1fr;
             }
 
-            .header h1 {
-                font-size: 30px;
+            .network-map {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .navbar {
-                padding: 0 18px;
+            .choices {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                padding: 0 15px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .network-map {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 27px;
             }
         }
     </style>
@@ -344,711 +705,1578 @@
 
 <body>
 
-    <!-- NAVBAR -->
+<header>
 
-    <nav class="navbar">
-        <div class="logo">
-            <span>◈</span> CYBER MASTER
-        </div>
+    <div class="logo">
+        ◈ CYBER <span>MASTER</span>
+    </div>
 
-        <a href="dashboard.html" class="back-btn">
-            ← Dashboard
-        </a>
-    </nav>
+    <div class="status">
+        ● PRACTICE LAB ONLINE
+    </div>
+
+</header>
 
 
-    <!-- HEADER -->
+<main class="container">
 
-    <section class="header">
+    <!-- =========================
+         HERO
+    ========================== -->
 
-        <div class="lab-label">
-            🧪 CYBERSECURITY PRACTICE LAB
-        </div>
+    <section class="hero">
 
-        <h1>Practice. Investigate. Solve.</h1>
+        <h1>
+            Cybersecurity <span>Practice Lab</span>
+        </h1>
 
         <p>
-            A safe, fictional cyber range where you can practice
-            decoding evidence, analyzing logs, investigating threats,
-            and solving cybersecurity problems before entering
-            advanced simulations and challenges.
+            Learn cybersecurity concepts by performing guided tasks
+            inside controlled and simulated environments.
+            No real external systems are scanned.
         </p>
 
     </section>
 
 
-    <!-- PROGRESS -->
+    <!-- =========================
+         LAB SELECTOR
+    ========================== -->
 
-    <section class="progress-area">
+    <div class="lab-selector">
+
+        <div class="lab-card active">
+            <div class="lab-number">LAB 01</div>
+            <h3>Network Recon</h3>
+            <p>Hosts → Ports → Services → Nmap</p>
+        </div>
+
+        <div class="lab-card">
+            <div class="lab-number">LAB 02</div>
+            <h3>Network Layers</h3>
+            <p>OSI → TCP/IP → Packet Journey</p>
+        </div>
+
+        <div class="lab-card">
+            <div class="lab-number">LAB 03</div>
+            <h3>DNS Investigation</h3>
+            <p>DNS records → Resolution</p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PROGRESS
+    ========================== -->
+
+    <div class="progress-area">
 
         <div class="progress-top">
-            <span>Lab Progress</span>
-            <span id="progressText">0 / 8 completed</span>
+            <span>LAB 01 — Network Recon</span>
+            <span id="progressText">14%</span>
         </div>
 
         <div class="progress-bar">
             <div class="progress-fill" id="progressFill"></div>
         </div>
 
-    </section>
+    </div>
 
 
-    <!-- LABS -->
+    <!-- =========================
+         STEP NAVIGATION
+    ========================== -->
 
-    <main class="labs">
+    <div class="steps">
 
-        <!-- LAB 01 -->
-
-        <div class="lab-card" id="card1">
-
-            <div class="lab-number">LAB 01</div>
-
-            <h2>🧩 Decode the Evidence</h2>
-
-            <p>
-                A fictional security team recovered an encoded message.
-                Identify the encoding and decode the evidence.
-            </p>
-
-            <span class="difficulty">BEGINNER</span>
-
-            <button class="start-btn" onclick="openLab(1)">
-                START LAB
-            </button>
-
+        <div class="step active" id="stepIndicator1">
+            01 Mission
         </div>
 
-
-        <!-- LAB 02 -->
-
-        <div class="lab-card" id="card2">
-
-            <div class="lab-number">LAB 02</div>
-
-            <h2>🖥️ Login Investigation</h2>
-
-            <p>
-                Analyze simulated login records and identify
-                suspicious authentication activity.
-            </p>
-
-            <span class="difficulty">BEGINNER</span>
-
-            <button class="start-btn" onclick="openLab(2)">
-                START LAB
-            </button>
-
+        <div class="step" id="stepIndicator2">
+            02 Network
         </div>
 
-
-        <!-- LAB 03 -->
-
-        <div class="lab-card" id="card3">
-
-            <div class="lab-number">LAB 03</div>
-
-            <h2>📋 Find the Hidden Clue</h2>
-
-            <p>
-                Investigate fictional system logs and find the
-                important security event hidden among normal activity.
-            </p>
-
-            <span class="difficulty">BEGINNER</span>
-
-            <button class="start-btn" onclick="openLab(3)">
-                START LAB
-            </button>
-
+        <div class="step" id="stepIndicator3">
+            03 Nmap
         </div>
 
-
-        <!-- LAB 04 -->
-
-        <div class="lab-card" id="card4">
-
-            <div class="lab-number">LAB 04</div>
-
-            <h2>📨 Phishing Investigation</h2>
-
-            <p>
-                Examine a simulated suspicious message and identify
-                the clues that indicate a phishing attempt.
-            </p>
-
-            <span class="difficulty">INTERMEDIATE</span>
-
-            <button class="start-btn" onclick="openLab(4)">
-                START LAB
-            </button>
-
+        <div class="step" id="stepIndicator4">
+            04 Layers
         </div>
 
-
-        <!-- LAB 05 -->
-
-        <div class="lab-card" id="card5">
-
-            <div class="lab-number">LAB 05</div>
-
-            <h2>🔐 Hash Investigation</h2>
-
-            <p>
-                Compare fictional SHA-256 hashes to determine whether
-                two simulated files appear unchanged or different.
-            </p>
-
-            <span class="difficulty">INTERMEDIATE</span>
-
-            <button class="start-btn" onclick="openLab(5)">
-                START LAB
-            </button>
-
+        <div class="step" id="stepIndicator5">
+            05 DNS
         </div>
 
-
-        <!-- LAB 06 -->
-
-        <div class="lab-card" id="card6">
-
-            <div class="lab-number">LAB 06</div>
-
-            <h2>🌐 Web Security Practice</h2>
-
-            <p>
-                Investigate a fictional training website and identify
-                the security issue using the clues provided.
-            </p>
-
-            <span class="difficulty">INTERMEDIATE</span>
-
-            <button class="start-btn" onclick="openLab(6)">
-                START LAB
-            </button>
-
+        <div class="step" id="stepIndicator6">
+            06 Evidence
         </div>
 
-
-        <!-- LAB 07 -->
-
-        <div class="lab-card" id="card7">
-
-            <div class="lab-number">LAB 07</div>
-
-            <h2>🚨 Incident Response</h2>
-
-            <p>
-                Work through a simulated security incident and select
-                the correct defensive response.
-            </p>
-
-            <span class="difficulty">ADVANCED</span>
-
-            <button class="start-btn" onclick="openLab(7)">
-                START LAB
-            </button>
-
+        <div class="step" id="stepIndicator7">
+            07 Decision
         </div>
 
-
-        <!-- LAB 08 -->
-
-        <div class="lab-card" id="card8">
-
-            <div class="lab-number">LAB 08</div>
-
-            <h2>🏁 Mini Cyber CTF</h2>
-
-            <p>
-                Combine clues from a fictional investigation and
-                discover the hidden training flag.
-            </p>
-
-            <span class="difficulty">ADVANCED</span>
-
-            <button class="start-btn" onclick="openLab(8)">
-                START LAB
-            </button>
-
-        </div>
-
-    </main>
-
-
-    <!-- MODAL -->
-
-    <div class="modal" id="labModal">
-
-        <div class="modal-box">
-
-            <h2 id="modalTitle"></h2>
-
-            <div class="scenario" id="scenario"></div>
-
-            <div class="evidence" id="evidence"></div>
-
-            <div class="task" id="task"></div>
-
-            <div id="answerArea"></div>
-
-            <button class="hint-btn" onclick="showHint()">
-                💡 SHOW HINT
-            </button>
-
-            <div class="hint" id="hint"></div>
-
-            <div class="result" id="result"></div>
-
-            <button class="close-btn" onclick="closeLab()">
-                CLOSE LAB
-            </button>
-
+        <div class="step" id="stepIndicator8">
+            08 Result
         </div>
 
     </div>
 
 
-    <script>
+    <!-- =====================================================
+         SECTION 1 — MISSION
+    ====================================================== -->
 
-        let currentLab = 0;
+    <section class="section active" id="section1">
 
-        const labs = {
+        <h2 class="section-title">
+            LAB 01 — Network Recon
+        </h2>
 
-            1: {
-                title: "LAB 01 — Decode the Evidence",
+        <p class="section-subtitle">
+            Learn how a security analyst investigates a controlled network.
+        </p>
 
-                scenario:
-                    "The Cyber Master SOC received a fictional message from a training system. The message is encoded. Your task is to identify the encoding and recover the original training message.",
+        <div class="info-box">
 
-                evidence:
-                    "Encoded evidence:\n\nQ1lCRVIgTUFTVEVSIFRFU1Q=", 
+            <strong>SCENARIO</strong><br><br>
 
-                task:
-                    "What is the decoded message?",
+            A company has provided a simulated internal network.
+            Your job is to identify the available systems and services,
+            understand the network protocols, investigate DNS information,
+            and identify a potentially risky configuration.
 
-                type: "input",
+        </div>
 
-                answer: "CYBER MASTER TEST",
+<div class="topology-learning">
 
-                hint:
-                    "The evidence uses Base64 encoding. Base64 is an encoding format, not encryption."
-            },
+    <h3 class="topology-heading">Network Topologies</h3>
 
+    <p class="topology-intro">
+        A network topology describes how computers and network devices
+        are connected and how data can travel between them.
+    </p>
 
-            2: {
-                title: "LAB 02 — Login Investigation",
+    <div class="topology-grid">
 
-                scenario:
-                    "A fictional training server reports several login attempts. Most activity is normal, but one pattern requires investigation.",
+        <div class="topology-card">
+            <img src="assets/images/star-topology.gif"
+                 alt="Animated Star Topology"
+                 class="topology-gif">
 
-                evidence:
-                    "08:41  student01  SUCCESS\n08:45  student02  SUCCESS\n08:48  student03  FAILED\n08:49  student03  FAILED\n08:50  student03  FAILED\n08:51  student03  FAILED",
+            <h3>⭐ Star Topology</h3>
 
-                task:
-                    "Which account shows suspicious repeated failed login activity?",
+            <p>
+                All devices connect to a central switch or hub.
+                Data normally passes through the central device.
+            </p>
+        </div>
 
-                type: "choices",
+        <div class="topology-card">
+            <img src="assets/images/mesh-topology.gif"
+                 alt="Animated Mesh Topology"
+                 class="topology-gif">
 
-                options: [
-                    "student01",
-                    "student02",
-                    "student03",
-                    "All accounts"
-                ],
+            <h3>🔷 Mesh Topology</h3>
 
-                answer: "student03",
+            <p>
+                Devices have multiple connections, providing
+                alternative paths for data.
+            </p>
+        </div>
 
-                hint:
-                    "Look for the account with multiple failed attempts in a short period."
-            },
+        <div class="topology-card">
+            <img src="assets/images/bus-topology.gif"
+                 alt="Animated Bus Topology"
+                 class="topology-gif">
 
+            <h3>🚌 Bus Topology</h3>
 
-            3: {
-                title: "LAB 03 — Find the Hidden Clue",
+            <p>
+                Devices share a common communication backbone.
+            </p>
+        </div>
 
-                scenario:
-                    "You are reviewing fictional server logs. Most entries are routine system activity. Find the entry that should receive security attention.",
+        <div class="topology-card">
+            <img src="assets/images/ring-topology.gif"
+                 alt="Animated Ring Topology"
+                 class="topology-gif">
 
-                evidence:
-                    "[09:10] Backup completed\n[09:12] User login successful\n[09:14] Database check completed\n[09:16] Security alert: repeated authentication failures\n[09:18] System health check completed",
+            <h3>🔄 Ring Topology</h3>
 
-                task:
-                    "Which event is the important security clue?",
+            <p>
+                Devices are connected in a circular arrangement
+                and data travels around the ring.
+            </p>
+        </div>
 
-                type: "choices",
+        <div class="topology-card">
+            <img src="assets/images/tree-topology.gif"
+                 alt="Animated Tree Topology"
+                 class="topology-gif">
 
-                options: [
-                    "Backup completed",
-                    "User login successful",
-                    "Database check completed",
-                    "Repeated authentication failures"
-                ],
+            <h3>🌳 Tree Topology</h3>
 
-                answer: "Repeated authentication failures",
+            <p>
+                Devices are arranged in hierarchical branches
+                connected to higher-level network devices.
+            </p>
+        </div>
 
-                hint:
-                    "Security analysts pay attention to unusual authentication patterns."
-            },
+    </div>
 
+</div>
 
-            4: {
-                title: "LAB 04 — Phishing Investigation",
 
-                scenario:
-                    "You received a fictional email asking a user to urgently verify an account. Inspect the clues before deciding whether it should be trusted.",
+        <div class="warning-box info-box">
 
-                evidence:
-                    "From: security-alert@cybermaster-training.example\nSubject: URGENT — Verify your account now\nMessage: Your account requires immediate verification.\nLink text: Verify Account\nTraining clue: The message creates urgency and asks for account verification.",
+            ⚠️ <strong>Controlled Environment</strong><br><br>
 
-                task:
-                    "What is the most likely classification?",
+            Everything in this lab is simulated.
+            The network addresses, hosts, services and scan results
+            are generated specifically for Cyber Master.
 
-                type: "choices",
+        </div>
 
-                options: [
-                    "Normal notification",
-                    "Phishing attempt",
-                    "Software update",
-                    "System backup"
-                ],
 
-                answer: "Phishing attempt",
+        <div class="buttons">
 
-                hint:
-                    "Urgency and unexpected account-verification requests are important warning signs."
-            },
+            <div></div>
 
+            <button class="primary" onclick="nextSection()">
+                Start Lab →
+            </button>
 
-            5: {
-                title: "LAB 05 — Hash Investigation",
+        </div>
 
-                scenario:
-                    "Two fictional copies of a training file are being checked for integrity. Compare their SHA-256 values.",
+    </section>
 
-                evidence:
-                    "File A SHA-256:\n9f86d081884c7d659a2feaa0c55ad015\n\nFile B SHA-256:\n9f86d081884c7d659a2feaa0c55ad015",
 
-                task:
-                    "What does the matching hash indicate?",
+    <!-- =====================================================
+         SECTION 2 — NETWORK
+    ====================================================== -->
 
-                type: "choices",
+    <section class="section" id="section2">
 
-                options: [
-                    "The hashes match",
-                    "The files definitely contain different data",
-                    "SHA-256 cannot be compared",
-                    "The hash is an IP address"
-                ],
+        <h2 class="section-title">
+            Step 02 — Understand the Network
+        </h2>
 
-                answer: "The hashes match",
+        <p class="section-subtitle">
+            Before scanning a network, understand the addresses you are investigating.
+        </p>
 
-                hint:
-                    "Compare the complete hash values shown for both files."
-            },
 
+        <img
+            src="assets/images/ip-subnet.png"
+            alt="IP and subnet explanation"
+            class="visual"
+            onerror="this.outerHTML='<div class=&quot;visual-placeholder&quot;>IP / SUBNET DIAGRAM<br><br>Place ip-subnet.png inside<br>frontend/assets/images/</div>'"
+        >
 
-            6: {
-                title: "LAB 06 — Web Security Practice",
 
-                scenario:
-                    "You are examining a fictional training website. The page contains a form and the training notes mention that user input is handled without proper validation.",
+        <div class="info-box">
 
-                evidence:
-                    "Training Website: CYBERMASTER-TRAINING\n\nObservation:\n• User input is accepted by the application.\n• The application does not properly validate the input.\n• The training environment is intentionally designed for security learning.",
+            <strong>LAB NETWORK</strong><br><br>
 
-                task:
-                    "Which security concept should you investigate first?",
+            Network: <b>192.168.10.0/24</b><br>
+            Simulated range: <b>192.168.10.1 — 192.168.10.254</b>
 
-                type: "choices",
+        </div>
 
-                options: [
-                    "Input validation",
-                    "Monitor brightness",
-                    "Keyboard layout",
-                    "Screen resolution"
-                ],
 
-                answer: "Input validation",
+        <h3>Available simulated systems</h3>
 
-                hint:
-                    "The clue specifically mentions how user input is handled."
-            },
 
+        <div class="network-map">
 
-            7: {
-                title: "LAB 07 — Incident Response",
+            <div class="network-node">
 
-                scenario:
-                    "A fictional SOC receives a high-priority alert showing suspicious activity. You must choose the first appropriate defensive action.",
+                <div class="node-icon">🖥️</div>
 
-                evidence:
-                    "ALERT: HIGH\nEvent: Suspicious network activity\nStatus: Investigation required\nSystem: TRAINING-SERVER-01\nNo confirmed damage reported.",
+                <strong>Web Server</strong>
 
-                task:
-                    "What should the analyst do first?",
+                <div class="node-ip">
+                    192.168.10.20
+                </div>
 
-                type: "choices",
+            </div>
 
-                options: [
-                    "Investigate the evidence",
-                    "Ignore the alert",
-                    "Delete all system files",
-                    "Share private user information publicly"
-                ],
 
-                answer: "Investigate the evidence",
+            <div class="network-node">
 
-                hint:
-                    "An alert should be investigated before taking unnecessary actions."
-            },
+                <div class="node-icon">🗄️</div>
 
+                <strong>DNS Server</strong>
 
-            8: {
-                title: "LAB 08 — Mini Cyber CTF",
+                <div class="node-ip">
+                    192.168.10.53
+                </div>
 
-                scenario:
-                    "Welcome to the final fictional training lab. You found several clues during an investigation. Combine them to identify the training flag.",
+            </div>
 
-                evidence:
-                    "CLUE 1: CYBER\nCLUE 2: MASTER\nCLUE 3: 2026\n\nTraining flag format:\nCM{WORD-WORD-YEAR}",
 
-                task:
-                    "Enter the fictional training flag.",
+            <div class="network-node">
 
-                type: "input",
+                <div class="node-icon">💻</div>
 
-                answer: "CM{CYBER-MASTER-2026}",
+                <strong>Workstation</strong>
 
-                hint:
-                    "Combine the three clues using the flag format shown."
-            }
+                <div class="node-ip">
+                    192.168.10.101
+                </div>
 
-        };
+            </div>
 
 
-        function openLab(id) {
+            <div class="network-node">
 
-            currentLab = id;
+                <div class="node-icon">🌐</div>
 
-            const lab = labs[id];
+                <strong>Gateway</strong>
 
-            document.getElementById("modalTitle").textContent = lab.title;
+                <div class="node-ip">
+                    192.168.10.1
+                </div>
 
-            document.getElementById("scenario").textContent = lab.scenario;
+            </div>
 
-            document.getElementById("evidence").textContent = lab.evidence;
+        </div>
 
-            document.getElementById("task").textContent = lab.task;
 
-            document.getElementById("hint").style.display = "none";
+        <div class="info-box">
 
-            document.getElementById("hint").textContent = lab.hint;
+            <strong>YOUR TASK</strong><br><br>
 
-            document.getElementById("result").style.display = "none";
+            Based on the simulated network information,
+            identify the network address and the likely DNS server.
 
-            const answerArea = document.getElementById("answerArea");
+        </div>
 
-            answerArea.innerHTML = "";
 
-            if (lab.type === "input") {
+        <div class="choices">
 
-                answerArea.innerHTML = `
-                    <input
-                        type="text"
-                        id="userAnswer"
-                        placeholder="Enter your answer..."
-                    >
+            <button class="choice" onclick="answer(this, false)">
+                Network: 10.0.0.0/8<br>
+                DNS: 10.0.0.53
+            </button>
 
-                    <button
-                        class="start-btn"
-                        onclick="checkInput()"
-                    >
-                        SUBMIT ANSWER
-                    </button>
-                `;
+            <button class="choice" onclick="answer(this, true)">
+                Network: 192.168.10.0/24<br>
+                DNS: 192.168.10.53
+            </button>
 
-            }
+            <button class="choice" onclick="answer(this, false)">
+                Network: 172.16.0.0/16<br>
+                DNS: 172.16.0.53
+            </button>
 
-            if (lab.type === "choices") {
+            <button class="choice" onclick="answer(this, false)">
+                Network: 192.168.1.0/24<br>
+                DNS: 192.168.1.53
+            </button>
 
-                lab.options.forEach(option => {
+        </div>
 
-                    const button = document.createElement("button");
 
-                    button.className = "answer-btn";
+        <div id="answerMessage2"></div>
 
-                    button.textContent = option;
 
-                    button.onclick = function () {
-                        checkChoice(option);
-                    };
+        <div class="buttons">
 
-                    answerArea.appendChild(button);
+            <button class="secondary" onclick="previousSection()">
+                ← Back
+            </button>
 
-                });
+            <button class="primary" id="next2" onclick="nextSection()" disabled>
+                Continue →
+            </button>
 
-            }
+        </div>
 
-            document.getElementById("labModal").style.display = "flex";
-        }
+    </section>
 
 
-        function checkInput() {
+    <!-- =====================================================
+         SECTION 3 — NMAP
+    ====================================================== -->
 
-            const input =
-                document.getElementById("userAnswer").value.trim();
+    <section class="section" id="section3">
 
-            const lab = labs[currentLab];
+        <h2 class="section-title">
+            Step 03 — Simulated Nmap Investigation
+        </h2>
 
-            if (
-                input.toLowerCase() ===
-                lab.answer.toLowerCase()
-            ) {
+        <p class="section-subtitle">
+            Learn how Nmap results can help identify services running on a host.
+        </p>
 
-                completeLab();
 
-                showResult(
-                    true,
-                    "Correct! You successfully completed this lab."
-                );
+        <img
+            src="assets/images/nmap-scan.gif"
+            alt="Simulated Nmap scan"
+            class="visual"
+            onerror="this.outerHTML='<div class=&quot;visual-placeholder&quot;>NMAP SCAN GIF<br><br>Place nmap-scan.gif inside<br>frontend/assets/images/</div>'"
+        >
 
-            } else {
 
-                showResult(
-                    false,
-                    "Not quite. Review the evidence and try again."
-                );
+        <div class="info-box">
 
-            }
+            In a real security assessment, Nmap can be used to discover
+            hosts, ports and services. Here Cyber Master uses a
+            <strong>pre-built simulated result</strong>.
 
-        }
+        </div>
 
 
-        function checkChoice(option) {
+        <div class="terminal">
 
-            const lab = labs[currentLab];
+            <div class="terminal-header">
+                cyber-master-lab — simulated terminal
+            </div>
 
-            if (option === lab.answer) {
+            <div class="terminal-body" id="terminalOutput">
 
-                completeLab();
+                <span class="command">$ nmap 192.168.10.20</span>
 
-                showResult(
-                    true,
-                    "Correct! You identified the right answer."
-                );
+                <br><br>
 
-            } else {
+                Starting Nmap simulated scan...
 
-                showResult(
-                    false,
-                    "Incorrect. Review the evidence and try again."
-                );
+            </div>
 
-            }
+        </div>
 
-        }
 
+        <button class="primary" onclick="runScan()">
+            ▶ Run Simulated Scan
+        </button>
 
-        function showResult(correct, message) {
 
-            const result =
-                document.getElementById("result");
+        <div id="nmapResults" style="display:none;">
 
-            result.style.display = "block";
+            <table class="result-table">
 
-            result.className =
-                correct
-                    ? "result success"
-                    : "result wrong";
+                <thead>
 
-            result.innerHTML =
-                correct
-                    ? "✓ " + message
-                    : "✗ " + message;
+                    <tr>
+                        <th>PORT</th>
+                        <th>STATE</th>
+                        <th>SERVICE</th>
+                    </tr>
 
-        }
+                </thead>
 
+                <tbody>
 
-        function showHint() {
+                    <tr>
+                        <td>22/tcp</td>
+                        <td>open</td>
+                        <td>ssh</td>
+                    </tr>
 
-            document.getElementById("hint").style.display =
-                "block";
+                    <tr>
+                        <td>53/tcp</td>
+                        <td>closed</td>
+                        <td>domain</td>
+                    </tr>
 
-        }
+                    <tr>
+                        <td>80/tcp</td>
+                        <td>open</td>
+                        <td>http</td>
+                    </tr>
 
+                    <tr>
+                        <td>443/tcp</td>
+                        <td>open</td>
+                        <td>https</td>
+                    </tr>
 
-        function completeLab() {
+                </tbody>
 
-            localStorage.setItem(
-                "practiceLab" + currentLab + "Completed",
-                "true"
-            );
+            </table>
 
-            updateProgress();
 
-        }
+            <div class="info-box">
 
+                <strong>ANALYST QUESTION</strong><br><br>
 
-        function updateProgress() {
+                Which port indicates that the simulated system
+                is providing a web service?
 
-            let completed = 0;
+            </div>
 
-            for (let i = 1; i <= 8; i++) {
 
-                if (
-                    localStorage.getItem(
-                        "practiceLab" + i + "Completed"
-                    ) === "true"
-                ) {
+            <div class="choices">
 
-                    completed++;
+                <button class="choice" onclick="answerNmap(this, false)">
+                    22/tcp
+                </button>
 
-                    const card =
-                        document.getElementById("card" + i);
+                <button class="choice" onclick="answerNmap(this, false)">
+                    53/tcp
+                </button>
 
-                    card.classList.add("completed");
+                <button class="choice" onclick="answerNmap(this, true)">
+                    80/tcp
+                </button>
 
-                    const button =
-                        card.querySelector(".start-btn");
+                <button class="choice" onclick="answerNmap(this, false)">
+                    21/tcp
+                </button>
 
-                    button.textContent = "✓ LAB COMPLETED";
+            </div>
 
-                }
+            <div id="nmapMessage"></div>
 
-            }
+        </div>
 
-            document.getElementById("progressText").textContent =
-                completed + " / 8 completed";
 
-            document.getElementById("progressFill").style.width =
-                ((completed / 8) * 100) + "%";
+        <div class="buttons">
 
-        }
+            <button class="secondary" onclick="previousSection()">
+                ← Back
+            </button>
 
+            <button class="primary" id="next3" onclick="nextSection()" disabled>
+                Continue →
+            </button>
 
-        function closeLab() {
+        </div>
 
-            document.getElementById("labModal").style.display =
-                "none";
+    </section>
 
-        }
 
+    <!-- =====================================================
+         SECTION 4 — NETWORK LAYERS
+    ====================================================== -->
 
-        document.getElementById("labModal").addEventListener(
-            "click",
-            function(event) {
+    <section class="section" id="section4">
 
-                if (event.target === this) {
-                    closeLab();
-                }
+        <h2 class="section-title">
+            Step 04 — Network Layers
+        </h2>
 
-            }
-        );
+        <p class="section-subtitle">
+            Understand how different protocols participate in network communication.
+        </p>
+
+
+        <img
+            src="assets/images/osi-model.png"
+            alt="OSI model"
+            class="visual"
+            onerror="this.outerHTML='<div class=&quot;visual-placeholder&quot;>OSI / TCP-IP DIAGRAM<br><br>Place osi-model.png inside<br>frontend/assets/images/</div>'"
+        >
+
+
+        <img
+            src="assets/images/packet-flow.gif"
+            alt="Packet flow"
+            class="visual"
+            onerror="this.outerHTML='<div class=&quot;visual-placeholder&quot;>PACKET FLOW GIF<br><br>Place packet-flow.gif inside<br>frontend/assets/images/</div>'"
+        >
+
+
+        <div class="info-box">
+
+            A user opens a website.
+
+            <br><br>
+
+            A simplified packet journey is:
+
+            <br><br>
+
+            <strong>
+                Application → Transport → Internet → Network Access
+            </strong>
+
+            <br><br>
+
+            Examples include:
+
+            HTTP → TCP → IP → Ethernet
+
+        </div>
+
+
+        <div class="info-box">
+
+            <strong>QUESTION</strong><br><br>
+
+            Which protocol is responsible for addressing and
+            routing packets between networks?
+
+        </div>
+
+
+        <div class="choices">
+
+            <button class="choice" onclick="answerLayer(this, false)">
+                HTTP
+            </button>
+
+            <button class="choice" onclick="answerLayer(this, true)">
+                IP
+            </button>
+
+            <button class="choice" onclick="answerLayer(this, false)">
+                DNS
+            </button>
+
+            <button class="choice" onclick="answerLayer(this, false)">
+                Ethernet
+            </button>
+
+        </div>
+
+        <div id="layerMessage"></div>
+
+
+        <div class="buttons">
+
+            <button class="secondary" onclick="previousSection()">
+                ← Back
+            </button>
+
+            <button class="primary" id="next4" onclick="nextSection()" disabled>
+                Continue →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SECTION 5 — DNS
+    ====================================================== -->
+
+    <section class="section" id="section5">
+
+        <h2 class="section-title">
+            Step 05 — DNS Investigation
+        </h2>
+
+        <p class="section-subtitle">
+            Investigate a simulated domain and understand DNS records.
+        </p>
+
+
+        <img
+            src="assets/images/dns-resolution.gif"
+            alt="DNS resolution"
+            class="visual"
+            onerror="this.outerHTML='<div class=&quot;visual-placeholder&quot;>DNS RESOLUTION GIF<br><br>Place dns-resolution.gif inside<br>frontend/assets/images/</div>'"
+        >
+
+
+        <div class="info-box">
+
+            <strong>SIMULATED DOMAIN</strong><br><br>
+
+            <span style="font-family:monospace;color:#00eaff;">
+                portal.cybermaster.test
+            </span>
+
+        </div>
+
+
+        <table class="result-table">
+
+            <thead>
+
+                <tr>
+                    <th>TYPE</th>
+                    <th>VALUE</th>
+                    <th>MEANING</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>A</td>
+                    <td>192.168.10.20</td>
+                    <td>IPv4 address</td>
+                </tr>
+
+                <tr>
+                    <td>AAAA</td>
+                    <td>2001:db8::20</td>
+                    <td>IPv6 address</td>
+                </tr>
+
+                <tr>
+                    <td>CNAME</td>
+                    <td>web.cybermaster.test</td>
+                    <td>Alias</td>
+                </tr>
+
+                <tr>
+                    <td>MX</td>
+                    <td>mail.cybermaster.test</td>
+                    <td>Mail server</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <div class="info-box">
+
+            <strong>QUESTION</strong><br><br>
+
+            Which DNS record identifies the mail server?
+
+        </div>
+
+
+        <div class="choices">
+
+            <button class="choice" onclick="answerDNS(this, false)">
+                A
+            </button>
+
+            <button class="choice" onclick="answerDNS(this, false)">
+                AAAA
+            </button>
+
+            <button class="choice" onclick="answerDNS(this, false)">
+                CNAME
+            </button>
+
+            <button class="choice" onclick="answerDNS(this, true)">
+                MX
+            </button>
+
+        </div>
+
+
+        <div id="dnsMessage"></div>
+
+
+        <div class="buttons">
+
+            <button class="secondary" onclick="previousSection()">
+                ← Back
+            </button>
+
+            <button class="primary" id="next5" onclick="nextSection()" disabled>
+                Continue →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SECTION 6 — EVIDENCE
+    ====================================================== -->
+
+    <section class="section" id="section6">
+
+        <h2 class="section-title">
+            Step 06 — Analyze the Evidence
+        </h2>
+
+        <p class="section-subtitle">
+            Use the information collected during the investigation.
+        </p>
+
+
+        <div class="info-box">
+
+            You discovered the following:
+
+            <br><br>
+
+            <strong>Host:</strong> 192.168.10.20<br>
+            <strong>HTTP:</strong> Port 80 open<br>
+            <strong>HTTPS:</strong> Port 443 open<br>
+            <strong>SSH:</strong> Port 22 open<br>
+            <strong>DNS:</strong> 192.168.10.53
+
+        </div>
+
+
+        <div class="info-box warning-box">
+
+            ⚠️ During the investigation you notice that SSH
+            is accessible on a server that should normally only
+            provide web services.
+
+        </div>
+
+
+        <h3>What should the analyst investigate next?</h3>
+
+
+        <div class="choices">
+
+            <button class="choice" onclick="answerEvidence(this, true)">
+                Investigate why SSH is exposed and verify whether it is required.
+            </button>
+
+            <button class="choice" onclick="answerEvidence(this, false)">
+                Immediately delete the server.
+            </button>
+
+            <button class="choice" onclick="answerEvidence(this, false)">
+                Ignore it because port 80 is open.
+            </button>
+
+            <button class="choice" onclick="answerEvidence(this, false)">
+                Shut down the entire network.
+            </button>
+
+        </div>
+
+
+        <div id="evidenceMessage"></div>
+
+
+        <div class="buttons">
+
+            <button class="secondary" onclick="previousSection()">
+                ← Back
+            </button>
+
+            <button class="primary" id="next6" onclick="nextSection()" disabled>
+                Continue →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SECTION 7 — SECURITY DECISION
+    ====================================================== -->
+
+    <section class="section" id="section7">
+
+        <h2 class="section-title">
+            Step 07 — Make a Security Decision
+        </h2>
+
+        <p class="section-subtitle">
+            Think like a security analyst.
+        </p>
+
+
+        <div class="info-box">
+
+            The investigation indicates that SSH is exposed on
+            the simulated web server.
+
+            The service may be legitimate, but it should be
+            verified before taking action.
+
+        </div>
+
+
+        <h3>
+            What is the recommended defensive action?
+        </h3>
+
+
+        <div class="choices">
+
+            <button class="choice" onclick="answerDecision(this, false)">
+                Allow everything without investigation.
+            </button>
+
+            <button class="choice" onclick="answerDecision(this, true)">
+                Verify the requirement, review access controls,
+                and restrict the service if unnecessary.
+            </button>
+
+            <button class="choice" onclick="answerDecision(this, false)">
+                Delete all logs.
+            </button>
+
+            <button class="choice" onclick="answerDecision(this, false)">
+                Disable every service on the network.
+            </button>
+
+        </div>
+
+
+        <div id="decisionMessage"></div>
+
+
+        <div class="hint" id="decisionHint">
+
+            💡 <strong>Hint:</strong>
+
+            A good security decision should be based on evidence.
+            Do not immediately destroy or disable systems without
+            understanding why a service exists.
+
+        </div>
+
+
+        <button class="hint-btn" onclick="showHint('decisionHint')">
+            💡 Show Hint
+        </button>
+
+
+        <div class="buttons">
+
+            <button class="secondary" onclick="previousSection()">
+                ← Back
+            </button>
+
+            <button class="primary" id="finishButton" onclick="finishLab()" disabled>
+                Finish Lab →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SECTION 8 — RESULT
+    ====================================================== -->
+
+    <section class="section" id="section8">
+
+        <div class="score-screen">
+
+            <h2 class="section-title">
+                LAB COMPLETE
+            </h2>
+
+            <div class="score-number" id="finalScore">
+                0
+            </div>
+
+            <p class="score-message">
+
+                You completed the Cyber Master Network Recon Practice Lab.
+                You investigated a controlled network, interpreted simulated
+                Nmap results, studied network layers, investigated DNS,
+                analyzed evidence and made a defensive decision.
+
+            </p>
+
+
+            <div class="stat-grid">
+
+                <div class="stat">
+
+                    <strong id="correctCount">
+                        0
+                    </strong>
+
+                    <span>
+                        Correct Answers
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong id="hintCount">
+                        0
+                    </strong>
+
+                    <span>
+                        Hints Used
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong id="attemptCount">
+                        0
+                    </strong>
+
+                    <span>
+                        Attempts
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <strong id="timeTaken">
+                        0s
+                    </strong>
+
+                    <span>
+                        Time Taken
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <strong>Skills Practiced</strong>
+
+                <br><br>
+
+                ✓ IP and subnet understanding<br>
+                ✓ Network reconnaissance<br>
+                ✓ Nmap result interpretation<br>
+                ✓ Network layers<br>
+                ✓ DNS records<br>
+                ✓ Evidence analysis<br>
+                ✓ Defensive security decisions
+
+            </div>
+
+
+            <button class="primary" onclick="location.reload()">
+                🔄 Restart Lab
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    /* ============================================
+       LAB VARIABLES
+    ============================================ */
+
+    let currentSection = 1;
+
+    let score = 0;
+
+    let correctAnswers = 0;
+
+    let attempts = 0;
+
+    let hintsUsed = 0;
+
+    let startTime = Date.now();
+
+
+    /* ============================================
+       SECTION CONTROL
+    ============================================ */
+
+    function showSection(number) {
+
+        document
+            .querySelectorAll(".section")
+            .forEach(section => {
+                section.classList.remove("active");
+            });
+
+
+        document
+            .getElementById("section" + number)
+            .classList.add("active");
+
+
+        currentSection = number;
 
 
         updateProgress();
 
-    </script>
+        updateSteps();
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    function nextSection() {
+
+        if (currentSection < 8) {
+
+            showSection(currentSection + 1);
+
+        }
+
+    }
+
+
+    function previousSection() {
+
+        if (currentSection > 1) {
+
+            showSection(currentSection - 1);
+
+        }
+
+    }
+
+
+    /* ============================================
+       PROGRESS
+    ============================================ */
+
+    function updateProgress() {
+
+        let percentage =
+            Math.round((currentSection / 7) * 100);
+
+        if (percentage > 100) {
+            percentage = 100;
+        }
+
+
+        document.getElementById("progressText").textContent =
+            percentage + "%";
+
+
+        document.getElementById("progressFill").style.width =
+            percentage + "%";
+
+    }
+
+
+    function updateSteps() {
+
+        for (let i = 1; i <= 8; i++) {
+
+            const step =
+                document.getElementById("stepIndicator" + i);
+
+
+            step.classList.remove("active");
+
+
+            if (i < currentSection) {
+
+                step.classList.add("completed");
+
+            }
+
+            if (i === currentSection) {
+
+                step.classList.add("active");
+
+            }
+
+        }
+
+    }
+
+
+    /* ============================================
+       GENERIC ANSWER
+    ============================================ */
+
+    function answer(button, correct) {
+
+        attempts++;
+
+        const buttons =
+            button.parentElement.querySelectorAll(".choice");
+
+
+        buttons.forEach(b => {
+            b.disabled = true;
+        });
+
+
+        if (correct) {
+
+            button.classList.add("correct");
+
+            score += 10;
+
+            correctAnswers++;
+
+            document.getElementById("answerMessage2").innerHTML =
+                '<div class="info-box" style="border-left-color:#65ff9b;">✓ Correct! The simulated network is 192.168.10.0/24 and the DNS server is 192.168.10.53.</div>';
+
+            document.getElementById("next2").disabled = false;
+
+        } else {
+
+            button.classList.add("wrong");
+
+            document.getElementById("answerMessage2").innerHTML =
+                '<div class="info-box warning-box">✗ Not quite. Look at the simulated network information above.</div>';
+
+            document.getElementById("next2").disabled = false;
+
+        }
+
+    }
+
+
+    /* ============================================
+       NMAP
+    ============================================ */
+
+    function runScan() {
+
+        const output =
+            document.getElementById("terminalOutput");
+
+
+        output.innerHTML = `
+            <span class="command">$ nmap 192.168.10.20</span>
+
+            <br><br>
+
+            Simulated Nmap scan starting...
+
+            <br><br>
+
+            Host discovered: 192.168.10.20
+
+            <br>
+
+            Scanning simulated ports...
+
+            <br>
+
+            [████████████████████] 100%
+
+            <br><br>
+
+            Scan complete.
+        `;
+
+
+        setTimeout(() => {
+
+            document.getElementById("nmapResults").style.display =
+                "block";
+
+        }, 700);
+
+    }
+
+
+    function answerNmap(button, correct) {
+
+        attempts++;
+
+        const buttons =
+            button.parentElement.querySelectorAll(".choice");
+
+
+        buttons.forEach(b => {
+            b.disabled = true;
+        });
+
+
+        if (correct) {
+
+            button.classList.add("correct");
+
+            score += 10;
+
+            correctAnswers++;
+
+            document.getElementById("nmapMessage").innerHTML =
+                '<div class="info-box" style="border-left-color:#65ff9b;">✓ Correct! Port 80 is commonly associated with HTTP web traffic.</div>';
+
+        } else {
+
+            button.classList.add("wrong");
+
+            document.getElementById("nmapMessage").innerHTML =
+                '<div class="info-box warning-box">✗ Check the SERVICE column. HTTP is associated with port 80.</div>';
+
+        }
+
+
+        document.getElementById("next3").disabled = false;
+
+    }
+
+
+    /* ============================================
+       NETWORK LAYERS
+    ============================================ */
+
+    function answerLayer(button, correct) {
+
+        attempts++;
+
+        const buttons =
+            button.parentElement.querySelectorAll(".choice");
+
+
+        buttons.forEach(b => {
+            b.disabled = true;
+        });
+
+
+        if (correct) {
+
+            button.classList.add("correct");
+
+            score += 10;
+
+            correctAnswers++;
+
+            document.getElementById("layerMessage").innerHTML =
+                '<div class="info-box" style="border-left-color:#65ff9b;">✓ Correct! IP provides logical addressing and routing between networks.</div>';
+
+        } else {
+
+            button.classList.add("wrong");
+
+            document.getElementById("layerMessage").innerHTML =
+                '<div class="info-box warning-box">✗ Review the role of IP in the network layer/internet layer.</div>';
+
+        }
+
+
+        document.getElementById("next4").disabled = false;
+
+    }
+
+
+    /* ============================================
+       DNS
+    ============================================ */
+
+    function answerDNS(button, correct) {
+
+        attempts++;
+
+        const buttons =
+            button.parentElement.querySelectorAll(".choice");
+
+
+        buttons.forEach(b => {
+            b.disabled = true;
+        });
+
+
+        if (correct) {
+
+            button.classList.add("correct");
+
+            score += 10;
+
+            correctAnswers++;
+
+            document.getElementById("dnsMessage").innerHTML =
+                '<div class="info-box" style="border-left-color:#65ff9b;">✓ Correct! MX records identify mail servers for a domain.</div>';
+
+        } else {
+
+            button.classList.add("wrong");
+
+            document.getElementById("dnsMessage").innerHTML =
+                '<div class="info-box warning-box">✗ Review the purpose of MX records.</div>';
+
+        }
+
+
+        document.getElementById("next5").disabled = false;
+
+    }
+
+
+    /* ============================================
+       EVIDENCE
+    ============================================ */
+
+    function answerEvidence(button, correct) {
+
+        attempts++;
+
+        const buttons =
+            button.parentElement.querySelectorAll(".choice");
+
+
+        buttons.forEach(b => {
+            b.disabled = true;
+        });
+
+
+        if (correct) {
+
+            button.classList.add("correct");
+
+            score += 10;
+
+            correctAnswers++;
+
+            document.getElementById("evidenceMessage").innerHTML =
+                '<div class="info-box" style="border-left-color:#65ff9b;">✓ Correct. The analyst should investigate and verify whether the service is required.</div>';
+
+        } else {
+
+            button.classList.add("wrong");
+
+            document.getElementById("evidenceMessage").innerHTML =
+                '<div class="info-box warning-box">✗ Good security decisions require investigation and evidence.</div>';
+
+        }
+
+
+        document.getElementById("next6").disabled = false;
+
+    }
+
+
+    /* ============================================
+       SECURITY DECISION
+    ============================================ */
+
+    function answerDecision(button, correct) {
+
+        attempts++;
+
+        const buttons =
+            button.parentElement.querySelectorAll(".choice");
+
+
+        buttons.forEach(b => {
+            b.disabled = true;
+        });
+
+
+        if (correct) {
+
+            button.classList.add("correct");
+
+            score += 10;
+
+            correctAnswers++;
+
+            document.getElementById("decisionMessage").innerHTML =
+                '<div class="info-box" style="border-left-color:#65ff9b;">✓ Excellent. Verify the service, review access controls, and restrict unnecessary exposure.</div>';
+
+        } else {
+
+            button.classList.add("wrong");
+
+            document.getElementById("decisionMessage").innerHTML =
+                '<div class="info-box warning-box">✗ A security analyst should investigate before taking destructive action.</div>';
+
+        }
+
+
+        document.getElementById("finishButton").disabled = false;
+
+    }
+
+
+    /* ============================================
+       HINT
+    ============================================ */
+
+    function showHint(id) {
+
+        const hint =
+            document.getElementById(id);
+
+
+        if (!hint.classList.contains("show")) {
+
+            hint.classList.add("show");
+
+            hintsUsed++;
+
+        }
+
+    }
+
+
+    /* ============================================
+       FINISH LAB
+    ============================================ */
+
+    function finishLab() {
+
+        let finalScore = score;
+
+
+        /*
+            Maximum score:
+
+            5 scored questions × 10
+            = 50 points
+
+            Convert to percentage.
+        */
+
+        finalScore =
+            Math.round((score / 50) * 100);
+
+
+        if (hintsUsed > 0) {
+
+            finalScore -= hintsUsed * 5;
+
+        }
+
+
+        if (finalScore < 0) {
+
+            finalScore = 0;
+
+        }
+
+
+        const time =
+            Math.floor((Date.now() - startTime) / 1000);
+
+
+        document.getElementById("finalScore").textContent =
+            finalScore + "/100";
+
+
+        document.getElementById("correctCount").textContent =
+            correctAnswers;
+
+
+        document.getElementById("hintCount").textContent =
+            hintsUsed;
+
+
+        document.getElementById("attemptCount").textContent =
+            attempts;
+
+
+        document.getElementById("timeTaken").textContent =
+            time + "s";
+
+
+        showSection(8);
+
+    }
+
+
+    /* ============================================
+       START
+    ============================================ */
+
+    updateProgress();
+
+    updateSteps();
+
+</script>
 
 </body>
 </html>
