@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Master - System Vulnerability Scanner</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(0, 220, 255, 0.12), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(170, 0, 255, 0.12), transparent 30%),
+                #05070d;
+            color: #ffffff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            background: rgba(5, 8, 18, 0.95);
+            border-bottom: 1px solid rgba(0, 220, 255, 0.25);
+            box-shadow: 0 0 25px rgba(0, 220, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00eaff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: #b8c7d9;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00eaff;
+        }
+
+        /* MAIN */
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            color: #00eaff;
+            text-shadow: 0 0 18px rgba(0, 234, 255, 0.45);
+        }
+
+        .header p {
+            margin-top: 10px;
+            color: #94a5ba;
+            font-size: 15px;
+        }
+
+        /* SCAN PANEL */
+        .scan-panel {
+            background: rgba(12, 17, 30, 0.9);
+            border: 1px solid rgba(0, 234, 255, 0.25);
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(0, 234, 255, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .scanner-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .scan-panel h2 {
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .scan-panel p {
+            color: #8fa2b8;
+            margin-bottom: 25px;
+        }
+
+        .scan-button {
+            border: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #00bcd4, #7c4dff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 220, 255, 0.25);
+            transition: 0.3s;
+        }
+
+        .scan-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 220, 255, 0.45);
+        }
+
+        .scan-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* SCORE */
+        .score-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .score-card,
+        .system-card,
+        .results-card {
+            background: rgba(12, 17, 30, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .score-card {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            margin: 15px auto;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 8px solid #00eaff;
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.2);
+        }
+
+        .score-number {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .score-label {
+            color: #8fa2b8;
+            font-size: 13px;
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            margin-top: 10px;
+            background: rgba(0, 234, 255, 0.12);
+            color: #00eaff;
+            font-weight: bold;
+        }
+
+        /* SYSTEM INFO */
+        .card-title {
+            color: #00eaff;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            padding: 16px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .info-box span {
+            display: block;
+            color: #7f91a8;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .info-box strong {
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        /* RESULTS */
+        .results-card {
+            margin-bottom: 25px;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .results-table th {
+            color: #00eaff;
+            font-size: 13px;
+        }
+
+        .results-table td {
+            color: #c3cfdd;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-safe {
+            color: #42ff9c;
+            background: rgba(66, 255, 156, 0.1);
+        }
+
+        .status-warning {
+            color: #ffd166;
+            background: rgba(255, 209, 102, 0.1);
+        }
+
+        .status-open {
+            color: #ff6b8a;
+            background: rgba(255, 107, 138, 0.1);
+        }
+
+        .status-info {
+            color: #00eaff;
+            background: rgba(0, 234, 255, 0.1);
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: #718197;
+        }
+
+        /* LOADING */
+        .loading {
+            display: none;
+            margin-top: 20px;
+            color: #00eaff;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(0, 234, 255, 0.2);
+            border-top: 3px solid #00eaff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #65758b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+            }
+
+            .score-section {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .results-card {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CYBER MASTER
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="practice-lab.html">Practice Lab</a>
+            <a href="profile.html">Profile</a>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+    <main class="container">
+
+        <div class="header">
+            <h1>System Vulnerability Scanner</h1>
+
+            <p>
+                Check your local system for basic security conditions
+                and identify potential security risks.
+            </p>
+        </div>
+
+
+        <!-- SCAN PANEL -->
+        <section class="scan-panel">
+
+            <div class="scanner-icon">
+                🛡️
+            </div>
+
+            <h2>Cyber Master Security Scanner</h2>
+
+            <p>
+                Run a local security scan and analyze your system.
+            </p>
+
+            <button
+                class="scan-button"
+                id="scanButton"
+                onclick="startScan()">
+                🔍 Scan My System
+            </button>
+
+            <div class="loading" id="loading">
+                <span class="spinner"></span>
+                Scanning system...
+            </div>
+
+        </section>
+
+
+        <!-- SCORE + SYSTEM -->
+        <section class="score-section">
+
+            <!-- SCORE -->
+            <div class="score-card">
+
+                <h3 class="card-title">
+                    Security Score
+                </h3>
+
+                <div class="score-circle">
+
+                    <div
+                        class="score-number"
+                        id="securityScore">
+                        --
+                    </div>
+
+                    <div class="score-label">
+                        / 100
+                    </div>
+
+                </div>
+
+                <div
+                    class="risk"
+                    id="riskLevel">
+                    NOT SCANNED
+                </div>
+
+            </div>
+
+
+            <!-- SYSTEM INFO -->
+            <div class="system-card">
+
+                <h3 class="card-title">
+                    System Information
+                </h3>
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+                        <span>OPERATING SYSTEM</span>
+                        <strong id="operatingSystem">
+                            --
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>HOSTNAME</span>
+                        <strong id="hostname">
+                            --
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>LOCAL IP</span>
+                        <strong id="localIP">
+                            --
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>FIREWALL</span>
+                        <strong id="firewall">
+                            --
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>LAST SCAN</span>
+                        <strong id="scanTime">
+                            --
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>SCANNER</span>
+                        <strong id="scannerName">
+                            Cyber Master
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="results-card">
+
+            <h3 class="card-title">
+                🔎 Scan Results
+            </h3>
+
+            <div id="resultsContainer">
+
+                <div class="empty-state">
+                    Click <strong>Scan My System</strong> to begin.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        Cyber Master © 2026 —
+        Cybersecurity Learning & Practice Platform
+
+    </footer>
+
+
+    <script>
+
+        /*
+         * MODULE 7
+         * SYSTEM VULNERABILITY SCANNER
+         *
+         * Backend API will be connected next.
+         */
+
+        async function startScan() {
+
+            const button =
+                document.getElementById("scanButton");
+
+            const loading =
+                document.getElementById("loading");
+
+            button.disabled = true;
+
+            loading.style.display = "block";
+
+            try {
+
+                /*
+                 * Flask API endpoint.
+                 *
+                 * We will create this endpoint
+                 * in the backend next.
+                 */
+
+                const response = await fetch(
+                    "/api/system-vulnerabilities/scan",
+                    {
+                        method: "GET"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Scanner API is not available."
+                    );
+                }
+
+                const data =
+                    await response.json();
+
+                displayScanResults(data);
+
+            } catch (error) {
+
+                console.error(error);
+
+                document.getElementById(
+                    "resultsContainer"
+                ).innerHTML = `
+                    <div class="empty-state">
+                        <strong style="color:#ff6b8a;">
+                            Scanner backend is not connected yet.
+                        </strong>
+                        <br><br>
+                        The frontend is ready.
+                        We will connect the Flask API next.
+                    </div>
+                `;
+
+            } finally {
+
+                button.disabled = false;
+
+                loading.style.display = "none";
+
+            }
+
+        }
+
+
+        function displayScanResults(data) {
+
+            document.getElementById(
+                "securityScore"
+            ).textContent =
+                data.security_score ?? "--";
+
+
+            document.getElementById(
+                "riskLevel"
+            ).textContent =
+                data.risk_level ?? "UNKNOWN";
+
+
+            document.getElementById(
+                "operatingSystem"
+            ).textContent =
+                data.system ?? "--";
+
+
+            document.getElementById(
+                "hostname"
+            ).textContent =
+                data.hostname ?? "--";
+
+
+            document.getElementById(
+                "scanTime"
+            ).textContent =
+                formatDate(data.scan_time);
+
+
+            let localIP = "--";
+            let firewall = "--";
+
+            if (data.results) {
+
+                const ipResult =
+                    data.results.find(
+                        item =>
+                            item.check === "Local IP"
+                    );
+
+                const firewallResult =
+                    data.results.find(
+                        item =>
+                            item.check === "Firewall"
+                    );
+
+                if (ipResult) {
+                    localIP =
+                        ipResult.details;
+                }
+
+                if (firewallResult) {
+                    firewall =
+                        firewallResult.status;
+                }
+
+            }
+
+            document.getElementById(
+                "localIP"
+            ).textContent =
+                localIP;
+
+
+            document.getElementById(
+                "firewall"
+            ).textContent =
+                firewall;
+
+
+            displayResultsTable(
+                data.results || []
+            );
+
+        }
+
+
+        function displayResultsTable(results) {
+
+            const container =
+                document.getElementById(
+                    "resultsContainer"
+                );
+
+            if (!results.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        No scan results found.
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            let html = `
+                <table class="results-table">
+
+                    <thead>
+                        <tr>
+                            <th>CHECK</th>
+                            <th>STATUS</th>
+                            <th>DETAILS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+            `;
+
+
+            results.forEach(result => {
+
+                const status =
+                    String(result.status || "")
+                    .toUpperCase();
+
+                let statusClass =
+                    "status-info";
+
+                if (
+                    status === "WARNING" ||
+                    status === "CHECK REQUIRED"
+                ) {
+                    statusClass =
+                        "status-warning";
+                }
+
+                if (status === "OPEN") {
+                    statusClass =
+                        "status-open";
+                }
+
+                if (
+                    status === "ACTIVE" ||
+                    status === "SAFE"
+                ) {
+                    statusClass =
+                        "status-safe";
+                }
+
+
+                html += `
+                    <tr>
+
+                        <td>
+                            ${escapeHTML(
+                                result.check
+                            )}
+                        </td>
+
+                        <td>
+                            <span class="status ${statusClass}">
+                                ${escapeHTML(status)}
+                            </span>
+                        </td>
+
+                        <td>
+                            ${escapeHTML(
+                                result.details
+                            )}
+                        </td>
+
+                    </tr>
+                `;
+
+            });
+
+
+            html += `
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = html;
+
+        }
+
+
+        function formatDate(date) {
+
+            if (!date) {
+                return "--";
+            }
+
+            const d =
+                new Date(date);
+
+            if (isNaN(d.getTime())) {
+                return date;
+            }
+
+            return d.toLocaleString();
+
+        }
+
+
+        function escapeHTML(value) {
+
+            if (value === null ||
+                value === undefined) {
+                return "";
+            }
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+    </script>
+
+</body>
+</html>
