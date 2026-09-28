@@ -5,6 +5,7 @@ from dashboard import get_dashboard_data
 from password_security import analyze_password
 from routes.auth import authenticate_user, register_user
 from routes.progress import progress_bp
+from routes.practice-lab import lab_bp
 from lessons.lesson_routes import lesson_bp
 
 
@@ -15,6 +16,7 @@ def create_app():
 
     app.register_blueprint(lesson_bp)
     app.register_blueprint(progress_bp)
+    app.register_blueprint(lab_bp)
 
     @app.get("/api/health")
     def health():
