@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<<<<<<< Updated upstream
     <title>Cyber Master - Simulations</title>
+=======
+    <title>Cyber Master | Simulation 01</title>
+>>>>>>> Stashed changes
 
     <link rel="stylesheet" href="css/simulation.css">
 </head>
 
 <body>
 
+<<<<<<< Updated upstream
     <!-- NAVBAR -->
     <nav class="navbar">
 
@@ -46,10 +51,555 @@
             Practice cybersecurity situations and investigate
             simulated incidents like a security analyst.
         </p>
+=======
+<div class="matrix"></div>
+
+<div class="page">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="brand">
+            <span class="brand-icon">◈</span>
+            CYBER MASTER
+        </div>
+
+        <div class="online">
+            <span class="online-dot"></span>
+            SYSTEM STATUS: ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONSOLE ================= -->
+
+    <section class="console">
+
+        <div class="console-top">
+
+            <span>
+                CYBER SECURITY SIMULATION
+            </span>
+
+            <span class="live">
+                ● LIVE
+            </span>
+
+        </div>
+
+
+        <!-- ================= TERMINAL ================= -->
+
+        <div class="terminal">
+
+            <p>
+                <span class="green">
+                    root@cyber-master:~$
+                </span>
+                initialize_simulation
+            </p>
+
+            <p>
+                Security modules loading...
+                <span class="ok">[OK]</span>
+            </p>
+
+            <p>
+                Threat monitoring system...
+                <span class="ok">[ACTIVE]</span>
+            </p>
+
+            <p>
+                Network activity monitoring...
+                <span class="ok">[ACTIVE]</span>
+            </p>
+
+            <p id="time"></p>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- START SCREEN                                      -->
+        <!-- ================================================= -->
+
+        <div id="startScreen" class="screen">
+
+            <div class="warning">
+                ⚠
+            </div>
+
+            <h1>
+                SUSPICIOUS ACTIVITY DETECTED
+            </h1>
+
+            <p class="description">
+                The security monitoring system has detected
+                unusual network activity.
+            </p>
+
+
+            <div class="status-box">
+
+                <div>
+                    <span>THREAT LEVEL</span>
+                    <b class="high">HIGH</b>
+                </div>
+
+                <div>
+                    <span>SOURCE</span>
+                    <b>UNKNOWN</b>
+                </div>
+
+                <div>
+                    <span>STATUS</span>
+                    <b class="warning-text">WARNING</b>
+                </div>
+
+            </div>
+
+
+            <button
+                id="runSimulation"
+                class="run"
+                onclick="startSimulation()"
+            >
+                ▶ RUN SIMULATION
+            </button>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- LAB WORKSPACE                                     -->
+        <!-- ================================================= -->
+
+        <div id="incidentScreen" class="screen hidden">
+
+            <div class="lab-header">
+
+                <div>
+
+                    <span class="lab-label">
+                        ACTIVE MISSION
+                    </span>
+
+                    <h2>
+                        SIMULATION 01
+                    </h2>
+
+                    <p>
+                        Suspicious Network Activity
+                    </p>
+
+                </div>
+
+                <div class="mission-id">
+
+                    INCIDENT ID
+
+                    <strong>
+                        CM-2026-001
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= PROGRESS ================= -->
+
+            <div class="progress-container">
+
+                <div class="progress-info">
+
+                    <span>
+                        MISSION PROGRESS
+                    </span>
+
+                    <span>
+                        <b id="progressText">
+                            TASK 1 / 5
+                        </b>
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="taskProgress"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= LAB GRID ================= -->
+
+            <div class="lab-grid">
+
+
+                <!-- ========================================= -->
+                <!-- LEFT PANEL                                -->
+                <!-- ========================================= -->
+
+                <aside class="left-panel">
+
+                    <div class="panel-title">
+                        MISSION TASKS
+                    </div>
+
+
+                    <div class="task-list">
+
+                        <div
+                            id="task1"
+                            class="task active"
+                        >
+                            ● Task 1
+                        </div>
+
+                        <div
+                            id="task2"
+                            class="task"
+                        >
+                            ○ Task 2
+                        </div>
+
+                        <div
+                            id="task3"
+                            class="task"
+                        >
+                            ○ Task 3
+                        </div>
+
+                        <div
+                            id="task4"
+                            class="task"
+                        >
+                            ○ Task 4
+                        </div>
+
+                        <div
+                            id="task5"
+                            class="task"
+                        >
+                            ○ Task 5
+                        </div>
+
+                    </div>
+
+
+                    <!-- SCORE -->
+
+                    <div class="side-score">
+
+                        <div>
+
+                            <span>
+                                SCORE
+                            </span>
+
+                            <strong id="score">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                XP
+                            </span>
+
+                            <strong id="xp">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HINT -->
+
+                    <button
+                        class="hint-button"
+                        onclick="showHint()"
+                    >
+                        💡 HINT
+                    </button>
+
+
+                    <div
+                        id="hintBox"
+                        class="hint-box"
+                        style="display:none;"
+                    ></div>
+
+                </aside>
+
+
+
+                <!-- ========================================= -->
+                <!-- CENTER PANEL                               -->
+                <!-- ========================================= -->
+
+                <main class="main-panel">
+
+
+                    <div class="task-heading">
+
+                        <span class="task-label">
+                            CURRENT OBJECTIVE
+                        </span>
+
+                        <h2 id="taskTitle">
+                            TASK 1 — IDENTIFY THE INCIDENT
+                        </h2>
+
+                    </div>
+
+
+                    <p
+                        id="taskDescription"
+                        class="task-description"
+                    >
+                        Analyze the network event and identify
+                        what type of security incident has been
+                        detected.
+                    </p>
+
+
+                    <!-- TASK CONTENT -->
+
+                    <div
+                        id="taskArea"
+                        class="task-area"
+                    >
+
+                    </div>
+
+                </main>
+
+
+
+                <!-- ========================================= -->
+                <!-- RIGHT PANEL                                -->
+                <!-- ========================================= -->
+
+                <aside class="right-panel">
+
+
+                    <!-- SYSTEM STATUS -->
+
+                    <div class="info-card">
+
+                        <div class="panel-title">
+                            SYSTEM STATUS
+                        </div>
+
+                        <div class="system-status">
+
+                            <span class="status-dot"></span>
+
+                            <strong>
+                                ONLINE
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- THREAT -->
+
+                    <div class="info-card">
+
+                        <div class="panel-title">
+                            THREAT LEVEL
+                        </div>
+
+                        <div class="threat-high">
+                            HIGH
+                        </div>
+
+                    </div>
+
+
+                    <!-- INCIDENT -->
+
+                    <div class="info-card">
+
+                        <div class="panel-title">
+                            INCIDENT
+                        </div>
+
+                        <p>
+                            Suspicious Network Activity
+                        </p>
+
+                    </div>
+
+
+                    <!-- SOURCE -->
+
+                    <div class="info-card">
+
+                        <div class="panel-title">
+                            SOURCE
+                        </div>
+
+                        <p>
+                            UNKNOWN
+                        </p>
+
+                    </div>
+
+
+                    <!-- OBJECTIVE -->
+
+                    <div class="info-card">
+
+                        <div class="panel-title">
+                            MISSION OBJECTIVE
+                        </div>
+
+                        <p>
+                            Investigate the suspicious
+                            network activity and select
+                            the appropriate security response.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- MISSION COMPLETE                                  -->
+        <!-- ================================================= -->
+
+        <div
+            id="completionScreen"
+            class="screen hidden"
+        >
+
+            <div class="completion-icon">
+                ✓
+            </div>
+
+
+            <h1>
+                MISSION COMPLETE
+            </h1>
+
+
+            <p class="completion-message">
+                You successfully completed
+                Simulation 01.
+            </p>
+
+
+            <div class="completion-results">
+
+
+                <div class="result-box">
+
+                    <span>
+                        TASKS
+                    </span>
+
+                    <strong id="finalTasks">
+                        5/5
+                    </strong>
+
+                </div>
+
+
+                <div class="result-box">
+
+                    <span>
+                        SCORE
+                    </span>
+
+                    <strong id="finalScore">
+                        100/100
+                    </strong>
+
+                </div>
+
+
+                <div class="result-box">
+
+                    <span>
+                        XP EARNED
+                    </span>
+
+                    <strong id="finalXP">
+                        +1000 XP
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- LEARNING SUMMARY -->
+
+            <div class="analysis">
+
+                <h3>
+                    SECURITY ANALYSIS
+                </h3>
+
+                <p>
+                    In this simulation, you learned how to
+                    identify suspicious network activity,
+                    analyze security evidence, determine
+                    threat severity, and choose an appropriate
+                    incident response.
+                </p>
+
+            </div>
+
+
+            <div class="completion-actions">
+
+                <button
+                    class="review"
+                    onclick="reviewMission()"
+                >
+                    REVIEW MISSION
+                </button>
+
+
+                <button
+                    class="next"
+                    onclick="nextSimulation()"
+                >
+                    NEXT SIMULATION →
+                </button>
+
+            </div>
+
+        </div>
+>>>>>>> Stashed changes
 
     </section>
 
 
+<<<<<<< Updated upstream
     <!-- SIMULATION LIST -->
     <main class="simulation-container">
 
@@ -320,6 +870,52 @@ function showMessage(message) {
 
     }, 2500);
 }
+=======
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        CYBER MASTER SECURITY TRAINING SYSTEM
+
+        <span>•</span>
+
+        SIMULATION 01
+
+    </footer>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="js/simulation.js"></script>
+
+
+<!-- ================= CLOCK ================= -->
+
+<script>
+
+function updateTime() {
+
+    const timeElement =
+        document.getElementById("time");
+
+    if (!timeElement) {
+        return;
+    }
+
+    const now = new Date();
+
+    timeElement.textContent =
+        "System time: " +
+        now.toLocaleString();
+
+}
+
+updateTime();
+
+setInterval(updateTime, 1000);
+>>>>>>> Stashed changes
 
 </script>
 
