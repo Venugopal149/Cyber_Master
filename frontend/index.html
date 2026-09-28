@@ -239,6 +239,15 @@
                 drop-shadow(0 0 14px #00eaff);
         }
 
+        .logo-image {
+            width: 38px;
+            height: 38px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 234, 255, .7);
+            box-shadow: 0 0 14px rgba(0, 234, 255, .5);
+        }
+
         .navbar nav {
             display: flex;
             align-items: center;
@@ -1540,7 +1549,7 @@
     <header class="navbar">
 
         <a href="index.html" class="logo">
-            <span class="logo-icon">🛡️</span>
+            <img class="logo-image" src="assets/images/cyber-master-logo.jpg" alt="Cyber Master logo">
             <span>Cyber Master</span>
         </a>
 
@@ -2664,5 +2673,6 @@
         window.location.replace("dashboard.html");
     }
 </script>
+<script src="js/brand-logo.js"></script>
 </body>
 </html>
