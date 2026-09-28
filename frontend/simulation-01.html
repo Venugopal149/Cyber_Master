@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cyber Master — Simulation 01</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#05070c;
+ --panel:#0b1019;
+ --panel2:#0f1622;
+ --line:#243244;
+ --cyan:#22d3ee;
+ --blue:#3b82f6;
+ --green:#39ff9a;
+ --purple:#a855f7;
+ --red:#ff4567;
+ --yellow:#ffd166;
+ --white:#f7fbff;
+ --muted:#a9b8ca;
+}
+
+body{
+ background:
+ radial-gradient(circle at 50% 15%,#12233a 0,transparent 35%),
+ radial-gradient(circle at 85% 80%,#211238 0,transparent 30%),
+ var(--bg);
+ color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+ overflow:hidden;
+}
+
+button,input{font:inherit}
+
+.app{
+ height:100vh;
+ display:grid;
+ grid-template-rows:76px 1fr 82px;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 26px;
+ border-bottom:1px solid #263548;
+ background:rgba(5,8,14,.96);
+ box-shadow:0 5px 30px #0008;
+ z-index:10;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+.logo{
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ border:2px solid var(--cyan);
+ color:var(--cyan);
+ font-size:23px;
+ font-weight:bold;
+ transform:rotate(45deg);
+ box-shadow:0 0 18px #22d3ee55;
+}
+
+.logo span{transform:rotate(-45deg)}
+
+.brand h1{
+ font-size:20px;
+ letter-spacing:2px;
+}
+
+.brand small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:4px;
+ letter-spacing:1px;
+}
+
+.incident{
+ display:flex;
+ align-items:center;
+ gap:22px;
+}
+
+.incidentBox{
+ text-align:right;
+}
+
+.incidentBox small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+ margin-bottom:4px;
+}
+
+.incidentBox strong{
+ font-size:14px;
+}
+
+.threat{
+ color:#ff607a;
+ border:1px solid #ff456755;
+ background:#ff456710;
+ padding:9px 14px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+ min-height:0;
+ display:grid;
+ grid-template-columns:225px 1fr;
+ gap:14px;
+ padding:14px;
+}
+
+/* ================= MISSIONS ================= */
+
+.missions{
+ min-height:0;
+ background:linear-gradient(180deg,#0c131e,#080d15);
+ border:1px solid var(--line);
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 10px 35px #0007;
+}
+
+.missionHead{
+ padding:17px;
+ border-bottom:1px solid var(--line);
+}
+
+.missionHead small{
+ color:var(--cyan);
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+.missionHead h2{
+ font-size:18px;
+ margin-top:6px;
+}
+
+.taskList{
+ padding:9px;
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+}
+
+.task{
+ position:relative;
+ padding:11px 10px;
+ min-height:55px;
+ border:1px solid transparent;
+ border-radius:8px;
+ color:#8192a7;
+ background:#080d15;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.task:not(.locked):hover{
+ background:#101a27;
+ border-color:#2b4056;
+}
+
+.task.active{
+ color:white;
+ background:linear-gradient(90deg,#123449,#0c1723);
+ border-color:var(--cyan);
+ box-shadow:inset 3px 0 var(--cyan),0 0 15px #22d3ee20;
+}
+
+.task.complete{
+ color:#eafff5;
+ background:#0a1715;
+ border-color:#174735;
+}
+
+.task.locked{
+ cursor:not-allowed;
+ opacity:.48;
+}
+
+.taskTop{
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+
+.num{
+ width:27px;
+ height:27px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:11px;
+ font-weight:bold;
+ background:#172232;
+ color:#b9c9dc;
+ border:1px solid #304154;
+ flex:none;
+}
+
+.active .num{
+ background:var(--cyan);
+ color:#041018;
+ border-color:var(--cyan);
+}
+
+.complete .num{
+ background:var(--green);
+ color:#04130c;
+ border-color:var(--green);
+}
+
+.taskName{
+ font-size:12px;
+ font-weight:bold;
+ line-height:1.2;
+}
+
+.taskState{
+ font-size:9px;
+ margin-left:36px;
+ margin-top:3px;
+ color:#73869b;
+ text-transform:uppercase;
+ letter-spacing:1px;
+}
+
+.active .taskState{color:var(--cyan)}
+.complete .taskState{color:var(--green)}
+
+/* ================= CENTER ================= */
+
+.center{
+ min-width:0;
+ min-height:0;
+ display:grid;
+ grid-template-rows:minmax(250px,1fr) 190px;
+ gap:14px;
+}
+
+.scene{
+ position:relative;
+ min-height:0;
+ overflow:hidden;
+ border:1px solid #2a3a4e;
+ border-radius:12px;
+ background:
+ linear-gradient(180deg,#0a111c,#060a11);
+ box-shadow:0 12px 45px #0009;
+}
+
+.sceneGrid{
+ position:absolute;
+ inset:0;
+ background-image:
+ linear-gradient(#1c30401c 1px,transparent 1px),
+ linear-gradient(90deg,#1c30401c 1px,transparent 1px);
+ background-size:40px 40px;
+ mask-image:linear-gradient(to bottom,#000,transparent);
+}
+
+.sceneHeader{
+ position:absolute;
+ top:0;
+ left:0;
+ right:0;
+ height:62px;
+ padding:15px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:linear-gradient(#09111dcc,transparent);
+ z-index:3;
+}
+
+.sceneTitle{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.live{
+ width:10px;
+ height:10px;
+ background:var(--red);
+ border-radius:50%;
+ box-shadow:0 0 15px var(--red);
+ animation:pulse 1.1s infinite;
+}
+
+.sceneTitle h2{
+ font-size:17px;
+ letter-spacing:1px;
+}
+
+.sceneTitle span{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.commandBadge{
+ color:var(--green);
+ border:1px solid #39ff9a55;
+ background:#39ff9a0b;
+ padding:7px 11px;
+ border-radius:5px;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+/* ================= VISUAL ================= */
+
+.visual{
+ position:absolute;
+ inset:62px 20px 16px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.networkVisual{
+ width:min(760px,92%);
+ height:100%;
+ max-height:330px;
+}
+
+svg{
+ width:100%;
+ height:100%;
+ overflow:visible;
+}
+
+.node{
+ fill:#0c1826;
+ stroke:#27d9ee;
+ stroke-width:2;
+ filter:drop-shadow(0 0 8px #22d3ee66);
+}
+
+.nodeText{
+ fill:white;
+ font-size:14px;
+ font-weight:bold;
+ text-anchor:middle;
+}
+
+.nodeSub{
+ fill:#9fb1c6;
+ font-size:10px;
+ text-anchor:middle;
+}
+
+.link{
+ stroke:#27627c;
+ stroke-width:2;
+ stroke-dasharray:8 8;
+ animation:flow 1.5s linear infinite;
+}
+
+.attack{
+ stroke:#ff4567;
+ stroke-width:3;
+ stroke-dasharray:7 10;
+ animation:attackFlow .65s linear infinite;
+ filter:drop-shadow(0 0 5px #ff4567);
+}
+
+.packet{
+ fill:var(--cyan);
+ filter:drop-shadow(0 0 7px var(--cyan));
+ animation:packet 2.2s linear infinite;
+}
+
+.radar{
+ fill:none;
+ stroke:#22d3ee33;
+ stroke-width:2;
+ animation:radar 2.5s ease-out infinite;
+}
+
+.centerTitle{
+ position:absolute;
+ top:8px;
+ left:50%;
+ transform:translateX(-50%);
+ color:#eafaff;
+ font-size:12px;
+ letter-spacing:3px;
+ font-weight:bold;
+}
+
+/* ================= TASK INFO ================= */
+
+.taskInfo{
+ position:absolute;
+ left:22px;
+ bottom:20px;
+ max-width:410px;
+ padding:15px 17px;
+ background:rgba(5,9,15,.93);
+ border:1px solid #314357;
+ border-left:4px solid var(--cyan);
+ border-radius:8px;
+ box-shadow:0 10px 25px #0008;
+ z-index:5;
+}
+
+.taskInfo .label{
+ color:var(--cyan);
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin-bottom:5px;
+}
+
+.taskInfo h3{
+ font-size:19px;
+ margin-bottom:5px;
+}
+
+.taskInfo p{
+ color:#c6d2df;
+ font-size:12px;
+ line-height:1.45;
+}
+
+/* ================= TERMINAL ================= */
+
+.terminal{
+ min-height:0;
+ border:1px solid #29394c;
+ border-radius:12px;
+ overflow:hidden;
+ background:#05080d;
+ box-shadow:0 10px 35px #0008;
+ display:grid;
+ grid-template-rows:42px 1fr 54px;
+}
+
+.termHead{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 15px;
+ border-bottom:1px solid #263446;
+ background:#0c121b;
+}
+
+.termName{
+ display:flex;
+ gap:8px;
+ align-items:center;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.dots{
+ display:flex;
+ gap:5px;
+}
+
+.dot{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#4a5b6e;
+}
+
+.termStatus{
+ color:var(--green);
+ font-size:10px;
+ font-weight:bold;
+}
+
+.output{
+ padding:12px 16px;
+ overflow:auto;
+ color:#dce8f5;
+ font-family:Consolas,monospace;
+ font-size:13px;
+ line-height:1.55;
+}
+
+.output .green{color:var(--green)}
+.output .cyan{color:var(--cyan)}
+.output .red{color:#ff607a}
+.output .yellow{color:var(--yellow)}
+
+.commandBar{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:8px 12px;
+ border-top:1px solid #263446;
+ background:#080d14;
+}
+
+.prompt{
+ color:var(--green);
+ font-family:Consolas,monospace;
+ font-size:14px;
+}
+
+.commandInput{
+ flex:1;
+ background:#0d141e;
+ border:1px solid #304156;
+ color:white;
+ padding:10px 11px;
+ border-radius:5px;
+ outline:none;
+ font-family:Consolas,monospace;
+ font-size:13px;
+}
+
+.commandInput:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 12px #22d3ee20;
+}
+
+.runBtn{
+ background:var(--cyan);
+ color:#031017;
+ border:0;
+ border-radius:5px;
+ padding:10px 17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.runBtn:hover{
+ box-shadow:0 0 18px #22d3ee66;
+}
+
+/* ================= ANSWER ================= */
+
+.answerBox{
+ position:absolute;
+ right:22px;
+ bottom:20px;
+ width:285px;
+ background:rgba(6,11,18,.96);
+ border:1px solid #34465a;
+ border-radius:8px;
+ padding:13px;
+ z-index:6;
+ box-shadow:0 10px 30px #0009;
+}
+
+.answerBox label{
+ display:block;
+ color:#dbe8f5;
+ font-size:11px;
+ font-weight:bold;
+ margin-bottom:7px;
+}
+
+.answerRow{
+ display:flex;
+ gap:7px;
+}
+
+.answerInput{
+ width:100%;
+ min-width:0;
+ background:#0e1722;
+ color:white;
+ border:1px solid #3b4e63;
+ border-radius:5px;
+ padding:10px;
+ outline:none;
+ font-size:13px;
+}
+
+.answerInput:focus{border-color:var(--cyan)}
+
+.submit{
+ background:linear-gradient(135deg,#22d3ee,#3b82f6);
+ color:white;
+ border:0;
+ padding:10px 13px;
+ border-radius:5px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.hintBtn{
+ margin-top:8px;
+ width:100%;
+ background:#131d29;
+ color:#cbd7e4;
+ border:1px solid #304154;
+ padding:7px;
+ border-radius:5px;
+ cursor:pointer;
+ font-size:11px;
+}
+
+.hint{
+ margin-top:7px;
+ color:var(--yellow);
+ font-size:11px;
+ line-height:1.4;
+ display:none;
+}
+
+/* ================= BOTTOM HUD ================= */
+
+.hud{
+ display:grid;
+ grid-template-columns:150px 150px 150px 1fr;
+ gap:10px;
+ padding:10px 14px;
+ background:#070b12;
+ border-top:1px solid #263547;
+ box-shadow:0 -10px 35px #0008;
+}
+
+.stat{
+ border:1px solid #29394c;
+ border-radius:8px;
+ background:#0c131d;
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:9px 13px;
+}
+
+.statIcon{
+ width:33px;
+ height:33px;
+ border-radius:6px;
+ display:grid;
+ place-items:center;
+ background:#122130;
+ color:var(--cyan);
+ font-size:15px;
+ font-weight:bold;
+}
+
+.stat small{
+ display:block;
+ color:#91a3b7;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.stat strong{
+ display:block;
+ color:white;
+ font-size:17px;
+ margin-top:2px;
+}
+
+.progressBox{
+ border:1px solid #29394c;
+ border-radius:8px;
+ background:#0c131d;
+ padding:10px 15px;
+}
+
+.progressTop{
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:7px;
+}
+
+.progressTop span:first-child{
+ color:#d9e6f3;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.progressTop span:last-child{
+ color:var(--cyan);
+ font-size:11px;
+ font-weight:bold;
+}
+
+.progressTrack{
+ height:10px;
+ background:#182432;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.progressFill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));
+ box-shadow:0 0 15px #22d3ee88;
+ transition:.4s;
+}
+
+/* ================= COMPLETE ================= */
+
+.completeScreen{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:none;
+ place-items:center;
+ background:#03060bdd;
+ backdrop-filter:blur(8px);
+}
+
+.completeCard{
+ width:min(560px,90%);
+ text-align:center;
+ background:linear-gradient(145deg,#0d1723,#070b12);
+ border:1px solid var(--green);
+ border-radius:15px;
+ padding:42px;
+ box-shadow:0 0 60px #39ff9a22;
+}
+
+.completeCard .big{
+ font-size:52px;
+ color:var(--green);
+ margin-bottom:15px;
+}
+
+.completeCard h2{
+ font-size:28px;
+ margin-bottom:9px;
+}
+
+.completeCard p{
+ color:#b8c8d8;
+ line-height:1.5;
+ margin-bottom:22px;
+}
+
+.closeComplete{
+ background:var(--green);
+ color:#03130b;
+ border:0;
+ border-radius:6px;
+ padding:12px 25px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes pulse{
+ 50%{opacity:.35;transform:scale(.65)}
+}
+
+@keyframes flow{
+ to{stroke-dashoffset:-32}
+}
+
+@keyframes attackFlow{
+ to{stroke-dashoffset:-34}
+}
+
+@keyframes packet{
+ 0%{transform:translate(0,0);opacity:0}
+ 15%{opacity:1}
+ 85%{opacity:1}
+ 100%{transform:translate(260px,0);opacity:0}
+}
+
+@keyframes radar{
+ 0%{transform:scale(.2);opacity:.8}
+ 100%{transform:scale(1.5);opacity:0}
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+ body{overflow:auto}
+ .app{height:auto;min-height:100vh;grid-template-rows:70px auto 80px}
+ .main{grid-template-columns:190px 1fr;min-height:850px}
+ .center{grid-template-rows:500px 190px}
+ .answerBox{width:250px}
+}
+
+@media(max-width:760px){
+ body{overflow:auto}
+ .app{display:block}
+ .header{height:auto;min-height:70px;padding:12px}
+ .incidentBox{display:none}
+ .main{display:block;padding:10px}
+ .missions{margin-bottom:10px}
+ .taskList{display:grid;grid-template-columns:repeat(2,1fr)}
+ .center{display:block}
+ .scene{height:620px;margin-bottom:10px}
+ .terminal{height:230px}
+ .hud{position:relative;display:grid;grid-template-columns:1fr 1fr}
+ .progressBox{grid-column:1/-1}
+ .answerBox{left:15px;right:15px;bottom:15px;width:auto}
+ .taskInfo{left:15px;right:15px;bottom:150px;max-width:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<header class="header">
+ <div class="brand">
+  <div class="logo"><span>◈</span></div>
+  <div>
+   <h1>CYBER MASTER</h1>
+   <small>SECURITY OPERATIONS SIMULATOR</small>
+  </div>
+ </div>
+
+ <div class="incident">
+  <div class="incidentBox">
+   <small>INCIDENT</small>
+   <strong>CM-2026-001</strong>
+  </div>
+  <div class="incidentBox">
+   <small>ENVIRONMENT</small>
+   <strong>TECHCORP NETWORK</strong>
+  </div>
+  <div class="threat">● HIGH THREAT</div>
+ </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+ <!-- MISSIONS -->
+ <aside class="missions">
+  <div class="missionHead">
+   <small>MISSION CONTROL</small>
+   <h2>Investigation</h2>
+  </div>
+
+  <div class="taskList" id="taskList"></div>
+ </aside>
+
+ <!-- CENTER -->
+ <section class="center">
+
+  <!-- SCENE -->
+  <div class="scene">
+
+   <div class="sceneGrid"></div>
+
+   <div class="sceneHeader">
+    <div class="sceneTitle">
+     <div class="live"></div>
+     <div>
+      <h2>LIVE INVESTIGATION</h2>
+      <span id="sceneSub">Network reconnaissance in progress</span>
+     </div>
+    </div>
+    <div class="commandBadge">SYSTEM ONLINE</div>
+   </div>
+
+   <div class="visual">
+
+    <div class="centerTitle" id="visualTitle">
+     NETWORK TOPOLOGY
+    </div>
+
+    <svg class="networkVisual" viewBox="0 0 760 350">
+
+     <circle class="radar" cx="380" cy="170" r="95"></circle>
+     <circle class="radar" cx="380" cy="170" r="95" style="animation-delay:.8s"></circle>
+
+     <!-- external -->
+     <line class="attack" x1="80" y1="175" x2="270" y2="175"></line>
+
+     <!-- internal links -->
+     <line class="link" x1="490" y1="175" x2="590" y2="90"></line>
+     <line class="link" x1="490" y1="175" x2="590" y2="260"></line>
+     <line class="link" x1="490" y1="175" x2="650" y2="175"></line>
+
+     <circle class="packet" cx="150" cy="175" r="5"></circle>
+
+     <!-- attacker -->
+     <rect class="node" x="20" y="135" width="120" height="80" rx="10"
+           style="stroke:#ff4567"></rect>
+     <text class="nodeText" x="80" y="165">EXTERNAL</text>
+     <text class="nodeSub" x="80" y="184">UNKNOWN HOST</text>
+     <text class="nodeSub" x="80" y="200">203.45.78.99</text>
+
+     <!-- gateway -->
+     <rect class="node" x="270" y="130" width="220" height="90" rx="12"></rect>
+     <text class="nodeText" x="380" y="163">SOC NETWORK</text>
+     <text class="nodeSub" x="380" y="183">192.168.1.0 / 24</text>
+     <text class="nodeSub" x="380" y="201">MONITORING ACTIVE</text>
+
+     <!-- web -->
+     <rect class="node" x="540" y="45" width="150" height="65" rx="9"></rect>
+     <text class="nodeText" x="615" y="72">WEB SERVER</text>
+     <text class="nodeSub" x="615" y="91">192.168.1.10</text>
+
+     <!-- db -->
+     <rect class="node" x="540" y="235" width="150" height="65" rx="9"
+           style="stroke:#a855f7"></rect>
+     <text class="nodeText" x="615" y="262">DATABASE</text>
+     <text class="nodeSub" x="615" y="281">192.168.1.15</text>
+
+     <!-- admin -->
+     <rect class="node" x="620" y="140" width="120" height="65" rx="9"></rect>
+     <text class="nodeText" x="680" y="166">ADMIN PC</text>
+     <text class="nodeSub" x="680" y="185">192.168.1.30</text>
+
+    </svg>
+   </div>
+
+   <div class="taskInfo">
+    <div class="label">CURRENT OBJECTIVE</div>
+    <h3 id="objectiveTitle">Identify the Network</h3>
+    <p id="objectiveText">
+     Determine the internal network range from the available interface information.
+    </p>
+   </div>
+
+   <div class="answerBox">
+    <label id="answerLabel">ENTER YOUR ANSWER</label>
+
+    <div class="answerRow">
+     <input id="answerInput" class="answerInput"
+            placeholder="Type answer..." autocomplete="off">
+     <button class="submit" onclick="checkAnswer()">SUBMIT</button>
+    </div>
+
+    <button class="hintBtn" onclick="showHint()">▣ SHOW HINT</button>
+    <div class="hint" id="hint"></div>
+   </div>
+
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal">
+
+   <div class="termHead">
+    <div class="termName">
+     <div class="dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+     </div>
+     SOC INVESTIGATION TERMINAL
+    </div>
+    <div class="termStatus">● CONNECTED</div>
+   </div>
+
+   <div class="output" id="output"></div>
+
+   <div class="commandBar">
+    <span class="prompt">analyst@cybermaster:~$</span>
+    <input id="commandInput" class="commandInput"
+           placeholder="Type a command or 'help'..."
+           autocomplete="off">
+    <button class="runBtn" onclick="runCommand()">RUN</button>
+   </div>
+
+  </div>
+
+ </section>
+</main>
+
+<!-- HUD -->
+<footer class="hud">
+
+ <div class="stat">
+  <div class="statIcon">XP</div>
+  <div>
+   <small>EXPERIENCE</small>
+   <strong id="xp">0</strong>
+  </div>
+ </div>
+
+ <div class="stat">
+  <div class="statIcon">★</div>
+  <div>
+   <small>SCORE</small>
+   <strong id="score">0</strong>
+  </div>
+ </div>
+
+ <div class="stat">
+  <div class="statIcon">◎</div>
+  <div>
+   <small>TASKS</small>
+   <strong id="tasks">0 / 8</strong>
+  </div>
+ </div>
+
+ <div class="progressBox">
+  <div class="progressTop">
+   <span>MISSION PROGRESS</span>
+   <span id="progressText">0%</span>
+  </div>
+  <div class="progressTrack">
+   <div class="progressFill" id="progressFill"></div>
+  </div>
+ </div>
+
+</footer>
+
+</div>
+
+<!-- COMPLETE -->
+<div class="completeScreen" id="completeScreen">
+ <div class="completeCard">
+  <div class="big">✓</div>
+  <h2>INVESTIGATION COMPLETE</h2>
+  <p>
+   You completed all eight investigation tasks and reconstructed
+   the suspicious network activity.
+  </p>
+
+  <div style="margin-bottom:20px">
+   <strong style="color:#22d3ee">XP: <span id="finalXP">0</span></strong>
+   &nbsp;&nbsp;
+   <strong style="color:#39ff9a">SCORE: <span id="finalScore">0</span></strong>
+  </div>
+
+  <button class="closeComplete"
+          onclick="document.getElementById('completeScreen').style.display='none'">
+   REVIEW INVESTIGATION
+  </button>
+ </div>
+</div>
+
+<script>
+
+/* =========================================================
+   CYBER MASTER — SIMULATION 01
+   SUSPICIOUS NETWORK ACTIVITY
+========================================================= */
+
+const tasks = [
+
+ {
+  title:"Identify Network",
+  objective:"Determine the internal network range from the available interface information.",
+  command:"network",
+  answer:"192.168.1.0/24",
+  hint:"Look at the detected network value in the network command output.",
+  xp:100,
+  scene:"NETWORK TOPOLOGY",
+  sub:"Identify the monitored internal network",
+  output:[
+   ["cyan","[+] Network interface detected"],
+   ["white","Interface : eth0"],
+   ["white","IP Address: 192.168.1.20"],
+   ["white","Subnet    : 255.255.255.0"],
+   ["white","Gateway   : 192.168.1.1"],
+   ["green","Detected Network: 192.168.1.0/24"]
+  ]
+ },
+
+ {
+  title:"Discover Hosts",
+  objective:"Determine how many active internal hosts were discovered.",
+  command:"hosts",
+  answer:"4",
+  hint:"Do not count the gateway. Count the internal devices.",
+  xp:100,
+  scene:"HOST DISCOVERY",
+  sub:"Mapping active systems inside the network",
+  output:[
+   ["cyan","[+] Host discovery completed"],
+   ["white","192.168.1.1   Gateway"],
+   ["green","192.168.1.10  Web Server"],
+   ["green","192.168.1.15  Database Server"],
+   ["green","192.168.1.25  Employee PC"],
+   ["green","192.168.1.30  Admin PC"],
+   ["yellow","Active internal hosts: 4"]
+  ]
+ },
+
+ {
+  title:"Investigate Logs",
+  objective:"Find the suspicious external source repeatedly connecting to the database server.",
+  command:"logs",
+  answer:"203.45.78.99",
+  hint:"Look for the IP address appearing repeatedly in the Source field.",
+  xp:125,
+  scene:"LOG ANALYSIS",
+  sub:"Searching connection logs for anomalies",
+  output:[
+   ["cyan","[+] Loading firewall connection logs..."],
+   ["white","TIME       SOURCE         DESTINATION"],
+   ["white","09:41:02   203.45.78.99   192.168.1.15"],
+   ["white","09:41:05   203.45.78.99   192.168.1.15"],
+   ["white","09:41:07   203.45.78.99   192.168.1.15"],
+   ["red","09:41:09   203.45.78.99   192.168.1.15"],
+   ["yellow","Repeated connection attempts detected"]
+  ]
+ },
+
+ {
+  title:"SSH Activity",
+  objective:"Identify the destination port used by the suspicious SSH connections.",
+  command:"ssh",
+  answer:"22",
+  hint:"Check the Destination Port field.",
+  xp:125,
+  scene:"SSH INVESTIGATION",
+  sub:"Examining suspicious remote access attempts",
+  output:[
+   ["cyan","[+] SSH activity identified"],
+   ["white","Source          : 203.45.78.99"],
+   ["white","Destination     : 192.168.1.15"],
+   ["white","Protocol        : TCP"],
+   ["green","Service         : SSH"],
+   ["yellow","Destination Port: 22"],
+   ["red","Failed attempts  : 47"]
+  ]
+ },
+
+ {
+  title:"Analyze Packets",
+  objective:"Identify the network protocol used by the suspicious packets.",
+  command:"packets",
+  answer:"tcp",
+  hint:"Look at the Protocol field in the packet evidence.",
+  xp:125,
+  scene:"PACKET ANALYSIS",
+  sub:"Inspecting captured network traffic",
+  output:[
+   ["cyan","[+] Packet capture loaded"],
+   ["white","Source IP      : 203.45.78.99"],
+   ["white","Destination IP : 192.168.1.15"],
+   ["white","Source Port    : 51422"],
+   ["yellow","Destination Port: 22"],
+   ["green","Protocol       : TCP"],
+   ["white","Flags          : SYN"],
+   ["red","Packet Count   : 47"]
+  ]
+ },
+
+ {
+  title:"Identify Target",
+  objective:"Identify the internal system being targeted by the suspicious activity.",
+  command:"target",
+  answer:"192.168.1.15",
+  hint:"Look at the destination address and identify the targeted host.",
+  xp:150,
+  scene:"TARGET IDENTIFICATION",
+  sub:"Tracing the activity to its destination",
+  output:[
+   ["cyan","[+] Correlating network evidence..."],
+   ["white","Suspicious Source : 203.45.78.99"],
+   ["red","Target             : 192.168.1.15"],
+   ["white","Host Role          : Database Server"],
+   ["yellow","Service             : SSH"],
+   ["yellow","Port                : 22"]
+  ]
+ },
+
+ {
+  title:"Determine Threat",
+  objective:"Determine the attack pattern represented by the repeated failed authentication attempts.",
+  command:"threat",
+  answer:"brute force",
+  hint:"47 failed authentication attempts against SSH indicate a repeated password-guessing pattern.",
+  xp:175,
+  scene:"THREAT ANALYSIS",
+  sub:"Classifying the observed attack pattern",
+  output:[
+   ["cyan","[+] Threat correlation engine"],
+   ["white","Source          : 203.45.78.99"],
+   ["white","Target          : 192.168.1.15"],
+   ["white","Service         : SSH / 22"],
+   ["red","Failed Auth     : 47"],
+   ["red","Activity Pattern: BRUTE FORCE"],
+   ["yellow","Threat Level    : HIGH"]
+  ]
+ },
+
+ {
+  title:"Final Investigation",
+  objective:"Submit the suspicious source IP identified across the complete investigation.",
+  command:"final",
+  answer:"203.45.78.99",
+  hint:"Review the investigation chain. Which external source generated the suspicious activity?",
+  xp:250,
+  scene:"FINAL INVESTIGATION",
+  sub:"Reconstructing the complete incident",
+  output:[
+   ["cyan","[+] FINAL INCIDENT REPORT"],
+   ["white","Incident ID       : CM-2026-001"],
+   ["white","Environment       : TechCorp Network"],
+   ["white","Suspicious Source : 203.45.78.99"],
+   ["white","Target            : 192.168.1.15"],
+   ["white","Service           : SSH / 22"],
+   ["white","Protocol          : TCP"],
+   ["white","Failed Attempts   : 47"],
+   ["red","Conclusion        : Potential brute-force activity"]
+  ]
+ }
+
+];
+
+let currentTask=0;
+let completed=0;
+let xp=0;
+let score=0;
+
+const taskList=document.getElementById("taskList");
+const output=document.getElementById("output");
+const commandInput=document.getElementById("commandInput");
+const answerInput=document.getElementById("answerInput");
+
+/* =========================================================
+   TASK LIST
+========================================================= */
+
+function renderTaskList(){
+
+ taskList.innerHTML="";
+
+ tasks.forEach((task,i)=>{
+
+  const div=document.createElement("div");
+
+  let state="LOCKED";
+
+  if(i<completed) state="COMPLETE";
+  else if(i===currentTask) state="ACTIVE";
+
+  div.className="task "+state.toLowerCase();
+
+  div.onclick=()=>{
+   if(i<=completed){
+    currentTask=i;
+    renderTask();
+   }
+  };
+
+  div.innerHTML=`
+   <div class="taskTop">
+    <div class="num">${i<completed?"✓":i+1}</div>
+    <div class="taskName">${task.title}</div>
+   </div>
+   <div class="taskState">${state}</div>
+  `;
+
+  taskList.appendChild(div);
+ });
+}
+
+/* =========================================================
+   RENDER CURRENT TASK
+========================================================= */
+
+function renderTask(){
+
+ const t=tasks[currentTask];
+
+ document.getElementById("objectiveTitle").textContent=t.title;
+ document.getElementById("objectiveText").textContent=t.objective;
+ document.getElementById("visualTitle").textContent=t.scene;
+ document.getElementById("sceneSub").textContent=t.sub;
+
+ document.getElementById("hint").style.display="none";
+ document.getElementById("hint").textContent=t.hint;
+
+ answerInput.value="";
+ commandInput.value="";
+
+ showIntroOutput(t);
+
+ renderTaskList();
+ updateHUD();
+
+ answerInput.focus();
+}
+
+/* =========================================================
+   TERMINAL OUTPUT
+========================================================= */
+
+function showIntroOutput(t){
+
+ output.innerHTML=`
+  <div class="cyan">╔════════════════════════════════════════════════════╗</div>
+  <div class="cyan">║ CYBER MASTER SOC TERMINAL                         ║</div>
+  <div class="cyan">╚════════════════════════════════════════════════════╝</div>
+  <br>
+  <div class="white">Current task: <b>${t.title}</b></div>
+  <div style="color:#a9b8ca;margin-top:4px">
+   Objective loaded. Use the investigation command to collect evidence.
+  </div>
+  <br>
+  <div class="green">Available command for this task: ${t.command}</div>
+  <div style="color:#718399;margin-top:3px">Type 'help' for available commands.</div>
+ `;
+}
+
+/* =========================================================
+   COMMAND
+========================================================= */
+
+function runCommand(){
+
+ const cmd=commandInput.value.trim().toLowerCase();
+
+ if(!cmd)return;
+
+ const t=tasks[currentTask];
+
+ if(cmd==="help"){
+
+  output.innerHTML=`
+   <div class="cyan">[+] AVAILABLE SOC COMMANDS</div>
+   <br>
+   <div class="green">help</div>
+   <div class="white">Show available commands</div>
+   <br>
+   <div class="green">${t.command}</div>
+   <div class="white">Investigate the current task</div>
+   <br>
+   <div class="green">clear</div>
+   <div class="white">Clear terminal</div>
+  `;
+
+  return;
+ }
+
+ if(cmd==="clear"){
+  output.innerHTML="";
+  return;
+ }
+
+ if(cmd===t.command){
+
+  output.innerHTML="";
+
+  t.output.forEach((line,i)=>{
+
+   setTimeout(()=>{
+
+    const div=document.createElement("div");
+
+    div.className=line[0];
+    div.textContent=line[1];
+
+    output.appendChild(div);
+    output.scrollTop=output.scrollHeight;
+
+   },i*90);
+
+  });
+
+  return;
+ }
+
+ output.innerHTML+=`
+  <div style="color:#ff607a;margin-top:6px">
+   [!] Unknown command: ${cmd}
+  </div>
+  <div style="color:#9aaabd">
+   Type <b>help</b> to see available commands.
+  </div>
+ `;
+
+}
+
+/* =========================================================
+   ANSWER
+========================================================= */
+
+function checkAnswer(){
+
+ const user=answerInput.value.trim().toLowerCase();
+ const correct=tasks[currentTask].answer.toLowerCase();
+
+ if(!user)return;
+
+ if(user===correct){
+
+  const t=tasks[currentTask];
+
+  xp+=t.xp;
+  score+=t.xp;
+  completed++;
+
+  output.innerHTML+=`
+   <br>
+   <div class="green">╔══════════════════════════════════════╗</div>
+   <div class="green">║ ✓ ANSWER CORRECT                    ║</div>
+   <div class="green">╚══════════════════════════════════════╝</div>
+   <div class="yellow">+${t.xp} XP   +${t.xp} SCORE</div>
+  `;
+
+  updateHUD();
+
+  if(completed>=tasks.length){
+
+   setTimeout(showComplete,700);
+   return;
+
+  }
+
+  currentTask=completed;
+
+  setTimeout(()=>{
+   renderTask();
+  },800);
+
+ }else{
+
+  output.innerHTML+=`
+   <br>
+   <div class="red">[!] ANSWER NOT CORRECT</div>
+   <div style="color:#b7c5d4">
+    Review the evidence and try again.
+   </div>
+  `;
+
+  answerInput.style.borderColor="#ff4567";
+
+  setTimeout(()=>{
+   answerInput.style.borderColor="";
+  },700);
+ }
+}
+
+/* =========================================================
+   HINT
+========================================================= */
+
+function showHint(){
+
+ const box=document.getElementById("hint");
+
+ if(box.style.display==="block"){
+  box.style.display="none";
+  return;
+ }
+
+ box.textContent="HINT: "+tasks[currentTask].hint;
+ box.style.display="block";
+}
+
+/* =========================================================
+   HUD
+========================================================= */
+
+function updateHUD(){
+
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("score").textContent=score;
+ document.getElementById("tasks").textContent=completed+" / "+tasks.length;
+
+ const percent=Math.round((completed/tasks.length)*100);
+
+ document.getElementById("progressText").textContent=percent+"%";
+ document.getElementById("progressFill").style.width=percent+"%";
+}
+
+/* =========================================================
+   COMPLETE
+========================================================= */
+
+function showComplete(){
+
+ document.getElementById("finalXP").textContent=xp;
+ document.getElementById("finalScore").textContent=score;
+ document.getElementById("completeScreen").style.display="grid";
+}
+
+/* =========================================================
+   ENTER KEY
+========================================================= */
+
+commandInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter")runCommand();
+});
+
+answerInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter")checkAnswer();
+});
+
+/* =========================================================
+   START
+========================================================= */
+
+renderTask();
+
+</script>
+
+</body>
+</html>
+

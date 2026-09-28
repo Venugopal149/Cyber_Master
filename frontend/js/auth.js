@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 javascript
 // =========================================================
 // CYBER MASTER - AUTHENTICATION
@@ -163,10 +164,18 @@ function getUserId() {
 // =========================================================
 
 document.addEventListener("DOMContentLoaded", () => {
+=======
+// ==========================================
+// CYBER MASTER - AUTHENTICATION
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+>>>>>>> Stashed changes
 
     const loginForm = document.getElementById("loginForm");
 
     if (!loginForm) {
+<<<<<<< Updated upstream
         return;
     }
 
@@ -218,3 +227,217 @@ window.CyberMasterAuth = {
     getUserId
 };
 ```
+=======
+        console.log("Login form not found.");
+        return;
+    }
+
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    const showPassword = document.getElementById("showPassword");
+
+    const userRole = document.getElementById("userRole");
+    const adminRole = document.getElementById("adminRole");
+
+    // Default role
+    let selectedRole = "user";
+
+    // ==========================================
+    // USER ROLE
+    // ==========================================
+
+    if (userRole) {
+        userRole.addEventListener("click", function () {
+
+            selectedRole = "user";
+
+            userRole.classList.add("active");
+
+            if (adminRole) {
+                adminRole.classList.remove("active");
+            }
+
+            console.log("Selected role: USER");
+        });
+    }
+
+    // ==========================================
+    // ADMIN ROLE
+    // ==========================================
+
+    if (adminRole) {
+        adminRole.addEventListener("click", function () {
+
+            selectedRole = "admin";
+
+            adminRole.classList.add("active");
+
+            if (userRole) {
+                userRole.classList.remove("active");
+            }
+
+            console.log("Selected role: ADMIN");
+        });
+    }
+
+    // ==========================================
+    // SHOW / HIDE PASSWORD
+    // ==========================================
+
+    if (showPassword && passwordInput) {
+
+        showPassword.addEventListener("change", function () {
+
+            if (showPassword.checked) {
+                passwordInput.type = "text";
+            } else {
+                passwordInput.type = "password";
+            }
+
+        });
+    }
+
+    // ==========================================
+    // LOGIN FORM
+    // ==========================================
+
+    loginForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        // ======================================
+        // VALIDATION
+        // ======================================
+
+        if (email === "") {
+            alert("Please enter your email.");
+            return;
+        }
+
+        if (password === "") {
+            alert("Please enter your password.");
+            return;
+        }
+
+        console.log("Login started");
+        console.log("Email:", email);
+        console.log("Role:", selectedRole);
+
+        // ======================================
+        // LOGIN BUTTON
+        // ======================================
+
+        const loginButton =
+            loginForm.querySelector('button[type="submit"]');
+
+        if (loginButton) {
+            loginButton.disabled = true;
+            loginButton.innerText = "CONNECTING...";
+        }
+
+        try {
+
+            // ==================================
+            // CONNECT TO FLASK BACKEND
+            // ==================================
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/login",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        role: selectedRole
+                    })
+                }
+            );
+
+            // ==================================
+            // READ SERVER RESPONSE
+            // ==================================
+
+            const data = await response.json();
+
+            console.log("Server response:", data);
+
+            // ==================================
+            // SUCCESS
+            // ==================================
+
+            if (response.ok && data.success) {
+
+                alert("Login successful!");
+
+                // Save user information
+                localStorage.setItem(
+                    "cyberMasterUser",
+                    JSON.stringify(data.user || {
+                        email: email,
+                        role: selectedRole
+                    })
+                );
+
+                localStorage.setItem(
+                    "cyberMasterLoggedIn",
+                    "true"
+                );
+
+                localStorage.setItem(
+                    "cyberMasterRole",
+                    selectedRole
+                );
+
+                // Go to dashboard
+                window.location.href = "dashboard.html";
+
+            } else {
+
+                // ==================================
+                // LOGIN FAILED
+                // ==================================
+
+                alert(
+                    data.message ||
+                    data.error ||
+                    "Invalid email, password, or role."
+                );
+
+                if (loginButton) {
+                    loginButton.disabled = false;
+                    loginButton.innerText = "LOGIN";
+                }
+            }
+
+        } catch (error) {
+
+            // ==================================
+            // SERVER CONNECTION ERROR
+            // ==================================
+
+            console.error("Login error:", error);
+
+            alert(
+                "Cannot connect to Cyber Master server.\n\n" +
+                "Please make sure the Flask backend is running."
+            );
+
+            if (loginButton) {
+                loginButton.disabled = false;
+                loginButton.innerText = "LOGIN";
+            }
+        }
+
+    });
+
+});
+>>>>>>> Stashed changes
