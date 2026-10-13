@@ -1,12 +1,22 @@
 from pathlib import Path
+from importlib.util import module_from_spec, spec_from_file_location
 from flask import Flask, jsonify, request
 from system_vulnerabilities import check_system_vulnerabilities
 from dashboard import get_dashboard_data
 from password_security import analyze_password
 from routes.auth import authenticate_user, register_user
 from routes.progress import progress_bp
-from routes.practice-lab import lab_bp
 from lessons.lesson_routes import lesson_bp
+
+# The existing Practice Lab module uses a hyphenated filename, so load its
+# blueprint explicitly until the project is reorganized into import-safe names.
+_lab_module_path = Path(__file__).resolve().parent / "routes" / "practice-lab.py"
+_lab_spec = spec_from_file_location("practice_lab_routes", _lab_module_path)
+if _lab_spec is None or _lab_spec.loader is None:
+    raise RuntimeError("Unable to load Practice Lab routes.")
+_lab_module = module_from_spec(_lab_spec)
+_lab_spec.loader.exec_module(_lab_module)
+lab_bp = _lab_module.lab_bp
 
 
 def create_app():
