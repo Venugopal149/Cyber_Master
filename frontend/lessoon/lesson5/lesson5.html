@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Lesson 5 | Network Security</title>
+    <link rel="stylesheet" href="lesson5.css">
+    <script src="lesson5.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="../../dashboard.html">
+        <span class="logo">CM</span>
+        <span>CYBER <b>MASTER</b></span>
+    </a>
+    <div class="lesson-label">LEARNING MODULE <span>05 / 20</span></div>
+    <a class="home-link" href="../lessons.html">All Lessons</a>
+</header>
+
+<div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+
+<main class="container">
+    <section class="hero">
+        <div class="eyebrow">CYBERSECURITY AWARENESS // LESSON 05</div>
+        <h1>Network <span>Security</span></h1>
+        <p>Learn how computers communicate, how networks are protected, and how to identify common network security risks.</p>
+        <div class="hero-tags">
+            <span>Beginner Friendly</span><span>10 Quiz Questions</span>
+            <span>Practical Examples</span><span>Safe Learning</span>
+        </div>
+    </section>
+
+    <section class="content-grid">
+        <aside class="side-panel">
+            <h2>LESSON CONTENT</h2>
+            <a href="#intro">01. Introduction</a>
+            <a href="#basics">02. Network Basics</a>
+            <a href="#devices">03. Network Devices</a>
+            <a href="#models">04. OSI & TCP/IP</a>
+            <a href="#threats">05. Network Threats</a>
+            <a href="#firewall">06. Firewalls</a>
+            <a href="#wifi">07. Wi-Fi Security</a>
+            <a href="#protocols">08. Network Protocols</a>
+            <a href="#defense">09. Protection</a>
+            <a href="#response">10. Incident Response</a>
+            <a href="#case">11. Case Study</a>
+            <a href="#terms">12. Key Terms</a>
+            <a href="#quiz">13. Quiz</a>
+        </aside>
+
+        <div class="lesson-main">
+            <section class="lesson-card" id="intro">
+                <div class="section-number">01</div>
+                <h2>What Is Network Security?</h2>
+                <p><strong>Network security</strong> is the process of protecting computer networks, connected devices, and information from unauthorized access, misuse, disruption, or theft.</p>
+                <p>Networks allow computers, phones, servers, printers, and other devices to communicate. Security controls help ensure that only authorized users and devices can access the resources they need.</p>
+                <div class="info-box"><strong>Example:</strong> A college uses Wi-Fi passwords, firewalls, access permissions, and software updates to protect its computers and student information.</div>
+                <h3>Three important security goals</h3>
+                <ul class="detail-list">
+                    <li><strong>Confidentiality:</strong> Information is available only to authorized people.</li>
+                    <li><strong>Integrity:</strong> Information remains accurate and is not changed without permission.</li>
+                    <li><strong>Availability:</strong> Systems and information are accessible when needed.</li>
+                </ul>
+            </section>
+
+            <section class="lesson-card" id="basics">
+                <div class="section-number">02</div>
+                <h2>Network Fundamentals</h2>
+                <p>A computer network is a group of connected devices that exchange information and share resources.</p>
+                <div class="topic">
+                    <h3>LAN — Local Area Network</h3>
+                    <p>Connects devices within a limited area, such as a home, office, computer lab, or college building.</p>
+                </div>
+                <div class="topic">
+                    <h3>WAN — Wide Area Network</h3>
+                    <p>Connects networks over large geographical areas. The internet is the most familiar example of a global network.</p>
+                </div>
+                <div class="topic">
+                    <h3>IP Address</h3>
+                    <p>An Internet Protocol address identifies a network interface for communication. IPv4 addresses look like <code>192.168.1.10</code>; IPv6 addresses use a longer hexadecimal format.</p>
+                </div>
+                <div class="topic">
+                    <h3>MAC Address</h3>
+                    <p>A MAC address is a link-layer address used for communication on many local networks. It is different from an IP address.</p>
+                </div>
+                <div class="topic">
+                    <h3>Packet</h3>
+                    <p>Network data is commonly divided into smaller units for transmission. These units carry information used to deliver and reassemble the data.</p>
+                </div>
+                <div class="info-box">A simple way to remember it: IP addresses help route traffic between networks, while MAC addresses are used for local link communication.</div>
+            </section>
+
+            <section class="lesson-card" id="devices">
+                <div class="section-number">03</div>
+                <h2>Important Network Devices</h2>
+                <div class="topic">
+                    <h3>Router</h3>
+                    <p>Forwards traffic between different networks. A home router often connects a local network to the internet.</p>
+                </div>
+                <div class="topic">
+                    <h3>Switch</h3>
+                    <p>Connects devices within a local network and forwards Ethernet frames using learned MAC-address information.</p>
+                </div>
+                <div class="topic">
+                    <h3>Modem</h3>
+                    <p>Provides a connection to an internet service using the technology supplied by the internet provider.</p>
+                </div>
+                <div class="topic">
+                    <h3>Firewall</h3>
+                    <p>Allows or blocks network traffic according to security rules.</p>
+                </div>
+                <div class="topic">
+                    <h3>Wireless Access Point</h3>
+                    <p>Allows wireless devices to connect to a network over Wi-Fi.</p>
+                </div>
+                <div class="topic">
+                    <h3>IDS and IPS</h3>
+                    <p>An Intrusion Detection System (IDS) identifies suspicious activity and raises alerts. An Intrusion Prevention System (IPS) can also block certain detected activity.</p>
+                </div>
+            </section>
+
+            <section class="lesson-card" id="models">
+                <div class="section-number">04</div>
+                <h2>OSI Model and TCP/IP Model</h2>
+                <p>Network models help explain how information travels between devices. The OSI model has seven conceptual layers.</p>
+                <div class="topic"><h3>Layer 7 — Application</h3><p>Network services used by applications, such as HTTP and DNS.</p></div>
+                <div class="topic"><h3>Layer 6 — Presentation</h3><p>Represents data formatting, encoding, and related transformations in the OSI model.</p></div>
+                <div class="topic"><h3>Layer 5 — Session</h3><p>Describes the management of communication sessions.</p></div>
+                <div class="topic"><h3>Layer 4 — Transport</h3><p>Protocols such as TCP and UDP support communication between applications.</p></div>
+                <div class="topic"><h3>Layer 3 — Network</h3><p>IP addressing and routing help data travel between networks.</p></div>
+                <div class="topic"><h3>Layer 2 — Data Link</h3><p>Local network delivery uses frames and link-layer addresses.</p></div>
+                <div class="topic"><h3>Layer 1 — Physical</h3><p>Signals travel through cables, radio waves, and other physical media.</p></div>
+                <div class="info-box"><strong>Remember:</strong> The OSI model is a learning framework. Real-world TCP/IP networking groups some of these responsibilities differently.</div>
+                <h3>Simple communication example</h3>
+                <div class="flow">
+                    <div class="flow-step"><span>01</span><strong>Your Device</strong><p>Creates a request from an application.</p></div>
+                    <div class="flow-step"><span>02</span><strong>Router</strong><p>Forwards traffic toward the destination network.</p></div>
+                    <div class="flow-step"><span>03</span><strong>Server</strong><p>Receives and processes the request.</p></div>
+                    <div class="flow-step"><span>04</span><strong>Response</strong><p>Data returns to your application.</p></div>
+                </div>
+            </section>
+
+            <section class="lesson-card" id="threats">
+                <div class="section-number">05</div>
+                <h2>Common Network Security Threats</h2>
+                <div class="topic"><h3>Unauthorized Access</h3><p>A person or device accesses a network or resource without permission. Strong authentication and access controls help reduce this risk.</p></div>
+                <div class="topic"><h3>Phishing</h3><p>Fake messages or websites trick people into revealing credentials or opening unsafe content.</p></div>
+                <div class="topic"><h3>Denial of Service (DoS)</h3><p>An attempt to overwhelm a service so legitimate users cannot access it. A distributed attack may involve many devices and is called DDoS.</p></div>
+                <div class="topic"><h3>Man-in-the-Middle Risk</h3><p>An attacker may attempt to intercept or alter communication. Encryption and proper certificate validation help protect connections.</p></div>
+                <div class="topic"><h3>Packet Sniffing</h3><p>Network analysis tools can inspect traffic. Authorized analysis helps troubleshoot systems, but unauthorized interception can expose private data.</p></div>
+                <div class="topic"><h3>Rogue Wi-Fi Access Point</h3><p>An untrusted wireless access point may imitate a legitimate network or collect information from careless users.</p></div>
+                <div class="topic"><h3>Misconfiguration</h3><p>Weak passwords, unnecessary open services, and incorrect access rules can expose systems even when no software bug exists.</p></div>
+                <div class="warning-box">Only test networks and devices you own or have explicit permission to assess.</div>
+            </section>
+
+            <section class="lesson-card" id="firewall">
+                <div class="section-number">06</div>
+                <h2>Firewalls and Network Monitoring</h2>
+                <p>A firewall applies rules to network traffic. Rules may consider source, destination, protocol, port, connection state, or application.</p>
+                <div class="topic"><h3>Inbound Traffic</h3><p>Traffic entering a device or network. Rules should allow only the services that are required.</p></div>
+                <div class="topic"><h3>Outbound Traffic</h3><p>Traffic leaving a device or network. Monitoring can help identify unusual connections.</p></div>
+                <div class="topic"><h3>Default Deny</h3><p>A security approach in which traffic is blocked unless an explicit rule allows it, where appropriate for the environment.</p></div>
+                <div class="topic"><h3>Network Logs</h3><p>Logs record events such as connections, authentication attempts, firewall decisions, and alerts. Analysts use them to investigate unusual activity.</p></div>
+                <div class="info-box">A firewall is important, but it cannot prevent every threat. Updates, strong authentication, monitoring, backups, and user awareness are also necessary.</div>
+            </section>
+
+            <section class="lesson-card" id="wifi">
+                <div class="section-number">07</div>
+                <h2>Wi-Fi Security</h2>
+                <p>Wireless networks use radio signals, so proper configuration and careful connection choices are important.</p>
+                <ul class="detail-list">
+                    <li>Use WPA2-AES or WPA3 security where supported.</li>
+                    <li>Set a strong, unique Wi-Fi password.</li>
+                    <li>Change default router administrator credentials.</li>
+                    <li>Keep router firmware updated.</li>
+                    <li>Disable features you do not need, such as unnecessary remote administration.</li>
+                    <li>Use a guest network for visitors and suitable smart devices.</li>
+                    <li>Avoid entering sensitive information on unexpected or untrusted Wi-Fi portals.</li>
+                    <li>Use HTTPS websites and keep device software updated.</li>
+                </ul>
+                <h3>Public Wi-Fi safety</h3>
+                <p>Confirm the network name with the venue when possible. Be cautious with sensitive activity on networks you do not trust, and never ignore browser certificate warnings.</p>
+            </section>
+
+            <section class="lesson-card" id="protocols">
+                <div class="section-number">08</div>
+                <h2>Common Network Protocols and Ports</h2>
+                <p>Protocols define how devices exchange information. Ports help identify network services on a host.</p>
+                <table>
+                    <thead><tr><th>Protocol</th><th>Common Port</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td>HTTP</td><td>80</td><td>Web traffic without transport encryption</td></tr>
+                        <tr><td>HTTPS</td><td>443</td><td>Encrypted web communication using TLS</td></tr>
+                        <tr><td>DNS</td><td>53</td><td>Resolves domain names to network information</td></tr>
+                        <tr><td>SSH</td><td>22</td><td>Secure remote login and administration</td></tr>
+                        <tr><td>SMTP</td><td>25</td><td>Email transfer between mail servers</td></tr>
+                        <tr><td>RDP</td><td>3389</td><td>Remote Desktop access on Windows systems</td></tr>
+                    </tbody>
+                </table>
+                <p class="muted">These are common default ports, not guarantees. Services can be configured to use different ports.</p>
+                <h3>DNS in simple words</h3>
+                <p>DNS helps translate a human-readable domain name into information used to locate a service. For example, when you visit a website, your device may use DNS to find the server's IP address.</p>
+                <h3>TCP versus UDP</h3>
+                <div class="topic"><h3>TCP</h3><p>Provides an ordered, reliable byte stream between applications. It is used by many web and email services.</p></div>
+                <div class="topic"><h3>UDP</h3><p>Sends datagrams without TCP's built-in delivery and ordering guarantees. It is used by services such as DNS and many real-time applications.</p></div>
+            </section>
+
+            <section class="lesson-card" id="defense">
+                <div class="section-number">09</div>
+                <h2>How to Protect a Network</h2>
+                <div class="protection-grid">
+                    <div class="protection-item"><span>🔑</span><h3>Strong Authentication</h3><p>Use unique passwords and multi-factor authentication for important accounts.</p></div>
+                    <div class="protection-item"><span>🔄</span><h3>Regular Updates</h3><p>Patch operating systems, routers, applications, and network devices.</p></div>
+                    <div class="protection-item"><span>🧱</span><h3>Firewall Rules</h3><p>Restrict unnecessary traffic and review rules periodically.</p></div>
+                    <div class="protection-item"><span>📊</span><h3>Monitoring</h3><p>Review logs and investigate unusual connections or authentication activity.</p></div>
+                    <div class="protection-item"><span>🔒</span><h3>Encryption</h3><p>Use secure protocols to protect information while it travels across networks.</p></div>
+                    <div class="protection-item"><span>🧩</span><h3>Network Segmentation</h3><p>Separate systems into appropriate network areas to limit unnecessary access.</p></div>
+                    <div class="protection-item"><span>💾</span><h3>Backups</h3><p>Maintain protected backups and test recovery procedures.</p></div>
+                    <div class="protection-item"><span>🎓</span><h3>User Awareness</h3><p>Teach users to identify phishing and report suspicious behavior.</p></div>
+                </div>
+            </section>
+
+            <section class="lesson-card" id="response">
+                <div class="section-number">10</div>
+                <h2>What to Do During a Network Incident</h2>
+                <ol class="detail-list numbered">
+                    <li><strong>Identify:</strong> Record the alert, affected device, time, and observed behavior.</li>
+                    <li><strong>Report:</strong> Notify the authorized IT or security team.</li>
+                    <li><strong>Contain:</strong> Follow approved procedures to limit further access or spread.</li>
+                    <li><strong>Investigate:</strong> Review relevant logs and system information while preserving evidence.</li>
+                    <li><strong>Recover:</strong> Fix the cause, restore trusted systems, and verify that services operate safely.</li>
+                    <li><strong>Improve:</strong> Document lessons learned and strengthen controls.</li>
+                </ol>
+                <div class="warning-box">Do not scan, disconnect, or change systems at school or work without authorization. Follow the organization's incident response instructions.</div>
+            </section>
+
+            <section class="lesson-card" id="case">
+                <div class="section-number">11</div>
+                <h2>Case Study: Unusual College Network Activity</h2>
+                <p>A college IT team notices repeated login failures and unusual traffic involving a computer in a lab.</p>
+                <div class="case-grid">
+                    <div><h3>Incorrect Response</h3><p>Ignore the alerts, share passwords, or randomly delete logs and files.</p></div>
+                    <div><h3>Responsible Response</h3><p>Record the alert, notify the authorized team, investigate logs, and contain the affected system according to policy.</p></div>
+                </div>
+                <h3>What should the analyst check?</h3>
+                <ul class="detail-list">
+                    <li>Which device and account are involved?</li>
+                    <li>When did the unusual activity begin?</li>
+                    <li>Are there related authentication or firewall alerts?</li>
+                    <li>Is the activity expected and authorized?</li>
+                    <li>What evidence is needed before deciding on a response?</li>
+                </ul>
+            </section>
+
+            <section class="lesson-card" id="terms">
+                <div class="section-number">12</div>
+                <h2>Important Network Security Terms</h2>
+                <div class="topic"><h3>IP Address</h3><p>A network-layer address used to identify an interface for IP communication.</p></div>
+                <div class="topic"><h3>Port</h3><p>A number used by transport protocols to identify an application endpoint.</p></div>
+                <div class="topic"><h3>Packet Sniffer</h3><p>A tool that captures and analyzes network traffic when used with appropriate permission.</p></div>
+                <div class="topic"><h3>Encryption</h3><p>Transforms information so it cannot be readily understood without the required key.</p></div>
+                <div class="topic"><h3>VPN</h3><p>A Virtual Private Network creates a protected tunnel between endpoints across an underlying network.</p></div>
+                <div class="topic"><h3>IDS</h3><p>An Intrusion Detection System monitors activity for suspicious behavior and raises alerts.</p></div>
+                <div class="topic"><h3>IPS</h3><p>An Intrusion Prevention System can take action to block detected suspicious traffic.</p></div>
+                <div class="topic"><h3>Network Segmentation</h3><p>Divides a network into smaller sections with controlled communication between them.</p></div>
+            </section>
+
+            <section class="lesson-card" id="summary">
+                <div class="section-number">SUMMARY</div>
+                <h2>Lesson Summary</h2>
+                <ul class="detail-list">
+                    <li>Network security protects devices, information, and communication.</li>
+                    <li>Routers, switches, firewalls, and access points have different roles.</li>
+                    <li>The OSI model helps explain networking in seven layers.</li>
+                    <li>Phishing, unauthorized access, misconfiguration, and denial-of-service attacks are common risks.</li>
+                    <li>Firewalls, encryption, updates, strong authentication, and monitoring help reduce risk.</li>
+                    <li>Network testing must be authorized and incident response should follow approved procedures.</li>
+                </ul>
+                <p class="final-note">Ready? Test your network security knowledge below.</p>
+            </section>
+
+            <section class="quiz-section" id="quiz">
+                <div class="section-number">13</div>
+                <div class="eyebrow">KNOWLEDGE CHECK</div>
+                <h2>Lesson 5 Quiz</h2>
+                <p>Answer all 10 questions. You need at least 7 correct answers to pass.</p>
+
+                <form id="quizForm">
+                    <fieldset class="question">
+                        <legend>1. What is the main purpose of network security?</legend>
+                        <label><input type="radio" name="q0" value="0"> Protect networks, devices, and information</label>
+                        <label><input type="radio" name="q0" value="1"> Make every password public</label>
+                        <label><input type="radio" name="q0" value="2"> Increase screen brightness</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>2. Which device forwards traffic between networks?</legend>
+                        <label><input type="radio" name="q1" value="0"> Keyboard</label>
+                        <label><input type="radio" name="q1" value="1"> Router</label>
+                        <label><input type="radio" name="q1" value="2"> Monitor</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>3. How many layers are in the OSI model?</legend>
+                        <label><input type="radio" name="q2" value="0"> Four</label>
+                        <label><input type="radio" name="q2" value="1"> Five</label>
+                        <label><input type="radio" name="q2" value="2"> Seven</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>4. What does a firewall do?</legend>
+                        <label><input type="radio" name="q3" value="0"> Repairs a broken monitor</label>
+                        <label><input type="radio" name="q3" value="1"> Filters network traffic using rules</label>
+                        <label><input type="radio" name="q3" value="2"> Creates documents</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>5. Which protocol commonly protects web traffic using TLS?</legend>
+                        <label><input type="radio" name="q4" value="0"> HTTPS</label>
+                        <label><input type="radio" name="q4" value="1"> HTTP only</label>
+                        <label><input type="radio" name="q4" value="2"> FTP without encryption</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>6. What does DNS help do?</legend>
+                        <label><input type="radio" name="q5" value="0"> Charge a laptop</label>
+                        <label><input type="radio" name="q5" value="1"> Create a strong password</label>
+                        <label><input type="radio" name="q5" value="2"> Resolve domain names into network information</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>7. What does an IDS primarily do?</legend>
+                        <label><input type="radio" name="q6" value="0"> Replace all routers</label>
+                        <label><input type="radio" name="q6" value="1"> Detect suspicious activity and raise alerts</label>
+                        <label><input type="radio" name="q6" value="2"> Store photographs only</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>8. Which practice improves Wi-Fi security?</legend>
+                        <label><input type="radio" name="q7" value="0"> Keep default administrator passwords</label>
+                        <label><input type="radio" name="q7" value="1"> Use strong credentials and modern Wi-Fi security</label>
+                        <label><input type="radio" name="q7" value="2"> Disable all security updates</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>9. What is network segmentation?</legend>
+                        <label><input type="radio" name="q8" value="0"> Dividing a network into sections with controlled communication</label>
+                        <label><input type="radio" name="q8" value="1"> Sharing one password with everyone</label>
+                        <label><input type="radio" name="q8" value="2"> Deleting network logs</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>10. What should you do if you notice suspicious activity on a college network?</legend>
+                        <label><input type="radio" name="q9" value="0"> Ignore it</label>
+                        <label><input type="radio" name="q9" value="1"> Randomly delete system files</label>
+                        <label><input type="radio" name="q9" value="2"> Report it to the authorized IT/security team</label>
+                    </fieldset>
+
+                    <div class="quiz-actions">
+                        <button type="button" id="checkBtn">Check Answers</button>
+                        <button type="button" id="resetBtn" class="secondary-btn">Try Again</button>
+                    </div>
+                </form>
+
+                <div id="result" class="result" aria-live="polite"></div>
+
+                <div class="navigation">
+                    <a class="nav-btn secondary-btn" href="../lesson4/lesson4.html">← Previous Lesson</a>
+                    <a class="nav-btn locked" href="../lesson6/lesson6.html" id="continueBtn">Continue to Lesson 6 →</a>
+                </div>
+                <p class="muted center">Pass mark: 7 out of 10. Complete the quiz to unlock the next lesson.</p>
+            </section>
+        </div>
+    </section>
+
+    <footer>CYBER MASTER <span>•</span> LEARN SMART. STAY SAFE.</footer>
+</main>
+</body>
+</html>
