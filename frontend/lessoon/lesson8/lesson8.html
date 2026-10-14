@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Lesson 8 | Data Privacy</title>
+    <link rel="stylesheet" href="lesson8.css">
+    <script src="lesson8.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">CM</div>
+        <div>CYBER MASTER<small>CYBERSECURITY ACADEMY</small></div>
+    </div>
+    <div class="module">MODULE 08 // DATA PRIVACY</div>
+    <a class="back-link" href="../lessons.html">← All Lessons</a>
+</header>
+
+<section class="hero">
+    <span class="hero-tag">LESSON 08 • PROTECT PERSONAL INFORMATION</span>
+    <h1>Understanding <span>Data Privacy</span></h1>
+    <p>Learn how personal information is collected, stored, shared and protected. Explore privacy risks, encryption, access control, data breaches and safe digital practices.</p>
+    <div class="hero-stats">
+        <span>📚 24 Learning Topics</span>
+        <span>🧠 10 Quiz Questions</span>
+        <span>🛡️ Beginner Level</span>
+        <span>⚡ Module 08</span>
+    </div>
+</section>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>LESSON CONTENT</h3>
+    <a href="#intro">01. Introduction</a>
+    <a href="#personal">02. Personal Data</a>
+    <a href="#sensitive">03. Sensitive Data</a>
+    <a href="#privacysecurity">04. Privacy vs Security</a>
+    <a href="#collection">05. Data Collection</a>
+    <a href="#consent">06. Consent</a>
+    <a href="#cookies">07. Cookies and Tracking</a>
+    <a href="#social">08. Social Media Privacy</a>
+    <a href="#permissions">09. App Permissions</a>
+    <a href="#breaches">10. Data Breaches</a>
+    <a href="#identity">11. Identity Theft</a>
+    <a href="#encryption">12. Encryption</a>
+    <a href="#laws">13. Privacy Laws</a>
+    <a href="#rights">14. Privacy Rights</a>
+    <a href="#lifecycle">15. Data Lifecycle</a>
+    <a href="#cloud">16. Cloud Privacy</a>
+    <a href="#ai">17. AI and Privacy</a>
+    <a href="#case">18. Case Study</a>
+    <a href="#bestpractices">19. Best Practices</a>
+    <a href="#privacy-threats">20. Privacy Threats</a>
+    <a href="#anonymization">21. Anonymization</a>
+    <a href="#access-control">22. Access Control</a>
+    <a href="#incident-response">23. Breach Response</a>
+    <a href="#privacy-checklist">24. Privacy Checklist</a>
+    <a href="#quiz">Final Quiz</a>
+</aside>
+
+<main class="content">
+
+<!-- TOPIC 1 -->
+<section class="lesson-card" id="intro">
+    <span class="section-number">TOPIC 01</span>
+    <h2>What Is Data Privacy?</h2>
+    <p>Data privacy means having appropriate control over how personal information is collected, used, stored and shared. It helps people understand how organizations handle their information.</p>
+
+    <div class="info-grid">
+        <article class="mini-card">
+            <div class="mini-icon">👤</div>
+            <h3>Personal Control</h3>
+            <p>Understand and manage how your information is used.</p>
+        </article>
+        <article class="mini-card">
+            <div class="mini-icon">🔒</div>
+            <h3>Confidentiality</h3>
+            <p>Prevent unauthorized people from accessing private information.</p>
+        </article>
+        <article class="mini-card">
+            <div class="mini-icon">📋</div>
+            <h3>Transparency</h3>
+            <p>Organizations should explain their data practices clearly.</p>
+        </article>
+        <article class="mini-card">
+            <div class="mini-icon">⚖️</div>
+            <h3>Accountability</h3>
+            <p>Organizations should handle personal data responsibly.</p>
+        </article>
+    </div>
+
+    <div class="note">Example: A shopping app may need your delivery address, but it should explain why it collects that information.</div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="lesson-card" id="personal">
+    <span class="section-number">TOPIC 02</span>
+    <h2>What Is Personal Data?</h2>
+    <p>Personal data is information that identifies a person or can be linked to them directly or indirectly.</p>
+
+    <div class="term-grid">
+        <article class="term"><h3>Identity Details</h3><p>Name, date of birth and identification numbers.</p></article>
+        <article class="term"><h3>Contact Details</h3><p>Email address, telephone number and home address.</p></article>
+        <article class="term"><h3>Online Information</h3><p>Account identifiers, IP addresses and online activity, depending on context.</p></article>
+        <article class="term"><h3>Financial Information</h3><p>Bank account details and transaction records.</p></article>
+        <article class="term"><h3>Location Data</h3><p>Information about where a device or person has been.</p></article>
+        <article class="term"><h3>Images and Records</h3><p>Photographs, recordings and documents linked to a person.</p></article>
+    </div>
+
+    <div class="note">Information that does not identify someone by itself can sometimes identify them when combined with other data.</div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="lesson-card" id="sensitive">
+    <span class="section-number">TOPIC 03</span>
+    <h2>Sensitive Personal Information</h2>
+    <p>Some information can create greater privacy risks if exposed or misused. Its legal classification depends on the applicable law.</p>
+
+    <div class="info-grid">
+        <article class="mini-card"><h3>Financial Records</h3><p>Banking details, payment information and financial history.</p></article>
+        <article class="mini-card"><h3>Health Information</h3><p>Medical records, prescriptions and health-related details.</p></article>
+        <article class="mini-card"><h3>Biometric Information</h3><p>Information derived from fingerprints or facial recognition.</p></article>
+        <article class="mini-card"><h3>Authentication Secrets</h3><p>Passwords, recovery codes and private cryptographic keys.</p></article>
+    </div>
+
+    <p>Protect sensitive information with restricted access, secure storage and appropriate safeguards.</p>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="lesson-card" id="privacysecurity">
+    <span class="section-number">TOPIC 04</span>
+    <h2>Data Privacy vs Data Security</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Feature</th><th>Data Privacy</th><th>Data Security</th></tr></thead>
+            <tbody>
+                <tr><td>Main concern</td><td>How information is collected and used</td><td>How information is protected</td></tr>
+                <tr><td>Key question</td><td>Should this data be collected or shared?</td><td>How do we prevent unauthorized access?</td></tr>
+                <tr><td>Example</td><td>Reviewing optional tracking consent</td><td>Encrypting stored information</td></tr>
+                <tr><td>Purpose</td><td>Responsible handling of data</td><td>Protection against threats</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note">A system can be secure against hackers but still invade privacy if it collects or shares more personal information than necessary.</div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="lesson-card" id="collection">
+    <span class="section-number">TOPIC 05</span>
+    <h2>How Is Data Collected?</h2>
+
+    <div class="use-grid">
+        <article class="use-card"><h3>📝 Forms</h3><p>Registration forms may request a name, email or phone number.</p></article>
+        <article class="use-card"><h3>🍪 Cookies</h3><p>Websites may remember settings or track activity.</p></article>
+        <article class="use-card"><h3>📱 Applications</h3><p>Apps may collect information according to their features and permissions.</p></article>
+        <article class="use-card"><h3>🛒 Transactions</h3><p>Online purchases create order and payment records.</p></article>
+        <article class="use-card"><h3>📊 Analytics</h3><p>Services may collect usage events to understand product activity.</p></article>
+        <article class="use-card"><h3>📍 Devices</h3><p>Location and device information may be collected when enabled.</p></article>
+    </div>
+
+    <h3>Data Minimization</h3>
+    <p>Organizations should collect only the personal data needed for a clearly explained and legitimate purpose. Collecting unnecessary data increases storage costs and the potential impact of a breach.</p>
+</section>
+
+<!-- TOPIC 6 -->
+<section class="lesson-card" id="consent">
+    <span class="section-number">TOPIC 06</span>
+    <h2>Consent and Privacy Notices</h2>
+    <p>Consent is permission for a particular data-processing activity. Where consent is the applicable legal basis, it must meet the requirements of the relevant law.</p>
+
+    <div class="flow">
+        <div class="flow-box">Explain<small>What data is needed?</small></div>
+        <span>→</span>
+        <div class="flow-box">Choose<small>Review available options</small></div>
+        <span>→</span>
+        <div class="flow-box">Manage<small>Change choices when permitted</small></div>
+    </div>
+
+    <ul>
+        <li>Read privacy notices before sharing important information.</li>
+        <li>Check whether optional permissions can be declined.</li>
+        <li>Look for ways to withdraw consent when applicable.</li>
+        <li>Understand why information is being collected.</li>
+        <li>Remember that consent does not make every use of data appropriate.</li>
+    </ul>
+</section>
+
+<!-- TOPIC 7 -->
+<section class="lesson-card" id="cookies">
+    <span class="section-number">TOPIC 07</span>
+    <h2>Cookies and Online Tracking</h2>
+    <p>Cookies are small pieces of data stored by a browser. Websites may use them to remember preferences, maintain sessions or support analytics and advertising.</p>
+
+    <div class="key-grid">
+        <article class="key-card public"><h3>Essential Cookies</h3><p>May support login sessions, shopping carts or core website features.</p></article>
+        <article class="key-card private"><h3>Optional Tracking</h3><p>May support analytics or personalized advertising, subject to applicable requirements.</p></article>
+    </div>
+
+    <h3>Protect Your Privacy</h3>
+    <ul>
+        <li>Review cookie settings on websites.</li>
+        <li>Remove unwanted cookies through browser settings.</li>
+        <li>Limit third-party tracking where your browser allows it.</li>
+        <li>Private browsing does not make you completely anonymous online.</li>
+    </ul>
+</section>
+
+<!-- TOPIC 8 -->
+<section class="lesson-card" id="social">
+    <span class="section-number">TOPIC 08</span>
+    <h2>Social Media Privacy</h2>
+    <p>Posts, comments, photographs and profile information may reveal details about your daily life. Deleted content may already have been copied or saved by others.</p>
+
+    <div class="check-grid">
+        <div>✓ Review who can see your posts.</div>
+        <div>✓ Never publish passwords or verification codes.</div>
+        <div>✓ Be careful with live location sharing.</div>
+        <div>✓ Review tagged photographs and mentions.</div>
+        <div>✓ Check who can search for your profile.</div>
+        <div>✓ Be cautious with unknown friend requests.</div>
+    </div>
+
+    <div class="note">Before posting, ask yourself whether you would be comfortable if the information were shared outside your intended audience.</div>
+</section>
+
+<!-- TOPIC 9 -->
+<section class="lesson-card" id="permissions">
+    <span class="section-number">TOPIC 09</span>
+    <h2>Mobile App Permissions</h2>
+    <p>App permissions control access to device features and data. Applications should have a reasonable purpose for requesting each permission.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Permission</th><th>Possible Purpose</th><th>Privacy Check</th></tr></thead>
+            <tbody>
+                <tr><td>Location</td><td>Maps and navigation</td><td>Does the app need location access?</td></tr>
+                <tr><td>Camera</td><td>Taking photographs</td><td>Is access needed for this feature?</td></tr>
+                <tr><td>Microphone</td><td>Voice recording or calls</td><td>Can access be limited to use time?</td></tr>
+                <tr><td>Contacts</td><td>Finding known contacts</td><td>Is address-book access necessary?</td></tr>
+                <tr><td>Photos and Files</td><td>Choosing or uploading documents</td><td>Can access be limited to selected files?</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>Review permissions regularly in your phone's settings and remove access that is no longer needed.</p>
+</section>
+
+<!-- TOPIC 10 -->
+<section class="lesson-card" id="breaches">
+    <span class="section-number">TOPIC 10</span>
+    <h2>What Is a Data Breach?</h2>
+    <p>A data breach occurs when information is accessed, disclosed, altered or lost without proper authorization.</p>
+
+    <div class="term-grid">
+        <article class="term"><h3>Weak Passwords</h3><p>Attackers may gain access using compromised credentials.</p></article>
+        <article class="term"><h3>Phishing</h3><p>People may be tricked into sharing login details.</p></article>
+        <article class="term"><h3>Misconfiguration</h3><p>A storage service may accidentally expose private files.</p></article>
+        <article class="term"><h3>Insider Mistake</h3><p>A private document may be sent to the wrong recipient.</p></article>
+        <article class="term"><h3>Lost Device</h3><p>An unprotected device may expose stored information.</p></article>
+        <article class="term"><h3>Malware</h3><p>Malicious software may steal information from a device.</p></article>
+    </div>
+
+    <h3>What Should an Organization Do?</h3>
+    <p>Contain the incident, investigate the cause, protect affected systems and follow applicable breach-notification requirements.</p>
+</section>
+
+<!-- TOPIC 11 -->
+<section class="lesson-card" id="identity">
+    <span class="section-number">TOPIC 11</span>
+    <h2>Identity Theft and Impersonation</h2>
+    <p>Identity theft happens when someone uses another person's information without authorization, often to impersonate them or commit fraud.</p>
+
+    <h3>Warning Signs</h3>
+    <ul>
+        <li>Unexpected account login alerts.</li>
+        <li>Transactions or account changes you did not make.</li>
+        <li>Password reset messages you did not request.</li>
+        <li>Messages sent from your account without your knowledge.</li>
+    </ul>
+
+    <h3>Protect Yourself</h3>
+    <ul>
+        <li>Use unique passwords and multifactor authentication.</li>
+        <li>Never share one-time passwords or recovery codes with strangers.</li>
+        <li>Check account activity and financial statements.</li>
+        <li>Contact the service provider promptly if an account is compromised.</li>
+    </ul>
+</section>
+
+<!-- TOPIC 12 -->
+<section class="lesson-card" id="encryption">
+    <span class="section-number">TOPIC 12</span>
+    <h2>How Encryption Helps Protect Data</h2>
+    <p>Encryption transforms readable information into ciphertext using a cryptographic algorithm and key. It can protect information stored on a device or transmitted across a network.</p>
+
+    <div class="flow">
+        <div class="flow-box">Personal Data<small>Readable information</small></div>
+        <span>→</span>
+        <div class="flow-box">Encryption<small>Algorithm and key</small></div>
+        <span>→</span>
+        <div class="flow-box">Ciphertext<small>Protected data</small></div>
+    </div>
+
+    <ul>
+        <li><strong>Encryption at rest:</strong> protects stored information.</li>
+        <li><strong>Encryption in transit:</strong> protects data travelling between systems.</li>
+        <li><strong>Access control:</strong> restricts who can use data or keys.</li>
+        <li><strong>Backups:</strong> help recover information after certain incidents.</li>
+    </ul>
+
+    <div class="note">Encryption is important, but it cannot prevent every privacy risk. Access permissions, safe software and responsible data handling are also required.</div>
+</section>
+
+<!-- TOPIC 13 -->
+<section class="lesson-card" id="laws">
+    <span class="section-number">TOPIC 13</span>
+    <h2>Data Privacy Laws</h2>
+    <p>Privacy laws define rules for handling personal data. The rules depend on the country, the type of information and the activity involved.</p>
+
+    <div class="info-grid">
+        <article class="mini-card"><h3>India</h3><p>The Digital Personal Data Protection Act, 2023, is an important Indian law concerning digital personal data. Applicability and obligations depend on the law and relevant rules.</p></article>
+        <article class="mini-card"><h3>European Union</h3><p>The General Data Protection Regulation (GDPR) establishes requirements for personal-data processing within its scope.</p></article>
+        <article class="mini-card"><h3>United States</h3><p>Privacy protections include various federal and state laws, depending on the data and activity.</p></article>
+        <article class="mini-card"><h3>Why Laws Matter</h3><p>They can establish responsibilities, rights and consequences for certain forms of non-compliance.</p></article>
+    </div>
+
+    <div class="note">This is a learning overview, not legal advice. Laws and implementation rules can change.</div>
+</section>
+
+<!-- TOPIC 14 -->
+<section class="lesson-card" id="rights">
+    <span class="section-number">TOPIC 14</span>
+    <h2>Privacy Rights and Choices</h2>
+    <p>Depending on the applicable law and circumstances, people may have rights or choices concerning their personal data.</p>
+
+    <div class="check-grid">
+        <div>✓ Understand how information is used.</div>
+        <div>✓ Request access where the law provides that right.</div>
+        <div>✓ Ask for correction of inaccurate information where applicable.</div>
+        <div>✓ Request deletion where legally available.</div>
+        <div>✓ Manage consent where consent is the relevant basis.</div>
+        <div>✓ Use available complaint or grievance processes.</div>
+    </div>
+
+    <p>Check the service's privacy notice and applicable local law to understand which rights are available and how to exercise them.</p>
+</section>
+
+<!-- TOPIC 15 -->
+<section class="lesson-card" id="lifecycle">
+    <span class="section-number">TOPIC 15</span>
+    <h2>The Data Lifecycle</h2>
+    <p>Personal data passes through different stages during its lifetime.</p>
+
+    <div class="flow">
+        <div class="flow-box">Collect<small>Obtain data appropriately</small></div>
+        <span>→</span>
+        <div class="flow-box">Store<small>Protect records</small></div>
+        <span>→</span>
+        <div class="flow-box">Use<small>Follow the intended purpose</small></div>
+        <span>→</span>
+        <div class="flow-box">Delete<small>When retention is no longer justified</small></div>
+    </div>
+
+    <h3>Why Retention Matters</h3>
+    <p>Keeping personal information longer than necessary may increase the impact of a future breach. Organizations should have appropriate retention and deletion practices.</p>
+</section>
+
+<!-- TOPIC 16 -->
+<section class="lesson-card" id="cloud">
+    <span class="section-number">TOPIC 16</span>
+    <h2>Cloud Storage and Privacy</h2>
+    <p>Cloud services store information on remote infrastructure accessed over a network. They can be convenient, but users must understand sharing settings and account protections.</p>
+
+    <ul>
+        <li>Use multifactor authentication on important accounts.</li>
+        <li>Check whether links make files public or restricted.</li>
+        <li>Share documents only with intended recipients.</li>
+        <li>Review account recovery methods.</li>
+        <li>Understand the provider's privacy and retention practices.</li>
+        <li>Keep a secure backup of important files when appropriate.</li>
+    </ul>
+
+    <div class="note">A file stored in the cloud is not automatically private. Incorrect sharing permissions can expose it to unintended people.</div>
+</section>
+
+<!-- TOPIC 17 -->
+<section class="lesson-card" id="ai">
+    <span class="section-number">TOPIC 17</span>
+    <h2>Artificial Intelligence and Privacy</h2>
+    <p>AI systems may process prompts, documents, photographs or other information. Privacy risks depend on the system and how the information is handled.</p>
+
+    <div class="term-grid">
+        <article class="term"><h3>Data Collection</h3><p>Understand what information an AI service asks you to provide.</p></article>
+        <article class="term"><h3>Data Exposure</h3><p>Avoid uploading confidential records to unapproved services.</p></article>
+        <article class="term"><h3>Training and Retention</h3><p>Check the service's policies for data retention and model improvement.</p></article>
+        <article class="term"><h3>Human Review</h3><p>Review outputs and consider risks before using sensitive information.</p></article>
+    </div>
+
+    <div class="note">Never upload passwords, private keys or confidential company, customer or college records to an unapproved tool.</div>
+</section>
+
+<!-- TOPIC 18 -->
+<section class="lesson-card" id="case">
+    <span class="section-number">TOPIC 18</span>
+    <h2>Real-World Example: A Shopping App</h2>
+
+    <div class="case-grid">
+        <article><h3>01. Registration</h3><p>The app requests information needed to create an account.</p></article>
+        <article><h3>02. Purchase</h3><p>The app processes order and delivery details.</p></article>
+        <article><h3>03. Protection</h3><p>Access controls and encryption help protect data.</p></article>
+        <article><h3>04. User Choices</h3><p>The user reviews privacy settings and optional marketing preferences.</p></article>
+    </div>
+
+    <h3>Think Like a Cybersecurity Analyst</h3>
+    <p>Imagine you have been asked to review this shopping app. Ask:</p>
+    <ul>
+        <li>Is every requested data field necessary?</li>
+        <li>Who can access the customer database?</li>
+        <li>Is the data shared with other organizations?</li>
+        <li>How long is the information retained?</li>
+        <li>What happens if an account or database is compromised?</li>
+    </ul>
+</section>
+
+<!-- TOPIC 19 -->
+<section class="lesson-card" id="bestpractices">
+    <span class="section-number">TOPIC 19</span>
+    <h2>Data Privacy Best Practices</h2>
+
+    <div class="check-grid">
+        <div>✓ Share only the information needed.</div>
+        <div>✓ Use unique passwords for important accounts.</div>
+        <div>✓ Enable multifactor authentication.</div>
+        <div>✓ Review privacy and sharing settings.</div>
+        <div>✓ Keep software and devices updated.</div>
+        <div>✓ Avoid suspicious links and attachments.</div>
+        <div>✓ Use secure connections for sensitive activities.</div>
+        <div>✓ Delete unnecessary information safely.</div>
+    </div>
+
+    <div class="note">Privacy is not just about hiding information. It is about making informed choices and ensuring personal data is handled responsibly.</div>
+</section>
+
+<!-- TOPIC 20 -->
+<section class="lesson-card" id="privacy-threats">
+    <span class="section-number">TOPIC 20</span>
+    <h2>Common Threats to Data Privacy</h2>
+    <p>Privacy threats are situations that can expose personal information or allow it to be used without proper authorization.</p>
+
+    <div class="term-grid">
+        <article class="term"><h3>Phishing Attacks</h3><p>Fake emails or websites trick people into revealing passwords or personal information.</p></article>
+        <article class="term"><h3>Unauthorized Access</h3><p>A person accesses private records without permission.</p></article>
+        <article class="term"><h3>Excessive Collection</h3><p>An application collects more information than it needs.</p></article>
+        <article class="term"><h3>Insider Threats</h3><p>An authorized user misuses access or accidentally discloses information.</p></article>
+        <article class="term"><h3>Insecure Networks</h3><p>Poorly secured networks can expose users to certain network attacks.</p></article>
+        <article class="term"><h3>Data Misuse</h3><p>Personal information is used in ways users did not reasonably expect or authorize.</p></article>
+    </div>
+
+    <h3>How Can These Threats Be Reduced?</h3>
+    <ul>
+        <li>Use strong authentication and appropriate access controls.</li>
+        <li>Train employees to recognize phishing attempts.</li>
+        <li>Collect only necessary personal information.</li>
+        <li>Review database and cloud-storage permissions.</li>
+        <li>Monitor systems and investigate suspicious activity.</li>
+    </ul>
+
+    <div class="note">A privacy problem does not always involve a hacker. Incorrect sharing settings and careless handling can also expose personal information.</div>
+</section>
+
+<!-- TOPIC 21 -->
+<section class="lesson-card" id="anonymization">
+    <span class="section-number">TOPIC 21</span>
+    <h2>Data Anonymization and Pseudonymization</h2>
+    <p>Organizations sometimes need to analyze information without directly identifying the people it describes. These techniques can help reduce privacy risks.</p>
+
+    <div class="info-grid">
+        <article class="mini-card">
+            <div class="mini-icon">🕵️</div>
+            <h3>Anonymization</h3>
+            <p>Data is processed so individuals can no longer reasonably be identified, considering available information and the methods used.</p>
+            <p><strong>Example:</strong> Publishing statistics about the number of students in each department without identifying individuals.</p>
+        </article>
+        <article class="mini-card">
+            <div class="mini-icon">🔑</div>
+            <h3>Pseudonymization</h3>
+            <p>Direct identifiers are replaced with codes or labels. Additional information may still allow the data to be linked to a person.</p>
+            <p><strong>Example:</strong> Replacing student names with codes in a research dataset.</p>
+        </article>
+    </div>
+
+    <h3>Why Does This Matter?</h3>
+    <p>Researchers and analysts may need to study patterns without unnecessarily exposing people's identities. Reducing identifiers can help, but the remaining information must still be assessed for privacy risks.</p>
+
+    <div class="note">Pseudonymized information may still be personal data. Neither method automatically removes every privacy risk.</div>
+</section>
+
+<!-- TOPIC 22 -->
+<section class="lesson-card" id="access-control">
+    <span class="section-number">TOPIC 22</span>
+    <h2>Access Control and Least Privilege</h2>
+    <p>Access control determines who can view, modify, download or delete information. It helps prevent unnecessary access to personal records.</p>
+
+    <div class="term-grid">
+        <article class="term"><h3>Authentication</h3><p>Checks who a user is, for example through a password and an additional verification step.</p></article>
+        <article class="term"><h3>Authorization</h3><p>Determines what an authenticated user is permitted to do.</p></article>
+        <article class="term"><h3>Role-Based Access</h3><p>Assigns permissions according to roles such as administrator, teacher or student.</p></article>
+        <article class="term"><h3>Least Privilege</h3><p>Gives each user or system only the access needed for assigned tasks.</p></article>
+    </div>
+
+    <h3>Example: A College System</h3>
+    <p>A student should normally view their own academic records. A teacher may need access to marks for assigned classes, while an administrator may manage accounts and system settings. Permissions should match actual responsibilities.</p>
+
+    <h3>What Should Analysts Check?</h3>
+    <ul>
+        <li>Are users assigned the correct roles?</li>
+        <li>Are former employees' accounts disabled?</li>
+        <li>Can ordinary users access administrative pages?</li>
+        <li>Are sensitive actions recorded in audit logs?</li>
+    </ul>
+
+    <div class="note">Authentication checks identity; authorization checks permissions. Both are important for protecting personal information.</div>
+</section>
+
+<!-- TOPIC 23 -->
+<section class="lesson-card" id="incident-response">
+    <span class="section-number">TOPIC 23</span>
+    <h2>What to Do After a Data Breach</h2>
+    <p>When personal information may have been exposed, an organized response can help limit further damage. Organizations should follow incident-response procedures and applicable notification requirements.</p>
+
+    <div class="flow">
+        <div class="flow-box">Detect<small>Identify the incident</small></div>
+        <span>→</span>
+        <div class="flow-box">Contain<small>Limit further access</small></div>
+        <span>→</span>
+        <div class="flow-box">Investigate<small>Understand the cause</small></div>
+        <span>→</span>
+        <div class="flow-box">Recover<small>Restore safe operations</small></div>
+    </div>
+
+    <h3>Important Response Activities</h3>
+    <ul>
+        <li>Notify the responsible security or incident-response team.</li>
+        <li>Preserve relevant logs and evidence according to policy.</li>
+        <li>Restrict compromised accounts and systems where appropriate.</li>
+        <li>Determine which categories of information may be affected.</li>
+        <li>Reset affected credentials and strengthen controls when needed.</li>
+        <li>Follow applicable legal and organizational notification procedures.</li>
+        <li>Document lessons learned and improve security controls.</li>
+    </ul>
+
+    <div class="note">Do not delete logs or alter potential evidence without following the incident-response procedure. Proper records help analysts understand what happened.</div>
+</section>
+
+<!-- TOPIC 24 -->
+<section class="lesson-card" id="privacy-checklist">
+    <span class="section-number">TOPIC 24</span>
+    <h2>Practical Privacy Protection Checklist</h2>
+    <p>Use this checklist to review your digital habits. Tick each item after you have checked it.</p>
+
+    <div class="check-grid">
+        <label><input type="checkbox"> I use unique passwords for important accounts.</label>
+        <label><input type="checkbox"> I enable multifactor authentication where available.</label>
+        <label><input type="checkbox"> I review app permissions regularly.</label>
+        <label><input type="checkbox"> I check privacy settings on social media.</label>
+        <label><input type="checkbox"> I never share one-time passwords with strangers.</label>
+        <label><input type="checkbox"> I review file-sharing links before sending them.</label>
+        <label><input type="checkbox"> I install updates from trusted sources.</label>
+        <label><input type="checkbox"> I avoid uploading confidential data to unapproved tools.</label>
+        <label><input type="checkbox"> I review account activity for unfamiliar changes.</label>
+        <label><input type="checkbox"> I remove access that is no longer required.</label>
+    </div>
+
+    <div class="note">Privacy protection is an ongoing habit. Review these settings regularly, especially after installing a new application or creating an important online account.</div>
+</section>
+
+<!-- QUICK REVISION -->
+<section class="lesson-card">
+    <span class="section-number">QUICK REVISION</span>
+    <h2>Remember These Key Points</h2>
+    <ul>
+        <li>Personal data can identify a person directly or indirectly.</li>
+        <li>Privacy concerns how information is collected and used.</li>
+        <li>Security helps protect information from unauthorized access.</li>
+        <li>Cookies and permissions can affect online privacy.</li>
+        <li>Encryption protects data but does not solve every privacy problem.</li>
+        <li>Privacy laws and available rights depend on applicable rules.</li>
+        <li>Data minimization means collecting only what is needed.</li>
+        <li>Anonymization and pseudonymization are different techniques.</li>
+        <li>Least privilege limits unnecessary access to information.</li>
+        <li>A breach response includes detection, containment, investigation and recovery.</li>
+    </ul>
+</section>
+
+<!-- FINAL QUIZ -->
+<section class="lesson-card quiz-card" id="quiz">
+    <span class="section-number">FINAL ASSESSMENT</span>
+    <h2>Data Privacy Quiz</h2>
+    <p>Answer all 10 questions. Select one answer for each question. You need at least 7 correct answers to pass.</p>
+
+    <form id="quizForm">
+
+        <fieldset class="question">
+            <legend>1. What is data privacy?</legend>
+            <label><input type="radio" name="q1" value="0"> Controlling how personal information is handled</label>
+            <label><input type="radio" name="q1" value="1"> Increasing internet speed</label>
+            <label><input type="radio" name="q1" value="2"> Deleting every computer file</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>2. Which is an example of personal data?</legend>
+            <label><input type="radio" name="q2" value="0"> A random number with no link to anyone</label>
+            <label><input type="radio" name="q2" value="1"> A person's email address</label>
+            <label><input type="radio" name="q2" value="2"> A generic calculator formula</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>3. What is data minimization?</legend>
+            <label><input type="radio" name="q3" value="0"> Collect every available detail</label>
+            <label><input type="radio" name="q3" value="1"> Store all data forever</label>
+            <label><input type="radio" name="q3" value="2"> Collect only the data needed for the purpose</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>4. What is one purpose of encryption?</legend>
+            <label><input type="radio" name="q4" value="0"> Help prevent unauthorized reading of data</label>
+            <label><input type="radio" name="q4" value="1"> Automatically remove all malware</label>
+            <label><input type="radio" name="q4" value="2"> Make passwords public</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>5. What is a data breach?</legend>
+            <label><input type="radio" name="q5" value="0"> Installing an ordinary software update</label>
+            <label><input type="radio" name="q5" value="1"> Unauthorized access, disclosure or loss of information</label>
+            <label><input type="radio" name="q5" value="2"> Creating a new folder</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>6. What should you do before granting an app a permission?</legend>
+            <label><input type="radio" name="q6" value="0"> Always allow every permission</label>
+            <label><input type="radio" name="q6" value="1"> Share your password with the developer</label>
+            <label><input type="radio" name="q6" value="2"> Check why the app needs that permission</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>7. What do browser cookies commonly help websites do?</legend>
+            <label><input type="radio" name="q7" value="0"> Repair damaged hardware</label>
+            <label><input type="radio" name="q7" value="1"> Remember sessions and preferences</label>
+            <label><input type="radio" name="q7" value="2"> Guarantee complete anonymity</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>8. Which is a good social media privacy practice?</legend>
+            <label><input type="radio" name="q8" value="0"> Review who can see your posts</label>
+            <label><input type="radio" name="q8" value="1"> Publish your verification codes</label>
+            <label><input type="radio" name="q8" value="2"> Share your passwords with friends</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>9. What does multifactor authentication help with?</legend>
+            <label><input type="radio" name="q9" value="0"> Making every account public</label>
+            <label><input type="radio" name="q9" value="1"> Removing the need for account security</label>
+            <label><input type="radio" name="q9" value="2"> Adding another verification step to sign-in</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>10. What is a responsible way to handle personal data?</legend>
+            <label><input type="radio" name="q10" value="0"> Share it with everyone</label>
+            <label><input type="radio" name="q10" value="1"> Protect it and use it for appropriate purposes</label>
+            <label><input type="radio" name="q10" value="2"> Keep every record forever without a reason</label>
+        </fieldset>
+
+        <div class="quiz-actions">
+            <button type="submit" class="primary-btn">Submit Quiz</button>
+            <button type="reset" class="secondary-btn" id="resetBtn">Reset Quiz</button>
+        </div>
+
+        <div id="result" class="result" aria-live="polite"></div>
+
+        <button type="button" class="primary-btn" id="continueBtn" hidden>
+            Complete Lesson 8 →
+        </button>
+    </form>
+</section>
+
+<nav class="lesson-navigation">
+    <a class="secondary-btn" href="../lesson7/lesson7.html">← Previous: Cryptography</a>
+    <a class="primary-btn" href="../lesson9/lesson9.html">Next: Incident Response →</a>
+</nav>
+
+</main>
+</div>
+
+<footer>CYBER MASTER • LEARN • PRACTICE • PROTECT</footer>
+
+</body>
+</html>
