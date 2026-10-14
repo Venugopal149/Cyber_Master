@@ -1,0 +1,381 @@
+:root {
+    --bg: #070a12;
+    --panel: #101727;
+    --cyan: #00eaff;
+    --purple: #a855f7;
+    --pink: #ff4fd8;
+    --green: #42ff9e;
+    --text: #edf5ff;
+    --muted: #a8b7cb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 10% 0%, #10253a, transparent 45%),
+        radial-gradient(ellipse at 90% 5%, #25143d, transparent 40%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 5%;
+    background: rgba(9, 14, 25, 0.96);
+    border-bottom: 1px solid var(--cyan);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    color: var(--cyan);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #00eaff88;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.container {
+    max-width: 1000px;
+    width: 92%;
+    margin: auto;
+    padding: 35px 0 50px;
+}
+
+.tag {
+    color: var(--green);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    margin: 15px 0;
+    color: var(--cyan);
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.2;
+    text-shadow: 0 0 20px #00eaff35;
+    animation: fadeIn 0.7s ease;
+}
+
+h2 {
+    margin-top: 0;
+    color: var(--cyan);
+}
+
+.intro {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 800px;
+}
+
+.progress-box,
+.lesson-card,
+.quiz-box {
+    background: linear-gradient(135deg, #111a2b, #0b1120);
+    border: 1px solid #00eaff55;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 18px 0;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.progress-box {
+    border-color: #a855f766;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#progressText {
+    color: var(--green);
+}
+
+.progress-track {
+    background: #263247;
+    height: 9px;
+    margin-top: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--purple),
+        var(--pink)
+    );
+    transition: width 0.5s ease;
+}
+
+.lesson-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    animation: fadeIn 0.5s ease both;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.lesson-card:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+.lesson-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px #ff4fd815;
+}
+
+.lesson-card p,
+.quiz-box > p {
+    color: var(--muted);
+}
+
+.number {
+    min-width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+    background: #00eaff15;
+    border: 1px solid #00eaff66;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.quiz-box {
+    margin-top: 35px;
+    border-color: #a855f777;
+    background: linear-gradient(145deg, #18122b, #0b1220);
+    scroll-margin-top: 90px;
+}
+
+.question {
+    padding: 18px 0;
+    border-top: 1px solid #ffffff18;
+}
+
+.question h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.option {
+    display: block;
+    margin: 9px 0;
+    padding: 12px;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    cursor: pointer;
+    color: var(--text);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.option:hover {
+    border-color: var(--cyan);
+    background: #00eaff0b;
+}
+
+.option:has(input:checked) {
+    border-color: var(--purple);
+    background: #a855f714;
+}
+
+.option input {
+    margin-right: 10px;
+    accent-color: var(--cyan);
+}
+
+.feedback {
+    min-height: 0;
+    margin: 6px 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.correct {
+    color: var(--green);
+}
+
+.wrong {
+    color: #ff8296;
+}
+
+.quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button,
+.button {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 9px;
+    border: 1px solid var(--cyan);
+    background: #00eaff15;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover,
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px #00eaff44;
+}
+
+.primary {
+    background: linear-gradient(100deg, #008fa5, #7037bb);
+    border: none;
+}
+
+#result {
+    display: none;
+    padding: 16px;
+    margin-top: 20px;
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+    background: #a855f715;
+}
+
+#result.success {
+    border-color: var(--green);
+    background: #42ff9e0b;
+}
+
+#result.failure {
+    border-color: #ff8296;
+    background: #ff82960b;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #ffffff22;
+}
+
+.page-footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    border-top: 1px solid #ffffff15;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .lesson-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .progress-box,
+    .quiz-box {
+        padding: 16px;
+    }
+
+    .option {
+        padding: 10px;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+
+    .footer .button {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
