@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Lesson 9 | Incident Response</title>
+    <link rel="stylesheet" href="lesson9.css">
+    <script src="lesson9.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">CM</div>
+        <div>CYBER MASTER<small>CYBERSECURITY ACADEMY</small></div>
+    </div>
+    <div class="module">MODULE 09 // INCIDENT RESPONSE</div>
+    <a class="back-link" href="../lessons.html">← All Lessons</a>
+</header>
+
+<section class="hero">
+    <span class="hero-tag">LESSON 09 • DETECT • RESPOND • RECOVER</span>
+    <h1>Cybersecurity <span>Incident Response</span></h1>
+    <p>
+        Learn how cybersecurity teams detect incidents, investigate suspicious
+        activity, contain threats, preserve evidence, recover systems and
+        prevent similar incidents in the future.
+    </p>
+    <div class="hero-stats">
+        <span>📚 20 Learning Topics</span>
+        <span>🧠 10 Quiz Questions</span>
+        <span>🛡️ Beginner Level</span>
+        <span>⚡ Module 09</span>
+    </div>
+</section>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>LESSON CONTENT</h3>
+    <a href="#intro">01. Introduction</a>
+    <a href="#incident">02. What Is an Incident?</a>
+    <a href="#types">03. Incident Types</a>
+    <a href="#lifecycle">04. Response Lifecycle</a>
+    <a href="#preparation">05. Preparation</a>
+    <a href="#detection">06. Detection</a>
+    <a href="#triage">07. Triage and Severity</a>
+    <a href="#evidence">08. Evidence Collection</a>
+    <a href="#containment">09. Containment</a>
+    <a href="#eradication">10. Eradication</a>
+    <a href="#recovery">11. Recovery</a>
+    <a href="#communication">12. Communication</a>
+    <a href="#logs">13. Logs and Monitoring</a>
+    <a href="#phishing">14. Phishing Response</a>
+    <a href="#malware">15. Malware Response</a>
+    <a href="#breach">16. Data Breach Response</a>
+    <a href="#roles">17. Incident Team Roles</a>
+    <a href="#report">18. Incident Report</a>
+    <a href="#case">19. Practical Case Study</a>
+    <a href="#prevention">20. Prevention</a>
+    <a href="#quiz">Final Quiz</a>
+</aside>
+
+<main class="content">
+
+<!-- TOPIC 1 -->
+<section class="lesson-card" id="intro">
+    <span class="section-number">TOPIC 01</span>
+    <h2>Introduction to Incident Response</h2>
+
+    <p>
+        Incident response is the organized process of identifying,
+        investigating, controlling and recovering from cybersecurity
+        incidents. It helps an organization reduce damage, protect
+        important information and return systems to normal operation.
+    </p>
+
+    <p>
+        Imagine that a college employee receives an alert showing that
+        someone may have accessed the college database without permission.
+        The security team must investigate the alert, find out what
+        happened, protect the database and check whether information
+        was exposed. This entire process is called incident response.
+    </p>
+
+    <h3>Why Is Incident Response Important?</h3>
+    <ul>
+        <li>Reduces the impact of attacks and unauthorized access.</li>
+        <li>Helps protect personal, financial and confidential information.</li>
+        <li>Reduces service downtime and business disruption.</li>
+        <li>Helps investigators understand how an incident happened.</li>
+        <li>Provides records that support decisions and reporting.</li>
+        <li>Helps organizations improve security after an incident.</li>
+    </ul>
+
+    <div class="info-grid">
+        <article class="mini-card">
+            <div class="mini-icon">🔍</div>
+            <h3>Detect</h3>
+            <p>Identify suspicious activity and possible security incidents.</p>
+        </article>
+        <article class="mini-card">
+            <div class="mini-icon">🛡️</div>
+            <h3>Contain</h3>
+            <p>Limit the incident and prevent further damage.</p>
+        </article>
+        <article class="mini-card">
+            <div class="mini-icon">🔧</div>
+            <h3>Recover</h3>
+            <p>Restore affected systems and verify they operate safely.</p>
+        </article>
+        <article class="mini-card">
+            <div class="mini-icon">📊</div>
+            <h3>Improve</h3>
+            <p>Learn from the incident and strengthen security controls.</p>
+        </article>
+    </div>
+
+    <div class="note">
+        SOC connection: Security Operations Center analysts monitor
+        alerts, investigate suspicious activity and coordinate with
+        other teams when an incident needs a response.
+    </div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="lesson-card" id="incident">
+    <span class="section-number">TOPIC 02</span>
+    <h2>What Is a Cybersecurity Incident?</h2>
+
+    <p>
+        A cybersecurity incident is an event that threatens the
+        confidentiality, integrity or availability of information
+        or systems. An incident may result from an external attack,
+        an accidental mistake, a compromised account or misuse of
+        authorized access.
+    </p>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Confidentiality</h3>
+            <p>Information is accessible only to authorized people.</p>
+            <p><strong>Example:</strong> Student marks should not be visible to unauthorized users.</p>
+        </article>
+        <article class="term">
+            <h3>Integrity</h3>
+            <p>Information remains accurate and is not changed improperly.</p>
+            <p><strong>Example:</strong> An unauthorized person changes a student's marks.</p>
+        </article>
+        <article class="term">
+            <h3>Availability</h3>
+            <p>Systems and information remain available when needed.</p>
+            <p><strong>Example:</strong> An attack makes a college portal unavailable.</p>
+        </article>
+        <article class="term">
+            <h3>Security Alert</h3>
+            <p>A warning that may require investigation but is not always a real incident.</p>
+            <p><strong>Example:</strong> A legitimate user signs in while travelling.</p>
+        </article>
+    </div>
+
+    <h3>Event, Alert and Incident: What Is the Difference?</h3>
+    <ul>
+        <li><strong>Event:</strong> Something happens on a computer or network, such as a login.</li>
+        <li><strong>Alert:</strong> A security tool flags an event that may be suspicious.</li>
+        <li><strong>Incident:</strong> Investigation confirms, or provides sufficient grounds to treat, an event as a security problem requiring response.</li>
+    </ul>
+
+    <div class="note">
+        Remember: One unusual event does not automatically prove an attack.
+        Analysts check the context and available evidence before reaching
+        a conclusion.
+    </div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="lesson-card" id="types">
+    <span class="section-number">TOPIC 03</span>
+    <h2>Common Types of Security Incidents</h2>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Phishing</h3>
+            <p>A deceptive message attempts to trick a person into revealing information or opening unsafe content.</p>
+        </article>
+        <article class="term">
+            <h3>Malware</h3>
+            <p>Malicious software may steal information, disrupt operations or damage files.</p>
+        </article>
+        <article class="term">
+            <h3>Account Compromise</h3>
+            <p>An unauthorized person gains access to a user account.</p>
+        </article>
+        <article class="term">
+            <h3>Data Breach</h3>
+            <p>Private information is accessed, disclosed or lost without authorization.</p>
+        </article>
+        <article class="term">
+            <h3>Denial of Service</h3>
+            <p>An attack disrupts access to a website or online service.</p>
+        </article>
+        <article class="term">
+            <h3>Insider Incident</h3>
+            <p>An authorized user misuses access or accidentally causes a security problem.</p>
+        </article>
+        <article class="term">
+            <h3>Ransomware</h3>
+            <p>Malware that can encrypt files and demand payment to restore access.</p>
+        </article>
+        <article class="term">
+            <h3>Unauthorized Changes</h3>
+            <p>Someone changes system settings, records or files without permission.</p>
+        </article>
+    </div>
+
+    <h3>How Can Incident Types Differ?</h3>
+    <p>
+        A phishing message may lead to an account compromise. That
+        compromised account may then be used to access confidential
+        records. Therefore, one incident can involve multiple threat
+        types, and analysts must investigate the full sequence of events.
+    </p>
+
+    <div class="note">
+        The response depends on the incident type, its severity, the
+        systems affected and the evidence collected.
+    </div>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="lesson-card" id="lifecycle">
+    <span class="section-number">TOPIC 04</span>
+    <h2>The Incident Response Lifecycle</h2>
+
+    <p>
+        The incident response lifecycle is a structured way to handle
+        security incidents. It helps teams work in an organized manner
+        instead of making random decisions during an emergency.
+    </p>
+
+    <div class="flow">
+        <div class="flow-box">Prepare<small>Plans and tools</small></div>
+        <span>→</span>
+        <div class="flow-box">Detect<small>Find suspicious activity</small></div>
+        <span>→</span>
+        <div class="flow-box">Contain<small>Limit the impact</small></div>
+        <span>→</span>
+        <div class="flow-box">Recover<small>Restore safely</small></div>
+    </div>
+
+    <h3>Stages Explained</h3>
+    <ol>
+        <li><strong>Preparation:</strong> Create response plans, train staff and prepare security tools.</li>
+        <li><strong>Detection and analysis:</strong> Review alerts, identify suspicious activity and determine its likely impact.</li>
+        <li><strong>Containment:</strong> Limit the incident so it does not spread or cause additional damage.</li>
+        <li><strong>Eradication:</strong> Remove the threat and address the underlying cause.</li>
+        <li><strong>Recovery:</strong> Restore affected systems and monitor them for further problems.</li>
+        <li><strong>Lessons learned:</strong> Review the response and make improvements.</li>
+    </ol>
+
+    <p>
+        Evidence collection, documentation and communication happen
+        throughout the lifecycle. Teams may return to earlier stages
+        if new information changes their understanding of the incident.
+    </p>
+
+    <div class="note">
+        Real-world example: If malware is detected on a college computer,
+        the team investigates the alert, limits the risk, removes the
+        malware, checks other devices and restores the computer safely.
+    </div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="lesson-card" id="preparation">
+    <span class="section-number">TOPIC 05</span>
+    <h2>Preparation Before an Incident</h2>
+
+    <p>
+        Preparation means getting people, procedures and tools ready
+        before a security incident happens. Good preparation reduces
+        confusion and helps the response team act quickly.
+    </p>
+
+    <div class="check-grid">
+        <div>✓ Create an incident response plan.</div>
+        <div>✓ Identify important systems and data.</div>
+        <div>✓ Assign response team responsibilities.</div>
+        <div>✓ Maintain secure backups.</div>
+        <div>✓ Keep contact details up to date.</div>
+        <div>✓ Train employees to report suspicious activity.</div>
+        <div>✓ Maintain logs and monitoring tools.</div>
+        <div>✓ Practice response procedures through exercises.</div>
+    </div>
+
+    <h3>What Is an Incident Response Plan?</h3>
+    <p>
+        It is a documented guide explaining how an organization
+        identifies, reports, investigates and handles incidents.
+        It defines who should be contacted, who can authorize
+        actions and how important decisions should be recorded.
+    </p>
+
+    <h3>Why Are Backups Important?</h3>
+    <p>
+        Backups are copies of important data that can help restore
+        information after accidental deletion, system failure or
+        certain cyberattacks. Backups should be protected from
+        unauthorized access and tested regularly.
+    </p>
+
+    <div class="note">
+        A backup is useful only if it can be restored successfully.
+        Organizations should test their recovery procedures instead
+        of assuming every backup will work.
+    </div>
+</section>
+
+<!-- TOPIC 6 -->
+<section class="lesson-card" id="detection">
+    <span class="section-number">TOPIC 06</span>
+    <h2>Incident Detection</h2>
+
+    <p>
+        Detection is the process of finding signs that a security event
+        may be occurring. Analysts use alerts, logs, user reports and
+        monitoring systems to identify unusual behaviour.
+    </p>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Login Alerts</h3>
+            <p>Unusual sign-in locations, times or repeated failed attempts.</p>
+        </article>
+        <article class="term">
+            <h3>System Alerts</h3>
+            <p>Security tools report suspicious files or unexpected changes.</p>
+        </article>
+        <article class="term">
+            <h3>User Reports</h3>
+            <p>An employee reports a suspicious email or unexpected account activity.</p>
+        </article>
+        <article class="term">
+            <h3>Network Activity</h3>
+            <p>Monitoring reveals unusual connections or traffic patterns.</p>
+        </article>
+    </div>
+
+    <h3>How Does an Analyst Investigate an Alert?</h3>
+    <ol>
+        <li>Read the alert and identify the affected account, device or service.</li>
+        <li>Check when the event occurred and which security rule generated it.</li>
+        <li>Review relevant logs and related events.</li>
+        <li>Compare the activity with known normal behaviour.</li>
+        <li>Decide whether the alert needs escalation or further investigation.</li>
+        <li>Record the findings and next action.</li>
+    </ol>
+
+    <h3>False Positives and False Negatives</h3>
+    <ul>
+        <li><strong>False positive:</strong> Normal activity is incorrectly flagged as suspicious.</li>
+        <li><strong>False negative:</strong> Harmful activity occurs but the detection system fails to identify it.</li>
+    </ul>
+
+    <div class="note">
+        SOC example: A login from a new city may be legitimate.
+        However, a new login combined with repeated failures and
+        unusual account changes may need closer investigation.
+    </div>
+</section>
+
+<!-- TOPIC 7 -->
+<section class="lesson-card" id="triage">
+    <span class="section-number">TOPIC 07</span>
+    <h2>Incident Triage and Severity</h2>
+
+    <p>
+        Triage is the initial assessment of a security incident.
+        Analysts determine how urgent it is, what may be affected
+        and which response actions should receive priority.
+    </p>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Low</h3>
+            <p>Limited impact with no clear evidence of serious compromise.</p>
+        </article>
+        <article class="term">
+            <h3>Medium</h3>
+            <p>Affected activity requires investigation and corrective action.</p>
+        </article>
+        <article class="term">
+            <h3>High</h3>
+            <p>Important systems or sensitive information may be at risk.</p>
+        </article>
+        <article class="term">
+            <h3>Critical</h3>
+            <p>Severe or widespread disruption may require immediate escalation.</p>
+        </article>
+    </div>
+
+    <h3>Factors Used to Determine Severity</h3>
+    <ul>
+        <li><strong>Impact:</strong> How much damage could the incident cause?</li>
+        <li><strong>Scope:</strong> How many users, devices or services are affected?</li>
+        <li><strong>Sensitivity:</strong> Does the incident involve personal or confidential information?</li>
+        <li><strong>Urgency:</strong> Is the threat continuing or spreading?</li>
+        <li><strong>Business importance:</strong> Is a critical service unavailable?</li>
+    </ul>
+
+    <h3>Example</h3>
+    <p>
+        A suspicious login to an ordinary test account may need
+        investigation. A confirmed compromise of an administrator
+        account controlling important systems may require immediate
+        escalation because its potential impact is much greater.
+    </p>
+
+    <div class="note">
+        Severity labels vary between organizations. Always follow the
+        approved classification policy and escalation procedures.
+    </div>
+</section>
+
+<!-- TOPIC 8 -->
+<section class="lesson-card" id="evidence">
+    <span class="section-number">TOPIC 08</span>
+    <h2>Evidence Collection and Preservation</h2>
+
+    <p>
+        Evidence helps investigators understand what happened, when it
+        happened and which systems may be involved. Reliable evidence
+        supports accurate conclusions and reduces guesswork.
+    </p>
+
+    <h3>Examples of Digital Evidence</h3>
+    <ul>
+        <li>Authentication and application logs.</li>
+        <li>Security alerts and monitoring records.</li>
+        <li>Email headers and suspicious message details.</li>
+        <li>System timestamps and relevant audit records.</li>
+        <li>Files collected using approved forensic procedures.</li>
+        <li>Documented actions and observations from investigators.</li>
+    </ul>
+
+    <h3>Good Evidence-Handling Practices</h3>
+    <div class="check-grid">
+        <div>✓ Record the time and details of discovery.</div>
+        <div>✓ Preserve relevant logs and alerts.</div>
+        <div>✓ Document actions taken by the response team.</div>
+        <div>✓ Restrict evidence access to authorized people.</div>
+        <div>✓ Record who collected or handled evidence.</div>
+        <div>✓ Follow organizational evidence-handling procedures.</div>
+    </div>
+
+    <h3>Chain of Custody</h3>
+    <p>
+        A chain of custody is a record showing who collected, accessed,
+        transferred or stored evidence and when these actions occurred.
+        It helps establish that evidence has been handled appropriately.
+    </p>
+
+    <h3>Hash Values and Evidence Integrity</h3>
+    <p>
+        A cryptographic hash, such as SHA-256, produces a fixed-length
+        value from data. Investigators can compare hash values to help
+        determine whether a file has changed between two checks.
+        Hashing does not by itself prove that a file is trustworthy;
+        it helps verify whether the compared content matches.
+    </p>
+
+    <div class="note">
+        Do not casually delete files, clear logs or make unnecessary
+        changes to an affected system. Follow authorized investigation
+        procedures so important evidence is not lost.
+    </div>
+</section>
+
+<!-- TOPIC 9 -->
+<section class="lesson-card" id="containment">
+    <span class="section-number">TOPIC 09</span>
+    <h2>Containment</h2>
+
+    <p>
+        Containment limits the spread or impact of an incident while
+        the investigation continues. It does not necessarily remove
+        the threat completely; its immediate purpose is to prevent
+        additional damage.
+    </p>
+
+    <div class="info-grid">
+        <article class="mini-card">
+            <h3>Account Security</h3>
+            <p>Restrict or disable a compromised account according to approved procedures.</p>
+        </article>
+        <article class="mini-card">
+            <h3>Network Isolation</h3>
+            <p>Isolate an affected device or network segment when authorized and appropriate.</p>
+        </article>
+        <article class="mini-card">
+            <h3>Access Restrictions</h3>
+            <p>Limit access to affected services or sensitive records.</p>
+        </article>
+        <article class="mini-card">
+            <h3>Escalation</h3>
+            <p>Contact the incident lead or specialist team when necessary.</p>
+        </article>
+    </div>
+
+    <h3>Short-Term and Long-Term Containment</h3>
+    <p>
+        Short-term containment focuses on quickly limiting immediate
+        damage. Longer-term containment may involve temporary system
+        restrictions or additional security controls while a permanent
+        solution is prepared.
+    </p>
+
+    <h3>Important Considerations</h3>
+    <ul>
+        <li>Consider whether the threat is still active.</li>
+        <li>Follow the approved authorization process.</li>
+        <li>Preserve important evidence where possible.</li>
+        <li>Consider the effect of containment on essential services.</li>
+        <li>Record the actions taken and their results.</li>
+    </ul>
+
+    <div class="note">
+        Containment should be performed by authorized personnel.
+        Unplanned actions can interrupt services or destroy evidence.
+    </div>
+</section>
+
+<!-- TOPIC 10 -->
+<section class="lesson-card" id="eradication">
+    <span class="section-number">TOPIC 10</span>
+    <h2>Eradication: Removing the Cause</h2>
+
+    <p>
+        Eradication is the stage where the team removes the threat
+        and addresses the weakness that allowed the incident to happen.
+        A successful response must consider the root cause, not just
+        the first suspicious item discovered.
+    </p>
+
+    <h3>Common Eradication Activities</h3>
+    <ul>
+        <li>Remove confirmed malicious files using approved tools.</li>
+        <li>Patch exploited software vulnerabilities.</li>
+        <li>Disable unauthorized accounts or access methods.</li>
+        <li>Reset affected credentials where necessary.</li>
+        <li>Correct unsafe system configurations.</li>
+        <li>Remove unauthorized persistence mechanisms identified during investigation.</li>
+        <li>Check other systems that may have been affected.</li>
+    </ul>
+
+    <h3>What Is a Root Cause?</h3>
+    <p>
+        The root cause is the underlying reason an incident became
+        possible. For example, an attacker may have gained access
+        because a user entered a password on a fake login page.
+        The response may need to secure the account, investigate
+        the activity and improve phishing protection and user training.
+    </p>
+
+    <div class="note">
+        Removing one suspicious file does not necessarily mean the
+        incident is resolved. Analysts should verify the cause,
+        scope and effectiveness of the corrective actions.
+    </div>
+</section>
+
+<!-- TOPIC 11 -->
+<section class="lesson-card" id="recovery">
+    <span class="section-number">TOPIC 11</span>
+    <h2>Recovery and Restoration</h2>
+
+    <p>
+        Recovery returns affected systems and services to safe
+        operation. The team should confirm that the underlying
+        problem has been addressed before normal operations resume.
+    </p>
+
+    <div class="flow">
+        <div class="flow-box">Verify<small>Check the fix</small></div>
+        <span>→</span>
+        <div class="flow-box">Restore<small>Recover services</small></div>
+        <span>→</span>
+        <div class="flow-box">Monitor<small>Watch for new alerts</small></div>
+    </div>
+
+    <h3>Recovery Steps</h3>
+    <ol>
+        <li>Confirm that the threat has been addressed.</li>
+        <li>Restore data from trusted backups when required.</li>
+        <li>Install security updates and correct configurations.</li>
+        <li>Test essential functions before returning systems to normal use.</li>
+        <li>Monitor for repeated suspicious activity.</li>
+        <li>Confirm that users can access services correctly.</li>
+        <li>Record the restoration steps and final checks.</li>
+    </ol>
+
+    <h3>Recovery Time and Recovery Point</h3>
+    <p>
+        <strong>Recovery Time Objective (RTO)</strong> is the target
+        time for restoring a service after disruption.
+        <strong>Recovery Point Objective (RPO)</strong> describes
+        how much data loss, measured in time, an organization can
+        tolerate when recovering from an incident.
+    </p>
+
+    <div class="note">
+        A system should not be considered fully recovered simply
+        because it starts working again. It must also be checked
+        for security, data accuracy and continued suspicious activity.
+    </div>
+</section>
+
+<!-- TOPIC 12 -->
+<section class="lesson-card" id="communication">
+    <span class="section-number">TOPIC 12</span>
+    <h2>Incident Communication</h2>
+
+    <p>
+        Communication helps security teams coordinate actions and
+        keep responsible people informed. Poor communication can
+        cause delays, repeated work and confusion about decisions.
+    </p>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Security Team</h3>
+            <p>Receives technical findings and coordinates investigation.</p>
+        </article>
+        <article class="term">
+            <h3>Management</h3>
+            <p>Receives information about business impact and important decisions.</p>
+        </article>
+        <article class="term">
+            <h3>IT Support</h3>
+            <p>Helps restore systems and carry out approved technical actions.</p>
+        </article>
+        <article class="term">
+            <h3>Affected Users</h3>
+            <p>Receive appropriate instructions and notifications when required.</p>
+        </article>
+    </div>
+
+    <h3>What Should an Incident Update Include?</h3>
+    <ul>
+        <li>The incident reference number and current status.</li>
+        <li>What is known and what remains unconfirmed.</li>
+        <li>The affected systems and estimated business impact.</li>
+        <li>Actions already taken and next planned steps.</li>
+        <li>Any decisions or assistance required.</li>
+    </ul>
+
+    <p>
+        Organizations should use approved communication channels,
+        protect confidential details and follow applicable legal
+        and regulatory notification requirements.
+    </p>
+
+    <div class="note">
+        Share verified information with the appropriate people.
+        Avoid spreading unconfirmed claims or unnecessary sensitive
+        details during an investigation.
+    </div>
+</section>
+
+<!-- TOPIC 13 -->
+<section class="lesson-card" id="logs">
+    <span class="section-number">TOPIC 13</span>
+    <h2>Logs and Security Monitoring</h2>
+
+    <p>
+        Logs are records of events that occur on computers, networks
+        and applications. They help analysts reconstruct timelines,
+        identify suspicious activity and determine which accounts
+        or devices may be involved.
+    </p>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Authentication Logs</h3>
+            <p>Record sign-in events, authentication failures and related account activity.</p>
+        </article>
+        <article class="term">
+            <h3>System Logs</h3>
+            <p>Record system events, warnings, errors and service activity.</p>
+        </article>
+        <article class="term">
+            <h3>Application Logs</h3>
+            <p>Record application activity, requests and relevant errors.</p>
+        </article>
+        <article class="term">
+            <h3>Network Logs</h3>
+            <p>Provide information about network connections and traffic.</p>
+        </article>
+    </div>
+
+    <h3>Important Log Fields</h3>
+    <ul>
+        <li><strong>Timestamp:</strong> When the event occurred.</li>
+        <li><strong>Username:</strong> Which account was involved, if known.</li>
+        <li><strong>Source address:</strong> The recorded origin of a connection.</li>
+        <li><strong>Event type:</strong> The action or event recorded.</li>
+        <li><strong>Result:</strong> Whether an operation succeeded or failed.</li>
+        <li><strong>Device:</strong> The computer or service that recorded the event.</li>
+    </ul>
+
+    <h3>Example: Login Investigation</h3>
+    <p>
+        A log may show several failed login attempts followed by
+        a successful login. An analyst compares timestamps, source
+        addresses, account history and later activity to determine
+        whether the sequence is suspicious.
+    </p>
+
+    <h3>What Is a SIEM?</h3>
+    <p>
+        Security Information and Event Management (SIEM) software
+        collects and analyzes security events from multiple sources.
+        It can correlate related events and generate alerts for
+        analysts to investigate.
+    </p>
+
+    <div class="note">
+        Logs should be protected from unauthorized modification.
+        Avoid recording passwords or unnecessary sensitive information
+        in them, and follow approved retention policies.
+    </div>
+</section>
+
+<!-- TOPIC 14 -->
+<section class="lesson-card" id="phishing">
+    <span class="section-number">TOPIC 14</span>
+    <h2>Responding to a Phishing Incident</h2>
+
+    <p>
+        Phishing uses deceptive messages to trick people into revealing
+        information, opening unsafe attachments or visiting fake
+        websites. A phishing incident may involve only a suspicious
+        email, or it may lead to compromised credentials or malware.
+    </p>
+
+    <h3>Common Warning Signs</h3>
+    <ul>
+        <li>An unexpected request for a password or verification code.</li>
+        <li>A message creating unusual urgency or threatening account closure.</li>
+        <li>A sender address that does not match the claimed organization.</li>
+        <li>Unexpected attachments or links.</li>
+        <li>Requests to bypass normal approval procedures.</li>
+    </ul>
+
+    <h3>If You Receive a Suspicious Message</h3>
+    <ul>
+        <li>Do not click suspicious links or open unexpected attachments.</li>
+        <li>Report the message using your organization's approved process.</li>
+        <li>Do not forward it widely to other users.</li>
+        <li>Wait for guidance from the security team if you are unsure.</li>
+    </ul>
+
+    <h3>If You Already Clicked or Shared Information</h3>
+    <ul>
+        <li>Inform the security or IT team promptly.</li>
+        <li>Explain what happened and what information may have been shared.</li>
+        <li>Follow instructions to secure the affected account or device.</li>
+        <li>Change compromised credentials through a trusted route when instructed.</li>
+        <li>Review unusual account activity with the security team.</li>
+    </ul>
+
+    <h3>Example</h3>
+    <p>
+        A student receives an email claiming that their college account
+        will be closed unless they sign in immediately. The student
+        reports the email instead of using its link. The security team
+        examines the sender details and determines whether the message
+        is malicious.
+    </p>
+
+    <div class="note">
+        Reporting quickly helps the security team assess the risk.
+        Do not hide a mistake or delay reporting because you are
+        worried about being blamed.
+    </div>
+</section>
+
+<!-- TOPIC 15 -->
+<section class="lesson-card" id="malware">
+    <span class="section-number">TOPIC 15</span>
+    <h2>Responding to a Malware Incident</h2>
+
+    <p>
+        Malware is software designed to perform unwanted or harmful
+        actions. It may steal information, disrupt services, monitor
+        activity or damage files. Ransomware is one type of malware.
+    </p>
+
+    <h3>Possible Signs of Malware</h3>
+    <ul>
+        <li>Security software reports a suspicious file.</li>
+        <li>Unexpected applications or processes appear.</li>
+        <li>A device behaves unusually without a clear explanation.</li>
+        <li>Security settings change unexpectedly.</li>
+        <li>Network activity appears unusual for that device.</li>
+    </ul>
+
+    <h3>Response Checklist</h3>
+    <div class="check-grid">
+        <div>✓ Report the suspected infection promptly.</div>
+        <div>✓ Follow authorized device isolation instructions.</div>
+        <div>✓ Preserve relevant alerts and records.</div>
+        <div>✓ Let authorized personnel investigate the device.</div>
+        <div>✓ Remove the cause using approved methods.</div>
+        <div>✓ Restore only after security checks.</div>
+    </div>
+
+    <p>
+        Analysts may review endpoint alerts, running processes,
+        system logs and other evidence. They should also check
+        whether additional devices or accounts were affected.
+    </p>
+
+    <div class="note">
+        Avoid experimenting on a suspected infected computer.
+        Follow your organization's procedure so the risk is contained
+        and useful evidence is not accidentally lost.
+    </div>
+</section>
+
+<!-- TOPIC 16 -->
+<section class="lesson-card" id="breach">
+    <span class="section-number">TOPIC 16</span>
+    <h2>Responding to a Data Breach</h2>
+
+    <p>
+        A data breach occurs when information is accessed, disclosed
+        or exposed without authorization. The information may include
+        personal details, financial records, business documents or
+        confidential organizational data.
+    </p>
+
+    <div class="flow">
+        <div class="flow-box">Identify<small>What was affected?</small></div>
+        <span>→</span>
+        <div class="flow-box">Contain<small>Limit exposure</small></div>
+        <span>→</span>
+        <div class="flow-box">Assess<small>Determine impact</small></div>
+        <span>→</span>
+        <div class="flow-box">Notify<small>Follow applicable rules</small></div>
+    </div>
+
+    <h3>Steps in a Data Breach Response</h3>
+    <ol>
+        <li>Confirm the suspected exposure and identify affected systems.</li>
+        <li>Limit unauthorized access and protect affected services.</li>
+        <li>Determine what categories of information may be involved.</li>
+        <li>Preserve logs and document the investigation.</li>
+        <li>Assess the potential impact on affected individuals and the organization.</li>
+        <li>Escalate to the appropriate management, legal and privacy teams.</li>
+        <li>Follow applicable reporting and notification requirements.</li>
+        <li>Improve controls and monitor for further unauthorized access.</li>
+    </ol>
+
+    <h3>Why Is Scope Important?</h3>
+    <p>
+        Scope means the extent of the incident. For example, investigators
+        need to establish whether one account was affected or whether
+        several accounts and databases were involved. The team should
+        clearly distinguish confirmed exposure from information that
+        is still being investigated.
+    </p>
+
+    <div class="note">
+        Data breach reporting obligations depend on the organization,
+        the type of information and applicable laws. Authorized legal
+        or privacy personnel should guide formal notifications.
+    </div>
+</section>
+
+<!-- TOPIC 17 -->
+<section class="lesson-card" id="roles">
+    <span class="section-number">TOPIC 17</span>
+    <h2>Incident Response Team Roles</h2>
+
+    <p>
+        Incident response involves people with different skills.
+        Each role contributes to investigating the problem, making
+        decisions, restoring systems or meeting reporting obligations.
+    </p>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Incident Lead</h3>
+            <p>Coordinates response activities, priorities and major decisions.</p>
+        </article>
+        <article class="term">
+            <h3>SOC Analyst</h3>
+            <p>Reviews alerts, logs and suspicious activity.</p>
+        </article>
+        <article class="term">
+            <h3>IT Administrator</h3>
+            <p>Helps secure, maintain and restore affected systems.</p>
+        </article>
+        <article class="term">
+            <h3>Forensic Specialist</h3>
+            <p>Examines evidence and helps reconstruct events.</p>
+        </article>
+        <article class="term">
+            <h3>Legal or Privacy Team</h3>
+            <p>Advises on applicable obligations and information handling.</p>
+        </article>
+        <article class="term">
+            <h3>Management</h3>
+            <p>Supports decisions involving business impact and resources.</p>
+        </article>
+    </div>
+
+    <h3>What Does a SOC Analyst Do?</h3>
+    <ul>
+        <li>Monitor alerts from security tools.</li>
+        <li>Review logs and investigate suspicious activity.</li>
+        <li>Determine whether an alert needs escalation.</li>
+        <li>Document findings in the incident tracking system.</li>
+        <li>Follow approved procedures and communicate with other teams.</li>
+    </ul>
+
+    <div class="note">
+        Beginner career connection: Learning logs, alert analysis,
+        incident severity and documentation is useful preparation
+        for entry-level SOC analyst roles.
+    </div>
+</section>
+
+<!-- TOPIC 18 -->
+<section class="lesson-card" id="report">
+    <span class="section-number">TOPIC 18</span>
+    <h2>Writing an Incident Report</h2>
+
+    <p>
+        An incident report is a structured record of a security event.
+        It explains what was observed, what the team investigated,
+        which actions were taken and what remains unknown.
+    </p>
+
+    <div class="term-grid">
+        <article class="term">
+            <h3>Incident ID</h3>
+            <p>A unique reference used to track the case.</p>
+        </article>
+        <article class="term">
+            <h3>Timeline</h3>
+            <p>Important events with dates and times.</p>
+        </article>
+        <article class="term">
+            <h3>Systems Affected</h3>
+            <p>Accounts, devices or services involved.</p>
+        </article>
+        <article class="term">
+            <h3>Evidence</h3>
+            <p>Relevant alerts, logs and collected records.</p>
+        </article>
+        <article class="term">
+            <h3>Actions Taken</h3>
+            <p>Containment, investigation and recovery steps.</p>
+        </article>
+        <article class="term">
+            <h3>Recommendations</h3>
+            <p>Changes that could reduce future risk.</p>
+        </article>
+    </div>
+
+    <h3>Sample Incident Report</h3>
+    <p><strong>Incident ID:</strong> CM-IR-009</p>
+    <p><strong>Incident type:</strong> Suspicious account login</p>
+    <p><strong>Severity:</strong> Under assessment</p>
+    <p><strong>Detection:</strong> An alert reported repeated login failures followed by a successful login.</p>
+    <p><strong>Investigation:</strong> The analyst reviewed the authentication timeline and requested confirmation from the account owner.</p>
+    <p><strong>Actions:</strong> The security team followed the approved account-protection process and preserved relevant logs.</p>
+    <p><strong>Current status:</strong> Investigation findings and final impact require confirmation.</p>
+    <p><strong>Recommendation:</strong> Review multifactor authentication, alert rules and account security procedures.</p>
+
+    <div class="note">
+        This is a training example, not a report of a real incident.
+        Clearly separate confirmed facts from assumptions, and record
+        unresolved questions instead of presenting guesses as facts.
+    </div>
+</section>
+
+<!-- TOPIC 19 -->
+<section class="lesson-card" id="case">
+    <span class="section-number">TOPIC 19</span>
+    <h2>Practical Case Study: Suspicious College Login</h2>
+
+    <p>
+        A college security dashboard reports several failed login
+        attempts followed by a successful login to a student account
+        from an unfamiliar location. The analyst must investigate
+        without assuming that the login is automatically malicious.
+    </p>
+
+    <div class="case-grid">
+        <article>
+            <h3>01. Detect</h3>
+            <p>The SOC analyst reviews the alert, timestamp and relevant authentication logs.</p>
+        </article>
+        <article>
+            <h3>02. Investigate</h3>
+            <p>The analyst checks the account timeline and asks the account owner to confirm the activity.</p>
+        </article>
+        <article>
+            <h3>03. Contain</h3>
+            <p>If compromise is confirmed or strongly suspected, the team secures the account using approved procedures.</p>
+        </article>
+        <article>
+            <h3>04. Recover</h3>
+            <p>The team helps restore trusted access and monitors for further suspicious activity.</p>
+        </article>
+    </div>
+
+    <h3>Detailed Investigation</h3>
+    <ol>
+        <li><strong>Review the alert:</strong> Identify the account, event time and reason the activity was flagged.</li>
+        <li><strong>Check related logs:</strong> Review failed and successful logins around the same time.</li>
+        <li><strong>Compare normal behaviour:</strong> Check whether the activity matches the account's usual pattern, where that information is available.</li>
+        <li><strong>Confirm with the user:</strong> Ask through a trusted communication channel whether the login was expected.</li>
+        <li><strong>Assess account activity:</strong> Look for other unusual changes or access attempts.</li>
+        <li><strong>Take authorized action:</strong> Protect the account if the evidence indicates a compromise.</li>
+        <li><strong>Document the case:</strong> Record the timeline, evidence, decisions and actions.</li>
+        <li><strong>Monitor and improve:</strong> Watch for repeat activity and identify useful preventive measures.</li>
+    </ol>
+
+    <h3>Think Like a SOC Analyst</h3>
+    <ul>
+        <li>What evidence should be reviewed first?</li>
+        <li>How can the team confirm whether the login was legitimate?</li>
+        <li>What should be recorded in the incident timeline?</li>
+        <li>Which actions can help protect the account?</li>
+        <li>What changes might help prevent similar incidents?</li>
+    </ul>
+
+    <div class="note">
+        Important lesson: An unfamiliar location alone does not prove
+        an account is compromised. Analysts should review multiple
+        signals, available evidence and the surrounding context.
+    </div>
+</section>
+
+<!-- TOPIC 20 -->
+<section class="lesson-card" id="prevention">
+    <span class="section-number">TOPIC 20</span>
+    <h2>Preventing Future Incidents</h2>
+
+    <p>
+        Prevention aims to reduce the likelihood and impact of future
+        incidents. No single security control can prevent every attack,
+        so organizations use several layers of protection.
+    </p>
+
+    <div class="check-grid">
+        <div>✓ Apply security updates promptly.</div>
+        <div>✓ Use multifactor authentication.</div>
+        <div>✓ Apply least-privilege access controls.</div>
+        <div>✓ Maintain and test backups.</div>
+        <div>✓ Train staff to recognize suspicious messages.</div>
+        <div>✓ Monitor important systems and accounts.</div>
+        <div>✓ Review incident response procedures.</div>
+        <div>✓ Record lessons learned and track improvements.</div>
+    </div>
+
+    <h3>Important Security Principles</h3>
+    <ul>
+        <li><strong>Least privilege:</strong> Give users only the access they need for their work.</li>
+        <li><strong>Multifactor authentication:</strong> Require additional verification beyond a password.</li>
+        <li><strong>Patch management:</strong> Apply appropriate updates to fix known weaknesses.</li>
+        <li><strong>Network segmentation:</strong> Separate systems to help limit the spread of an incident.</li>
+        <li><strong>Monitoring:</strong> Review important events and investigate suspicious patterns.</li>
+        <li><strong>Security awareness:</strong> Help users recognize threats and report mistakes promptly.</li>
+    </ul>
+
+    <h3>Lessons-Learned Review</h3>
+    <p>
+        After recovery, the team discusses what worked, what caused
+        delays, which controls failed and what should change. Each
+        improvement should have a responsible person, a target date
+        and a way to check whether it has been completed.
+    </p>
+
+    <div class="note">
+        The goal is continuous improvement. An incident should help
+        an organization understand its weaknesses and strengthen
+        its ability to respond to future threats.
+    </div>
+</section>
+
+<!-- QUICK REVISION -->
+<section class="lesson-card">
+    <span class="section-number">QUICK REVISION</span>
+    <h2>Remember These Key Points</h2>
+
+    <ul>
+        <li>Incident response is an organized process for managing security incidents.</li>
+        <li>Not every security alert is a confirmed incident.</li>
+        <li>The CIA triad means confidentiality, integrity and availability.</li>
+        <li>Triage helps determine urgency, severity and potential impact.</li>
+        <li>Evidence should be preserved and documented appropriately.</li>
+        <li>Containment limits damage while the investigation continues.</li>
+        <li>Eradication removes the threat and addresses its cause.</li>
+        <li>Recovery restores systems and includes continued monitoring.</li>
+        <li>Logs help analysts reconstruct events and investigate activity.</li>
+        <li>Incident reports should distinguish facts from assumptions.</li>
+        <li>Communication helps teams coordinate their actions.</li>
+        <li>Lessons learned help strengthen future security.</li>
+    </ul>
+
+    <h3>Important Terms</h3>
+    <p>
+        <strong>SOC:</strong> Security Operations Center.
+        <strong>SIEM:</strong> Security Information and Event Management.
+        <strong>IOC:</strong> Indicator of Compromise, a clue that may
+        indicate malicious activity.
+        <strong>RTO:</strong> Recovery Time Objective.
+        <strong>RPO:</strong> Recovery Point Objective.
+        <strong>Root cause:</strong> The underlying reason an incident
+        occurred or became possible.
+    </p>
+</section>
+
+<!-- FINAL QUIZ -->
+<section class="lesson-card quiz-card" id="quiz">
+    <span class="section-number">FINAL ASSESSMENT</span>
+    <h2>Incident Response Quiz</h2>
+    <p>Answer all 10 questions. You need at least 7 correct answers to pass.</p>
+
+    <form id="quizForm">
+
+        <fieldset class="question">
+            <legend>1. What is the main purpose of incident response?</legend>
+            <label><input type="radio" name="q1" value="0"> Identify, manage and recover from security incidents</label>
+            <label><input type="radio" name="q1" value="1"> Increase screen brightness</label>
+            <label><input type="radio" name="q1" value="2"> Delete all system logs</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>2. What should an analyst do when a new alert appears?</legend>
+            <label><input type="radio" name="q2" value="0"> Assume every alert is harmless</label>
+            <label><input type="radio" name="q2" value="1"> Review evidence and assess the alert</label>
+            <label><input type="radio" name="q2" value="2"> Immediately delete all evidence</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>3. What is incident triage?</legend>
+            <label><input type="radio" name="q3" value="0"> Designing a website</label>
+            <label><input type="radio" name="q3" value="1"> Creating user passwords</label>
+            <label><input type="radio" name="q3" value="2"> Assessing urgency, severity and impact</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>4. What is the purpose of containment?</legend>
+            <label><input type="radio" name="q4" value="0"> Limit the spread or impact of an incident</label>
+            <label><input type="radio" name="q4" value="1"> Publish confidential information</label>
+            <label><input type="radio" name="q4" value="2"> Disable every system permanently</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>5. Why should incident evidence be preserved?</legend>
+            <label><input type="radio" name="q5" value="0"> To use more storage space</label>
+            <label><input type="radio" name="q5" value="1"> To support investigation and document what happened</label>
+            <label><input type="radio" name="q5" value="2"> To hide the incident</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>6. What is eradication in incident response?</legend>
+            <label><input type="radio" name="q6" value="0"> Sending a general announcement</label>
+            <label><input type="radio" name="q6" value="1"> Ignoring the root cause</label>
+            <label><input type="radio" name="q6" value="2"> Removing the cause of the incident</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>7. What should happen before a system is restored?</legend>
+            <label><input type="radio" name="q7" value="0"> Verify the fix and check the system is safe to restore</label>
+            <label><input type="radio" name="q7" value="1"> Delete all backups</label>
+            <label><input type="radio" name="q7" value="2"> Disable security monitoring</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>8. What information belongs in an incident report?</legend>
+            <label><input type="radio" name="q8" value="0"> Unverified rumors only</label>
+            <label><input type="radio" name="q8" value="1"> Personal opinions without evidence</label>
+            <label><input type="radio" name="q8" value="2"> Timeline, evidence, actions and findings</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>9. What is a false positive?</legend>
+            <label><input type="radio" name="q9" value="0"> A confirmed serious attack</label>
+            <label><input type="radio" name="q9" value="1"> Normal activity incorrectly flagged as suspicious</label>
+            <label><input type="radio" name="q9" value="2"> A successful backup</label>
+        </fieldset>
+
+        <fieldset class="question">
+            <legend>10. Why conduct a lessons-learned review?</legend>
+            <label><input type="radio" name="q10" value="0"> To improve response procedures and reduce future risk</label>
+            <label><input type="radio" name="q10" value="1"> To avoid documenting problems</label>
+            <label><input type="radio" name="q10" value="2"> To remove every security control</label>
+        </fieldset>
+
+        <div class="quiz-actions">
+            <button type="submit" class="primary-btn">Submit Quiz</button>
+            <button type="reset" class="secondary-btn" id="resetBtn">Reset Quiz</button>
+        </div>
+
+        <div id="result" class="result" aria-live="polite"></div>
+
+        <button type="button" class="primary-btn" id="continueBtn" hidden>
+            Complete Lesson 9 →
+        </button>
+    </form>
+</section>
+
+<nav class="lesson-navigation">
+    <a class="secondary-btn" href="../lesson8/lesson8.html">← Previous: Data Privacy</a>
+    <a class="primary-btn" href="../lesson10/lesson10.html">Next: Lesson 10 →</a>
+</nav>
+
+</main>
+</div>
+
+<footer>CYBER MASTER • LEARN • PRACTICE • PROTECT</footer>
+
+</body>
+</html>
