@@ -1,165 +1,262 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Cyber Master - Lesson 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Master - Lesson 2 | Password Security</title>
 <link rel="stylesheet" href="lesson2.css">
 </head>
-
 <body>
 
 <header>
-    <div class="logo">◈ CYBER MASTER</div>
+    <a class="logo" href="../../dashboard.html">◈ CYBER MASTER</a>
     <div class="lesson-tag">LESSON 02</div>
 </header>
 
 <main>
-
 <section class="hero">
     <div class="hero-number">02</div>
     <div>
         <p class="small">CYBERSECURITY FUNDAMENTALS</p>
         <h1>Password <span>Security</span></h1>
         <p class="intro">
-            Learn how passwords are attacked, how strong passwords are created,
-            and how to protect accounts from unauthorized access.
+            Discover how passwords protect accounts, how attackers target weak
+            passwords, and how to keep your digital identity safe.
         </p>
+        <div class="hero-tags">
+            <span>🔐 Authentication</span>
+            <span>🛡 Account Protection</span>
+            <span>🎯 Practical Learning</span>
+        </div>
     </div>
 </section>
 
 <section class="progress-box">
-    <div>
+    <div class="progress-label">
         <span>LESSON PROGRESS</span>
         <strong id="progressText">0%</strong>
     </div>
     <div class="progress">
         <div id="progressBar"></div>
     </div>
+    <p id="progressMessage">Learn the concepts and complete the mini-quiz.</p>
 </section>
 
 <section class="content">
 
     <article class="card">
         <div class="icon">🔐</div>
-        <h2>What is Password Security?</h2>
-        <p>
-            Password security means protecting passwords from being stolen,
-            guessed, cracked, or misused.
-        </p>
-        <p>
-            A password is one of the most common methods used to prove that
-            a person is allowed to access an account.
-        </p>
+        <h2>1. What Is Password Security?</h2>
+        <p>Password security means protecting passwords from theft, guessing,
+        cracking, and unauthorized use.</p>
+        <p>A password is a secret used to help verify a user's identity when
+        signing in to an account or system.</p>
+        <div class="info-box">
+            <strong>Example</strong>
+            <p>Your email password helps prevent strangers from accessing your
+            messages and personal information.</p>
+        </div>
     </article>
 
     <article class="card dark">
-        <div class="icon">⚠</div>
-        <h2>Why Weak Passwords Are Dangerous</h2>
-
+        <div class="icon">⚠️</div>
+        <h2>2. Why Weak Passwords Are Dangerous</h2>
+        <p>Short, common, or predictable passwords are easier to guess.</p>
         <div class="danger-grid">
             <div>123456</div>
             <div>password</div>
             <div>qwerty</div>
             <div>admin123</div>
         </div>
-
-        <p>
-            Simple and predictable passwords can be easier for attackers to
-            guess or crack.
-        </p>
+        <p>Never use these examples for a real account. Personal details such
+        as birthdays and names can also make passwords easier to guess.</p>
+        <div class="warning-box">
+            ⚠️ A strong password on one account does not protect another account
+            if you reuse it everywhere.
+        </div>
     </article>
 
     <article class="card">
-        <div class="icon">🛡</div>
-        <h2>What Makes a Strong Password?</h2>
-
+        <div class="icon">🛡️</div>
+        <h2>3. What Makes a Strong Password?</h2>
         <div class="rules">
-            <div><b>01</b> Use enough characters</div>
-            <div><b>02</b> Avoid common words</div>
-            <div><b>03</b> Avoid personal information</div>
-            <div><b>04</b> Use different passwords for important accounts</div>
-            <div><b>05</b> Use a password manager when appropriate</div>
-            <div><b>06</b> Enable multi-factor authentication</div>
+            <div><b>01</b><span>Use a long password or passphrase.</span></div>
+            <div><b>02</b><span>Avoid common and predictable phrases.</span></div>
+            <div><b>03</b><span>Do not include easy-to-find personal details.</span></div>
+            <div><b>04</b><span>Use a different password for every account.</span></div>
+            <div><b>05</b><span>Use a trusted password manager.</span></div>
+            <div><b>06</b><span>Enable multi-factor authentication.</span></div>
+        </div>
+        <div class="info-box">
+            <strong>Remember</strong>
+            <p>Length and uniqueness are especially important. Adding symbols
+            alone does not make a predictable password safe.</p>
         </div>
     </article>
 
-    <article class="card attack-card">
-        <div class="icon">☠</div>
-        <h2>Common Password Attacks</h2>
-
+    <article class="card">
+        <div class="icon">☠️</div>
+        <h2>4. Common Password Attacks</h2>
         <div class="attack">
-            <h3>Brute Force</h3>
+            <h3>Brute-Force Attack</h3>
             <p>Trying many possible password combinations.</p>
         </div>
-
         <div class="attack">
             <h3>Dictionary Attack</h3>
-            <p>Trying passwords from a prepared list of common words and passwords.</p>
+            <p>Trying common passwords and words from a prepared list.</p>
         </div>
-
         <div class="attack">
             <h3>Credential Stuffing</h3>
-            <p>Using stolen username and password combinations from another service.</p>
+            <p>Trying leaked username and password combinations on other services.</p>
         </div>
-
         <div class="attack">
             <h3>Phishing</h3>
-            <p>Tricking users into revealing their login information.</p>
+            <p>Tricking someone into entering login details on a fake website.</p>
+        </div>
+        <div class="attack">
+            <h3>Shoulder Surfing</h3>
+            <p>Observing someone entering their password.</p>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="icon">⚙️</div>
+        <h2>5. How Password Authentication Works</h2>
+        <div class="steps">
+            <div><b>01</b><span>User enters login details.</span></div>
+            <div class="step-arrow">↓</div>
+            <div><b>02</b><span>The server checks the submitted password.</span></div>
+            <div class="step-arrow">↓</div>
+            <div><b>03</b><span>If the credentials are valid, access may be granted.</span></div>
+        </div>
+        <p>Secure services should not store passwords as readable plain text.
+        They normally store password hashes created with a password-hashing
+        method such as Argon2id, scrypt, or bcrypt.</p>
+        <div class="info-box">
+            <strong>Important difference</strong>
+            <p>Encryption is designed to be reversible with a key. A password
+            hash is designed to be difficult to reverse. Password storage
+            should use a suitable password-hashing algorithm and a unique salt.</p>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="icon">📲</div>
+        <h2>6. Multi-Factor Authentication (MFA)</h2>
+        <p>MFA requires more than one type of evidence to verify your identity.</p>
+        <div class="factor-grid">
+            <div><strong>KNOW</strong><span>Something you know, such as a password.</span></div>
+            <div><strong>HAVE</strong><span>Something you have, such as a security key.</span></div>
+            <div><strong>ARE</strong><span>Something you are, such as a fingerprint.</span></div>
+        </div>
+        <p>Authenticator apps and security keys can provide extra protection.
+        A passkey is also a useful modern sign-in option. SMS codes are better
+        than having no additional protection, but can be vulnerable to attacks.</p>
+        <div class="info-box">
+            <strong>Example</strong>
+            <p>Even if someone learns your password, a second verification step
+            can make account access harder for them.</p>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="icon">🗝️</div>
+        <h2>7. Password Managers and Passphrases</h2>
+        <p>A password manager securely stores passwords and can generate
+        unique passwords for different accounts.</p>
+        <ul class="learning-list">
+            <li>Choose a reputable password manager.</li>
+            <li>Protect it with a strong master password.</li>
+            <li>Enable MFA where available.</li>
+            <li>Never share your vault password.</li>
+        </ul>
+        <p>A passphrase uses multiple words and can be easier to remember.
+        A longer, randomly generated phrase is generally safer than a familiar
+        quote or a phrase containing personal details.</p>
+        <div class="example-box">
+            <span>BETTER HABIT</span>
+            <p>Use a unique password for email, banking, social media, and
+            every other important account.</p>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="icon">🚨</div>
+        <h2>8. What If Your Password Is Leaked?</h2>
+        <div class="response-list">
+            <div><b>01</b><span>Change the affected password using the official website or app.</span></div>
+            <div><b>02</b><span>Change it anywhere else you reused it.</span></div>
+            <div><b>03</b><span>Enable MFA or a passkey.</span></div>
+            <div><b>04</b><span>Review recent account activity and sign out unknown sessions.</span></div>
+            <div><b>05</b><span>Use official recovery options if you cannot sign in.</span></div>
+        </div>
+        <div class="warning-box">
+            Never share verification codes or recovery codes with someone who
+            contacts you unexpectedly.
         </div>
     </article>
 
     <article class="card checker">
         <div class="icon">🧪</div>
-        <h2>Password Security Check</h2>
-        <p>Enter a sample password and see its basic security characteristics.</p>
-
+        <h2>9. Interactive Password Checker</h2>
+        <p>Test a fictional sample password. This local demonstration does not
+        measure real-world crack time or guarantee security.</p>
+        <div class="warning-box">
+            Privacy tip: Do not enter a real password. Use a made-up example.
+            This demo checks the text in your browser.
+        </div>
         <div class="input-row">
-            <input type="text" id="passwordInput" placeholder="Enter a sample password">
-            <button onclick="checkPassword()">CHECK</button>
+            <input type="password" id="passwordInput"
+                   placeholder="Enter a fictional sample password"
+                   autocomplete="off">
+            <button type="button" id="togglePassword">SHOW</button>
+            <button type="button" id="checkPasswordBtn">CHECK</button>
         </div>
-
-        <div id="result" class="result">
-            Waiting for password...
+        <div class="result" id="result" aria-live="polite">
+            Waiting for a sample password...
         </div>
-
-        <div class="meter">
-            <div id="meterBar"></div>
-        </div>
+        <div class="meter"><div id="meterBar"></div></div>
+        <div id="passwordTips" class="tips"></div>
     </article>
 
     <article class="card challenge">
         <div class="icon">🎯</div>
-        <h2>Quick Challenge</h2>
-
-        <p class="question">
-            Which password is the safest choice?
-        </p>
-
-        <div class="answers">
-            <button onclick="answer(0)">12345678</button>
-            <button onclick="answer(1)">venugopal2006</button>
-            <button onclick="answer(2)">MyDogName</button>
-            <button onclick="answer(3)">A unique long passphrase</button>
+        <h2>10. Mini Quiz — Password Security</h2>
+        <p>Answer all 10 questions. You will receive feedback after each answer,
+        and your score will be shown when the quiz ends.</p>
+        <div class="quiz-top">
+            <span id="quizCounter">QUESTION 1 OF 10</span>
+            <span id="quizPoints">SCORE: HIDDEN</span>
         </div>
-
-        <p id="answerResult"></p>
+        <div class="quiz-track"><div id="quizProgress"></div></div>
+        <h3 id="questionText">Loading question...</h3>
+        <div id="quizAnswers" class="answers"></div>
+        <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+        <button type="button" id="nextQuestion" class="next-btn" hidden>
+            NEXT QUESTION →
+        </button>
+        <div id="quizFinal" class="quiz-final" hidden></div>
+        <button type="button" id="restartQuiz" hidden>RETRY QUIZ</button>
     </article>
 
 </section>
 
 <section class="finish">
     <h2>MISSION COMPLETE?</h2>
-    <p>Complete the lesson and challenge to finish Lesson 2.</p>
-    <button id="completeBtn" onclick="completeLesson()">
-        COMPLETE LESSON
-    </button>
+    <p>Complete the password practice and score at least 7 out of 10 in the
+    mini-quiz to unlock lesson completion.</p>
+    <button id="completeBtn" type="button">COMPLETE LESSON</button>
+    <p id="completionStatus" aria-live="polite"></p>
+    <a id="nextLessonLink" href="../lesson3/lesson3.html" hidden>
+        CONTINUE TO LESSON 3 →
+    </a>
 </section>
 
 </main>
 
 <footer>
-    <span>CYBER MASTER</span>
+    <span>◈ CYBER MASTER</span>
     <span>LESSON 02 • PASSWORD SECURITY</span>
 </footer>
 
