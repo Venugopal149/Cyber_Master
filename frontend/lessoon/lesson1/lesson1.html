@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,575 +7,830 @@
     <title>Cyber Master - Lesson 1</title>
     <link rel="stylesheet" href="lesson1.css">
 </head>
-
 <body>
 
-    <!-- TOP BAR -->
-    <header class="topbar">
-        <div class="brand">
-            <span class="logo">🛡</span>
-            <span>CYBER<span class="green">MASTER</span></span>
-        </div>
-
-        <div class="lesson-info">
-            <span>LESSON 01</span>
-            <span id="progressText">0% Complete</span>
-        </div>
-    </header>
-
-    <!-- PROGRESS BAR -->
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">🛡</span>
+        <span>CYBER<span class="green">MASTER</span></span>
     </div>
+    <div class="lesson-info">
+        <span>LESSON 01</span>
+        <span id="progressText">0% Complete</span>
+    </div>
+</header>
 
-    <!-- MAIN LAYOUT -->
-    <div class="layout">
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+<div class="layout">
 
-            <h3>LESSON CONTENT</h3>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3>LESSON CONTENT</h3>
+        <button class="nav-btn active" data-section="intro"><span>01</span> Introduction</button>
+        <button class="nav-btn" data-section="cybersecurity"><span>02</span> What is Cybersecurity?</button>
+        <button class="nav-btn" data-section="importance"><span>03</span> Why It Matters</button>
+        <button class="nav-btn" data-section="threats"><span>04</span> Common Threats</button>
+        <button class="nav-btn" data-section="cia"><span>05</span> CIA Triad</button>
+        <button class="nav-btn" data-section="simulation"><span>06</span> Simulation</button>
+        <button class="nav-btn" data-section="quiz"><span>07</span> Mini Quiz</button>
+        <button class="nav-btn" data-section="summary"><span>08</span> Summary</button>
+    </aside>
 
-            <button class="nav-btn active" data-section="intro">
-                <span>01</span>
-                Introduction
-            </button>
+    <main class="content">
 
-            <button class="nav-btn" data-section="cybersecurity">
+        <!-- SECTION 1: INTRODUCTION -->
+        <section class="lesson-section active" id="intro">
+
+            <div class="hero">
+                <div class="terminal-icon">&gt;_</div>
+                <div>
+                    <p class="tag">CYBER MASTER / LESSON 01</p>
+                    <h1>Introduction to <span>Cybersecurity</span></h1>
+                    <p class="hero-text">
+                        Discover how computers, networks, applications and
+                        digital information are protected from cyber threats.
+                    </p>
+                    <button class="primary-btn" onclick="goToSection('cybersecurity')">
+                        START LESSON →
+                    </button>
+                </div>
+            </div>
+
+            <div class="learning-grid">
+                <div class="info-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Learning Objectives</h3>
+                    <p>
+                        Understand cybersecurity fundamentals, recognize common
+                        threats, learn the CIA Triad and explore basic security monitoring.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">⏱</div>
+                    <h3>Estimated Time</h3>
+                    <p>
+                        Approximately 25–35 minutes, including the learning
+                        sections, security simulation and 10-question quiz.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Difficulty</h3>
+                    <p>
+                        Beginner level. No previous cybersecurity knowledge
+                        is required.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>What Is the Digital World?</h3>
+                <p>
+                    We use digital technology for communication, education,
+                    banking, shopping, entertainment and business. Computers,
+                    smartphones, servers and cloud platforms store and exchange
+                    large amounts of information every day.
+                </p>
+                <p>
+                    This dependence on technology creates a need to protect
+                    information against theft, unauthorized changes, misuse
+                    and service interruptions.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Why Should We Learn Cybersecurity?</h3>
+                <p>
+                    Imagine receiving a fake college notice asking you to enter
+                    your account password. If you trust the message without
+                    checking it, your account could be compromised.
+                </p>
+                <p>
+                    Cybersecurity helps people identify such risks, protect
+                    their accounts and respond safely to suspicious activity.
+                    It is also an important field for organizations that must
+                    protect customer records and business systems.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>What You Will Learn in This Lesson</h3>
+                <ul>
+                    <li>The meaning and purpose of cybersecurity.</li>
+                    <li>Why individuals and organizations need security.</li>
+                    <li>How common cyber threats work.</li>
+                    <li>The three principles of the CIA Triad.</li>
+                    <li>How a basic security-monitoring process works.</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: WHAT IS CYBERSECURITY -->
+        <section class="lesson-section" id="cybersecurity">
+
+            <div class="section-heading">
                 <span>02</span>
-                What is Cybersecurity?
-            </button>
-
-            <button class="nav-btn" data-section="importance">
-                <span>03</span>
-                Why It Matters
-            </button>
-
-            <button class="nav-btn" data-section="threats">
-                <span>04</span>
-                Common Threats
-            </button>
-
-            <button class="nav-btn" data-section="cia">
-                <span>05</span>
-                CIA Triad
-            </button>
-
-            <button class="nav-btn" data-section="simulation">
-                <span>06</span>
-                Simulation
-            </button>
-
-            <button class="nav-btn" data-section="quiz">
-                <span>07</span>
-                Mini Quiz
-            </button>
-
-            <button class="nav-btn" data-section="summary">
-                <span>08</span>
-                Summary
-            </button>
-
-        </aside>
-
-        <!-- CONTENT -->
-        <main class="content">
-
-            <!-- INTRODUCTION -->
-            <section class="lesson-section active" id="intro">
-
-                <div class="hero">
-                    <div class="terminal-icon">>_</div>
-
-                    <div>
-                        <p class="tag">CYBER MASTER / LESSON 01</p>
-
-                        <h1>
-                            Introduction to
-                            <span>Cybersecurity</span>
-                        </h1>
-
-                        <p class="hero-text">
-                            Learn how digital systems, networks and information
-                            are protected from cyber threats.
-                        </p>
-
-                        <button class="primary-btn" onclick="goToSection('cybersecurity')">
-                            START LESSON →
-                        </button>
-                    </div>
+                <div>
+                    <p class="tag">FUNDAMENTALS</p>
+                    <h2>What is Cybersecurity?</h2>
                 </div>
+            </div>
 
-                <div class="learning-grid">
-
-                    <div class="info-card">
-                        <div class="card-icon">🎯</div>
-                        <h3>Learning Objective</h3>
-                        <p>
-                            Understand the basic concepts of cybersecurity
-                            and why protecting digital information is important.
-                        </p>
-                    </div>
-
-                    <div class="info-card">
-                        <div class="card-icon">⏱</div>
-                        <h3>Estimated Time</h3>
-                        <p>
-                            15–20 minutes including the interactive simulation
-                            and quiz.
-                        </p>
-                    </div>
-
-                    <div class="info-card">
-                        <div class="card-icon">⚡</div>
-                        <h3>Difficulty</h3>
-                        <p>
-                            Beginner level. No previous cybersecurity knowledge
-                            is required.
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- WHAT IS CYBERSECURITY -->
-            <section class="lesson-section" id="cybersecurity">
-
-                <div class="section-heading">
-                    <span>02</span>
-                    <div>
-                        <p class="tag">FUNDAMENTALS</p>
-                        <h2>What is Cybersecurity?</h2>
-                    </div>
-                </div>
-
-                <div class="definition-box">
-                    <div class="big-symbol">🔐</div>
-
-                    <div>
-                        <h3>Cybersecurity</h3>
-                        <p>
-                            Cybersecurity is the practice of protecting computers,
-                            networks, applications, devices and data from
-                            unauthorized access, attacks, damage or disruption.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="content-card">
-
-                    <h3>Think of it like a digital security system</h3>
-
+            <div class="definition-box">
+                <div class="big-symbol">🔐</div>
+                <div>
+                    <h3>Definition</h3>
                     <p>
-                        Just as a building uses locks, alarms and security guards,
-                        digital systems use passwords, encryption, firewalls,
-                        antivirus software and other security controls.
+                        Cybersecurity is the practice of protecting computers,
+                        networks, applications, devices and digital information
+                        from unauthorized access, attacks, damage or disruption.
                     </p>
-
-                    <div class="security-flow">
-
-                        <div class="flow-item">
-                            <span>👤</span>
-                            <strong>User</strong>
-                        </div>
-
-                        <div class="arrow">→</div>
-
-                        <div class="flow-item">
-                            <span>💻</span>
-                            <strong>Device</strong>
-                        </div>
-
-                        <div class="arrow">→</div>
-
-                        <div class="flow-item">
-                            <span>🌐</span>
-                            <strong>Network</strong>
-                        </div>
-
-                        <div class="arrow">→</div>
-
-                        <div class="flow-item">
-                            <span>🗄</span>
-                            <strong>Data</strong>
-                        </div>
-
-                    </div>
-
                 </div>
+            </div>
 
-                <button class="next-btn" onclick="goToSection('importance')">
-                    NEXT: WHY IT MATTERS →
-                </button>
-
-            </section>
-
-
-            <!-- IMPORTANCE -->
-            <section class="lesson-section" id="importance">
-
-                <div class="section-heading">
-                    <span>03</span>
-                    <div>
-                        <p class="tag">WHY CYBERSECURITY?</p>
-                        <h2>Why Is Cybersecurity Important?</h2>
-                    </div>
-                </div>
-
-                <p class="section-description">
-                    Almost every organization depends on digital systems.
-                    A security incident can affect people, businesses and
-                    critical services.
+            <div class="content-card">
+                <h3>Understanding Cybersecurity Through an Example</h3>
+                <p>
+                    Think of a college library. Students need permission to
+                    borrow certain resources, records must remain accurate,
+                    and the library should be available during working hours.
+                </p>
+                <p>
+                    Digital systems use similar principles. Login controls
+                    restrict access, backups help restore information, and
+                    security monitoring helps identify suspicious activity.
                 </p>
 
-                <div class="importance-grid">
-
-                    <div class="importance-card">
-                        <span>🔒</span>
-                        <h3>Protect Data</h3>
-                        <p>
-                            Prevent unauthorized access to personal and
-                            confidential information.
-                        </p>
+                <div class="security-flow">
+                    <div class="flow-item">
+                        <span>👤</span>
+                        <strong>User</strong>
                     </div>
-
-                    <div class="importance-card">
-                        <span>💰</span>
-                        <h3>Prevent Financial Loss</h3>
-                        <p>
-                            Security incidents can cause financial damage
-                            to individuals and organizations.
-                        </p>
+                    <div class="arrow">→</div>
+                    <div class="flow-item">
+                        <span>💻</span>
+                        <strong>Device</strong>
                     </div>
-
-                    <div class="importance-card">
-                        <span>🏢</span>
-                        <h3>Protect Organizations</h3>
-                        <p>
-                            Security controls help keep business systems
-                            available and reliable.
-                        </p>
-                    </div>
-
-                    <div class="importance-card">
-                        <span>👥</span>
-                        <h3>Protect People</h3>
-                        <p>
-                            Cybersecurity helps protect users from identity
-                            theft, scams and unauthorized access.
-                        </p>
-                    </div>
-
-                </div>
-
-                <button class="next-btn" onclick="goToSection('threats')">
-                    NEXT: COMMON THREATS →
-                </button>
-
-            </section>
-
-
-            <!-- THREATS -->
-            <section class="lesson-section" id="threats">
-
-                <div class="section-heading">
-                    <span>04</span>
-                    <div>
-                        <p class="tag">THREAT LANDSCAPE</p>
-                        <h2>Common Cyber Threats</h2>
-                    </div>
-                </div>
-
-                <p class="section-description">
-                    Cyber threats are attempts to steal information,
-                    damage systems or gain unauthorized access.
-                </p>
-
-                <div class="threat-grid">
-
-                    <div class="threat-card">
-                        <div class="threat-number">01</div>
-                        <span>🎣</span>
-                        <h3>Phishing</h3>
-                        <p>
-                            Fake messages or websites designed to trick
-                            users into revealing information.
-                        </p>
-                    </div>
-
-                    <div class="threat-card">
-                        <div class="threat-number">02</div>
-                        <span>🦠</span>
-                        <h3>Malware</h3>
-                        <p>
-                            Malicious software designed to disrupt,
-                            damage or gain unauthorized access.
-                        </p>
-                    </div>
-
-                    <div class="threat-card">
-                        <div class="threat-number">03</div>
-                        <span>🔑</span>
-                        <h3>Password Attacks</h3>
-                        <p>
-                            Attempts to obtain or guess user passwords
-                            and account credentials.
-                        </p>
-                    </div>
-
-                    <div class="threat-card">
-                        <div class="threat-number">04</div>
+                    <div class="arrow">→</div>
+                    <div class="flow-item">
                         <span>🌐</span>
-                        <h3>Network Attacks</h3>
-                        <p>
-                            Attempts to compromise or disrupt network
-                            communication and services.
-                        </p>
+                        <strong>Network</strong>
                     </div>
-
-                </div>
-
-                <button class="next-btn" onclick="goToSection('cia')">
-                    NEXT: CIA TRIAD →
-                </button>
-
-            </section>
-
-
-            <!-- CIA TRIAD -->
-            <section class="lesson-section" id="cia">
-
-                <div class="section-heading">
-                    <span>05</span>
-                    <div>
-                        <p class="tag">CORE SECURITY PRINCIPLES</p>
-                        <h2>The CIA Triad</h2>
+                    <div class="arrow">→</div>
+                    <div class="flow-item">
+                        <span>🗄</span>
+                        <strong>Data</strong>
                     </div>
                 </div>
+            </div>
 
-                <p class="section-description">
-                    The CIA Triad is one of the fundamental models used
-                    to understand information security.
+            <div class="content-card">
+                <h3>Major Areas of Cybersecurity</h3>
+
+                <h4>1. Network Security</h4>
+                <p>
+                    Protects communication networks from unauthorized access
+                    and harmful traffic. Firewalls and network monitoring are
+                    examples of network security controls.
                 </p>
 
-                <div class="cia-container">
+                <h4>2. Application Security</h4>
+                <p>
+                    Protects websites and software from weaknesses that could
+                    allow unauthorized access or expose information.
+                </p>
 
-                    <button class="cia-card" onclick="showCIA('confidentiality')">
-                        <div class="cia-icon">🔒</div>
-                        <h3>Confidentiality</h3>
-                        <p>
-                            Only authorized people should access information.
-                        </p>
-                    </button>
+                <h4>3. Information Security</h4>
+                <p>
+                    Protects information from unauthorized access, changes,
+                    loss or disclosure, whether the information is stored
+                    digitally or on paper.
+                </p>
 
-                    <button class="cia-card" onclick="showCIA('integrity')">
-                        <div class="cia-icon">🛡</div>
-                        <h3>Integrity</h3>
-                        <p>
-                            Information should remain accurate and unchanged.
-                        </p>
-                    </button>
+                <h4>4. Endpoint Security</h4>
+                <p>
+                    Protects devices such as laptops, desktops and smartphones
+                    using security updates, device controls and anti-malware tools.
+                </p>
 
-                    <button class="cia-card" onclick="showCIA('availability')">
-                        <div class="cia-icon">⚡</div>
-                        <h3>Availability</h3>
-                        <p>
-                            Authorized users should be able to access
-                            information when needed.
-                        </p>
-                    </button>
+                <h4>5. Identity and Access Management</h4>
+                <p>
+                    Ensures that people can access only the accounts, systems
+                    and information they are authorized to use.
+                </p>
+            </div>
 
+            <div class="content-card">
+                <h3>Important Security Terms</h3>
+
+                <h4>Threat</h4>
+                <p>
+                    Something that could cause harm to a system or its information.
+                    Example: a phishing email attempting to steal account details.
+                </p>
+
+                <h4>Vulnerability</h4>
+                <p>
+                    A weakness that could be exploited. Example: outdated software
+                    containing a known security flaw.
+                </p>
+
+                <h4>Risk</h4>
+                <p>
+                    The possibility and potential impact of a threat exploiting
+                    a vulnerability. Organizations assess risks to decide which
+                    security problems need attention first.
+                </p>
+
+                <h4>Security Control</h4>
+                <p>
+                    A measure used to reduce risk. Examples include multifactor
+                    authentication, firewalls, backups and security policies.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Common Cybersecurity Controls</h3>
+                <ul>
+                    <li><strong>Authentication:</strong> Checks who is signing in.</li>
+                    <li><strong>Authorization:</strong> Determines what an account may access.</li>
+                    <li><strong>Encryption:</strong> Protects information by making it unreadable without the required key.</li>
+                    <li><strong>Firewall:</strong> Filters network traffic according to rules.</li>
+                    <li><strong>Backups:</strong> Help recover data after loss or damage.</li>
+                    <li><strong>Monitoring:</strong> Reviews activity for unusual or suspicious events.</li>
+                </ul>
+            </div>
+
+            <button class="next-btn" onclick="goToSection('importance')">
+                NEXT: WHY IT MATTERS →
+            </button>
+        </section>
+
+
+        <!-- SECTION 3: IMPORTANCE -->
+        <section class="lesson-section" id="importance">
+
+            <div class="section-heading">
+                <span>03</span>
+                <div>
+                    <p class="tag">WHY CYBERSECURITY?</p>
+                    <h2>Why Is Cybersecurity Important?</h2>
+                </div>
+            </div>
+
+            <p class="section-description">
+                Cybersecurity protects people, information, money and digital
+                services. A security incident can affect an individual,
+                a business or an entire organization.
+            </p>
+
+            <div class="importance-grid">
+                <div class="importance-card">
+                    <span>🔒</span>
+                    <h3>Protect Data</h3>
+                    <p>
+                        Helps prevent unauthorized access to personal details,
+                        student records, customer information and confidential files.
+                    </p>
                 </div>
 
-                <div class="cia-result" id="ciaResult">
-                    <span>👆</span>
-                    <p>Click a CIA principle above to learn more.</p>
+                <div class="importance-card">
+                    <span>💰</span>
+                    <h3>Prevent Financial Loss</h3>
+                    <p>
+                        Helps reduce the risk of payment fraud, account theft
+                        and financial damage caused by cyber incidents.
+                    </p>
                 </div>
 
-                <button class="next-btn" onclick="goToSection('simulation')">
-                    NEXT: START SIMULATION →
+                <div class="importance-card">
+                    <span>🏢</span>
+                    <h3>Protect Organizations</h3>
+                    <p>
+                        Helps businesses maintain reliable systems, protect
+                        important records and reduce service interruptions.
+                    </p>
+                </div>
+
+                <div class="importance-card">
+                    <span>👥</span>
+                    <h3>Protect People</h3>
+                    <p>
+                        Helps reduce identity theft, online scams and
+                        unauthorized access to personal accounts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Cybersecurity in Everyday Life</h3>
+
+                <h4>Online Banking</h4>
+                <p>
+                    Banks use authentication, transaction monitoring and other
+                    security controls to help protect accounts and payments.
+                    Users should never share one-time passwords or login details.
+                </p>
+
+                <h4>Education</h4>
+                <p>
+                    Colleges store student information, attendance, examination
+                    records and administrative data. Access controls and backups
+                    help protect these records.
+                </p>
+
+                <h4>Hospitals</h4>
+                <p>
+                    Hospitals depend on digital records and computer systems.
+                    Security and availability are important because staff need
+                    reliable access to information to support patient care.
+                </p>
+
+                <h4>Businesses</h4>
+                <p>
+                    Businesses use cybersecurity to protect customer information,
+                    financial records, internal communications and online services.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>What Can Happen Without Proper Security?</h3>
+                <ul>
+                    <li>Private information may be exposed.</li>
+                    <li>Accounts may be accessed by unauthorized people.</li>
+                    <li>Important files may be changed, damaged or lost.</li>
+                    <li>Websites and services may become unavailable.</li>
+                    <li>Organizations may face recovery costs and loss of trust.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Basic Cyber Safety Practices</h3>
+                <ul>
+                    <li>Use long, unique passwords for different accounts.</li>
+                    <li>Enable multifactor authentication when available.</li>
+                    <li>Install updates from trusted sources.</li>
+                    <li>Avoid opening unexpected links or attachments.</li>
+                    <li>Keep backups of important files.</li>
+                    <li>Review account activity and report suspicious events.</li>
+                </ul>
+            </div>
+
+            <button class="next-btn" onclick="goToSection('threats')">
+                NEXT: COMMON THREATS →
+            </button>
+        </section>
+
+
+        <!-- SECTION 4: COMMON THREATS -->
+        <section class="lesson-section" id="threats">
+
+            <div class="section-heading">
+                <span>04</span>
+                <div>
+                    <p class="tag">THREAT LANDSCAPE</p>
+                    <h2>Common Cyber Threats</h2>
+                </div>
+            </div>
+
+            <p class="section-description">
+                Cyber threats are actions or events that may compromise
+                information, damage systems or interrupt digital services.
+                Understanding common threats helps users make safer decisions.
+            </p>
+
+            <div class="threat-grid">
+
+                <div class="threat-card">
+                    <div class="threat-number">01</div>
+                    <span>🎣</span>
+                    <h3>Phishing</h3>
+                    <p>
+                        Fake emails, messages or websites designed to trick
+                        people into revealing information or opening unsafe links.
+                    </p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-number">02</div>
+                    <span>🦠</span>
+                    <h3>Malware</h3>
+                    <p>
+                        Malicious software created to perform harmful actions,
+                        such as stealing information or disrupting a computer.
+                    </p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-number">03</div>
+                    <span>🔑</span>
+                    <h3>Password Attacks</h3>
+                    <p>
+                        Attempts to obtain or guess passwords and gain
+                        unauthorized access to user accounts.
+                    </p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-number">04</div>
+                    <span>🌐</span>
+                    <h3>Network Attacks</h3>
+                    <p>
+                        Attempts to interfere with network communication,
+                        compromise connected systems or interrupt services.
+                    </p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-number">05</div>
+                    <span>🔐</span>
+                    <h3>Ransomware</h3>
+                    <p>
+                        A type of malware that can encrypt files or restrict
+                        access to systems and demand payment from victims.
+                    </p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-number">06</div>
+                    <span>🎭</span>
+                    <h3>Social Engineering</h3>
+                    <p>
+                        Uses deception or impersonation to persuade people
+                        to reveal information or perform unsafe actions.
+                    </p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-number">07</div>
+                    <span>🚦</span>
+                    <h3>Denial of Service</h3>
+                    <p>
+                        Attempts to make a website or service unavailable by
+                        overwhelming it with excessive requests or traffic.
+                    </p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-number">08</div>
+                    <span>🕳️</span>
+                    <h3>Software Vulnerabilities</h3>
+                    <p>
+                        Weaknesses in software may allow unauthorized activity
+                        if they are not identified and corrected.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h3>How to Recognize a Suspicious Email</h3>
+                <ul>
+                    <li>The sender address does not match the claimed organization.</li>
+                    <li>The message asks for passwords or one-time passwords.</li>
+                    <li>The message creates unusual urgency or pressure.</li>
+                    <li>A link leads to an unfamiliar or misspelled domain.</li>
+                    <li>An unexpected attachment is included.</li>
+                </ul>
+                <p>
+                    These signs do not automatically prove an email is malicious.
+                    Verify unusual requests through an official website or
+                    another trusted communication channel.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Threat vs. Vulnerability: Example</h3>
+                <p>
+                    Suppose a computer uses outdated software containing a known
+                    weakness. The outdated software is the vulnerability. An
+                    attacker who attempts to exploit that weakness represents
+                    the threat. The possible damage and its likelihood contribute
+                    to the risk.
+                </p>
+                <p>
+                    Updating the software, limiting access and monitoring activity
+                    can help reduce that risk.
+                </p>
+            </div>
+
+            <button class="next-btn" onclick="goToSection('cia')">
+                NEXT: CIA TRIAD →
+            </button>
+        </section>
+
+
+        <!-- SECTION 5: CIA TRIAD -->
+        <section class="lesson-section" id="cia">
+
+            <div class="section-heading">
+                <span>05</span>
+                <div>
+                    <p class="tag">CORE SECURITY PRINCIPLES</p>
+                    <h2>The CIA Triad</h2>
+                </div>
+            </div>
+
+            <p class="section-description">
+                The CIA Triad is a fundamental information-security model.
+                CIA stands for Confidentiality, Integrity and Availability.
+                These three principles help organizations understand what
+                their security controls should protect.
+            </p>
+
+            <div class="cia-container">
+
+                <button class="cia-card" onclick="showCIA('confidentiality')">
+                    <div class="cia-icon">🔒</div>
+                    <h3>Confidentiality</h3>
+                    <p>
+                        Information should only be accessible to authorized people.
+                    </p>
                 </button>
 
-            </section>
-
-
-            <!-- SIMULATION -->
-            <section class="lesson-section" id="simulation">
-
-                <div class="section-heading">
-                    <span>06</span>
-                    <div>
-                        <p class="tag">INTERACTIVE LAB</p>
-                        <h2>Cybersecurity Simulation</h2>
-                    </div>
-                </div>
-
-                <div class="simulation-box">
-
-                    <div class="simulation-header">
-                        <div>
-                            <span class="status-dot"></span>
-                            SECURITY MONITOR
-                        </div>
-
-                        <span id="simulationStatus">
-                            SYSTEM READY
-                        </span>
-                    </div>
-
-                    <div class="terminal">
-
-                        <div class="terminal-line">
-                            <span>root@cybermaster:~$</span>
-                            <span>security_monitor --start</span>
-                        </div>
-
-                        <div id="simulationOutput">
-
-                            <p>
-                                [SYSTEM] Cybersecurity monitoring system ready.
-                            </p>
-
-                            <p>
-                                [INFO] Waiting for security events...
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="simulation-controls">
-
-                        <button class="sim-btn" onclick="runSimulation()">
-                            ▶ RUN SECURITY SIMULATION
-                        </button>
-
-                        <button class="sim-btn secondary" onclick="resetSimulation()">
-                            ↻ RESET
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="simulation-explanation">
-
-                    <h3>What happened?</h3>
-
+                <button class="cia-card" onclick="showCIA('integrity')">
+                    <div class="cia-icon">🛡</div>
+                    <h3>Integrity</h3>
                     <p>
-                        In this simulation, you will observe a simplified
-                        cybersecurity monitoring process. The system detects
-                        a suspicious event and responds by applying a
-                        security control.
+                        Information should remain accurate and protected from
+                        unauthorized changes.
                     </p>
-
-                </div>
-
-                <button class="next-btn" onclick="goToSection('quiz')">
-                    NEXT: TAKE QUIZ →
                 </button>
 
-            </section>
-
-
-            <!-- QUIZ -->
-            <section class="lesson-section" id="quiz">
-
-                <div class="section-heading">
-                    <span>07</span>
-                    <div>
-                        <p class="tag">KNOWLEDGE CHECK</p>
-                        <h2>Mini Quiz</h2>
-                    </div>
-                </div>
-
-                <div class="quiz-box">
-
-                    <div class="quiz-progress">
-                        Question <span id="questionNumber">1</span> of 5
-                    </div>
-
-                    <h3 id="questionText">
-                        What is the main goal of cybersecurity?
-                    </h3>
-
-                    <div id="answers"></div>
-
-                    <div class="quiz-feedback" id="quizFeedback"></div>
-
-                    <button class="quiz-next" id="quizNext" onclick="nextQuestion()" disabled>
-                        NEXT QUESTION →
-                    </button>
-
-                </div>
-
-            </section>
-
-
-            <!-- SUMMARY -->
-            <section class="lesson-section" id="summary">
-
-                <div class="completion-box">
-
-                    <div class="completion-icon">
-                        ✓
-                    </div>
-
-                    <p class="tag">LESSON COMPLETE</p>
-
-                    <h2>Great Work, Cyber Defender!</h2>
-
+                <button class="cia-card" onclick="showCIA('availability')">
+                    <div class="cia-icon">⚡</div>
+                    <h3>Availability</h3>
                     <p>
-                        You have completed Lesson 1:
-                        <strong>Introduction to Cybersecurity</strong>.
+                        Authorized users should be able to access information
+                        and systems when needed.
                     </p>
+                </button>
 
-                    <div class="summary-list">
+            </div>
 
-                        <div>
-                            <span>✓</span>
-                            Cybersecurity fundamentals
-                        </div>
+            <div class="cia-result" id="ciaResult">
+                <span>👆</span>
+                <p>Click a CIA principle above to learn more.</p>
+            </div>
 
-                        <div>
-                            <span>✓</span>
-                            Importance of cybersecurity
-                        </div>
+            <div class="content-card">
+                <h3>1. Confidentiality</h3>
+                <p>
+                    Confidentiality prevents information from being disclosed
+                    to unauthorized people. Not every user should have access
+                    to every record.
+                </p>
+                <p><strong>Example:</strong> Only authorized college staff should
+                    be able to view restricted student records.</p>
+                <p><strong>Security controls:</strong> Access permissions,
+                    encryption, strong authentication and least-privilege access.</p>
+            </div>
 
-                        <div>
-                            <span>✓</span>
-                            Common cyber threats
-                        </div>
+            <div class="content-card">
+                <h3>2. Integrity</h3>
+                <p>
+                    Integrity helps ensure that information remains accurate,
+                    complete and protected against unauthorized modification.
+                </p>
+                <p><strong>Example:</strong> Examination results should not be
+                    changed by an unauthorized person.</p>
+                <p><strong>Security controls:</strong> File hashes, change logs,
+                    access controls and digital signatures where appropriate.</p>
+            </div>
 
-                        <div>
-                            <span>✓</span>
-                            CIA Triad
-                        </div>
+            <div class="content-card">
+                <h3>3. Availability</h3>
+                <p>
+                    Availability means that authorized people can access
+                    information and services when they need them.
+                </p>
+                <p><strong>Example:</strong> Students should be able to access
+                    the college portal during registration.</p>
+                <p><strong>Security controls:</strong> Backups, maintenance,
+                    system monitoring, redundancy and protection against
+                    service disruption.</p>
+            </div>
 
-                        <div>
-                            <span>✓</span>
-                            Interactive security simulation
-                        </div>
+            <div class="content-card">
+                <h3>Real-World CIA Triad Example</h3>
+                <p>
+                    Consider an online banking system. Confidentiality protects
+                    account information from unauthorized users. Integrity helps
+                    ensure transaction records remain accurate. Availability helps
+                    customers access the service when required.
+                </p>
+                <p>
+                    A good security design considers all three principles rather
+                    than focusing on only one.
+                </p>
+            </div>
 
+            <button class="next-btn" onclick="goToSection('simulation')">
+                NEXT: START SIMULATION →
+            </button>
+        </section>
+
+
+        <!-- SECTION 6: SECURITY SIMULATION -->
+        <section class="lesson-section" id="simulation">
+
+            <div class="section-heading">
+                <span>06</span>
+                <div>
+                    <p class="tag">INTERACTIVE LAB</p>
+                    <h2>Cybersecurity Simulation</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>What Is Security Monitoring?</h3>
+                <p>
+                    Security monitoring is the process of reviewing system,
+                    account and network activity to identify events that may
+                    require investigation.
+                </p>
+                <p>
+                    Security teams may use logs, alerts and monitoring tools
+                    to understand what happened and decide whether further
+                    action is necessary.
+                </p>
+            </div>
+
+            <div class="simulation-box">
+
+                <div class="simulation-header">
+                    <div>
+                        <span class="status-dot"></span>
+                        SECURITY MONITOR
                     </div>
-
-                    <button class="complete-btn" onclick="completeLesson()">
-                        ✓ COMPLETE LESSON
-                    </button>
-
-                    <p id="completionMessage"></p>
-
+                    <span id="simulationStatus">SYSTEM READY</span>
                 </div>
 
-            </section>
+                <div class="terminal">
+                    <div class="terminal-line">
+                        <span>root@cybermaster:~$</span>
+                        <span>security_monitor --start</span>
+                    </div>
 
-        </main>
+                    <div id="simulationOutput">
+                        <p>[SYSTEM] Cybersecurity monitoring system ready.</p>
+                        <p>[INFO] Waiting for security events...</p>
+                    </div>
+                </div>
 
-    </div>
+                <div class="simulation-controls">
+                    <button class="sim-btn" onclick="runSimulation()">
+                        ▶ RUN SECURITY SIMULATION
+                    </button>
+                    <button class="sim-btn secondary" onclick="resetSimulation()">
+                        ↻ RESET
+                    </button>
+                </div>
 
-    <script src="lesson1.js"></script>
+            </div>
+
+            <div class="simulation-explanation">
+                <h3>What Happened?</h3>
+                <p>
+                    This simplified demonstration shows how a monitoring system
+                    can identify unusual activity and recommend investigation.
+                    It is an educational example, not a live network scanner.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Understanding the Monitoring Results</h3>
+
+                <h4>1. Monitoring Started</h4>
+                <p>
+                    The system begins checking for events that may need attention.
+                </p>
+
+                <h4>2. Unusual Activity Detected</h4>
+                <p>
+                    An event differs from expected activity. This does not
+                    automatically mean an attack has occurred.
+                </p>
+
+                <h4>3. Investigation Recommended</h4>
+                <p>
+                    A security analyst can review relevant logs, account activity
+                    and other evidence to understand the event.
+                </p>
+
+                <h4>4. Security Response</h4>
+                <p>
+                    Depending on the evidence, the organization may require
+                    additional verification, restrict suspicious access or
+                    escalate the event for further investigation.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>What Is a Security Log?</h3>
+                <p>
+                    A security log is a record of events generated by a system,
+                    application or security tool. Depending on the source, logs
+                    may contain timestamps, account activity, login results,
+                    system changes and alerts.
+                </p>
+                <p>
+                    Analysts review logs to establish what happened, when it
+                    happened and whether the event requires a response.
+                </p>
+            </div>
+
+            <button class="next-btn" onclick="goToSection('quiz')">
+                NEXT: TAKE QUIZ →
+            </button>
+        </section>
+
+
+        <!-- SECTION 7: TEN-QUESTION QUIZ -->
+        <section class="lesson-section" id="quiz">
+
+            <div class="section-heading">
+                <span>07</span>
+                <div>
+                    <p class="tag">KNOWLEDGE CHECK</p>
+                    <h2>Mini Quiz</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Test Your Understanding</h3>
+                <p>
+                    Answer all 10 questions about cybersecurity fundamentals,
+                    common threats, security controls and the CIA Triad.
+                    Read each question carefully before selecting an answer.
+                </p>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-progress">
+                    Question <span id="questionNumber">1</span> of 10
+                </div>
+
+                <h3 id="questionText">
+                    What is the main goal of cybersecurity?
+                </h3>
+
+                <div id="answers"></div>
+
+                <div class="quiz-feedback" id="quizFeedback"></div>
+
+                <button class="quiz-next"
+                        id="quizNext"
+                        onclick="nextQuestion()"
+                        disabled>
+                    NEXT QUESTION →
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SECTION 8: SUMMARY -->
+        <section class="lesson-section" id="summary">
+
+            <div class="completion-box">
+                <div class="completion-icon">✓</div>
+
+                <p class="tag">LESSON COMPLETE</p>
+                <h2>Great Work, Cyber Defender!</h2>
+
+                <p>
+                    You have completed Lesson 1:
+                    <strong>Introduction to Cybersecurity</strong>.
+                </p>
+
+                <div class="summary-list">
+                    <div><span>✓</span> Cybersecurity fundamentals</div>
+                    <div><span>✓</span> Types of cybersecurity</div>
+                    <div><span>✓</span> Threats, vulnerabilities and risks</div>
+                    <div><span>✓</span> Importance of cybersecurity</div>
+                    <div><span>✓</span> Common cyber threats</div>
+                    <div><span>✓</span> CIA Triad and security controls</div>
+                    <div><span>✓</span> Security monitoring concepts</div>
+                    <div><span>✓</span> Ten-question knowledge quiz</div>
+                </div>
+
+                <button class="complete-btn" onclick="completeLesson()">
+                    ✓ COMPLETE LESSON
+                </button>
+
+                <p id="completionMessage"></p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="lesson1.js"></script>
 
 </body>
 </html>
