@@ -1033,8 +1033,8 @@ svg{
   <div class="big">✓</div>
   <h2>INVESTIGATION COMPLETE</h2>
   <p>
-   You completed all eight investigation tasks and reconstructed
-   the suspicious network activity.
+   You completed the investigation, identified the simulated SSH brute-force behavior,
+   and recorded a containment action. No real network controls were changed.
   </p>
 
   <div style="margin-bottom:20px">
@@ -1199,16 +1199,16 @@ const tasks = [
  },
 
  {
-  title:"Final Investigation",
-  objective:"Submit the suspicious source IP identified across the complete investigation.",
+  title:"Contain and Report",
+  objective:"Choose the immediate containment action for the repeated SSH attack. Enter 'block' to record a simulated block of the external source.",
   command:"final",
-  answer:"203.45.78.99",
-  hint:"Review the investigation chain. Which external source generated the suspicious activity?",
+  answer:"block",
+  hint:"The evidence confirms repeated malicious SSH attempts. Block the suspicious source and preserve the evidence for follow-up.",
   xp:250,
-  scene:"FINAL INVESTIGATION",
-  sub:"Reconstructing the complete incident",
+  scene:"DEFENSIVE RESPONSE",
+  sub:"Contain the simulated attack and document the response",
   output:[
-   ["cyan","[+] FINAL INCIDENT REPORT"],
+   ["cyan","[+] SIMULATED CONTAINMENT PLAN"],
    ["white","Incident ID       : CM-2026-001"],
    ["white","Environment       : TechCorp Network"],
    ["white","Suspicious Source : 203.45.78.99"],
@@ -1216,7 +1216,8 @@ const tasks = [
    ["white","Service           : SSH / 22"],
    ["white","Protocol          : TCP"],
    ["white","Failed Attempts   : 47"],
-   ["red","Conclusion        : Potential brute-force activity"]
+   ["red","Threat             : SSH brute-force activity"],
+   ["green","Recommended Action : Block source; preserve logs; review database host"]
   ]
  }
 

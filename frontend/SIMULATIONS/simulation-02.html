@@ -724,8 +724,9 @@ header {
             <h2>MISSION COMPLETED</h2>
 
             <p>
-                You successfully investigated the simulated web-server
-                incident and identified the suspicious activity.
+                You investigated the simulated SQL injection, selected a
+                containment plan, and recorded a defensive response. No real
+                server was accessed or changed.
             </p>
 
             <div class="final-stats">
@@ -1009,8 +1010,8 @@ Database query manipulation pattern
     },
 
     {
-        title: "Task 08 — Final Investigation",
-        text: "You now have enough evidence to identify the source of the suspicious activity. Enter the external IP responsible for the incident.",
+        title: "Task 08 — Contain and Report",
+        text: "The simulated SQL injection attempt reached the vulnerable portal. Choose a containment response and enter 'isolate and patch'.",
         evidence: `
 FINAL INCIDENT REPORT
 
@@ -1028,11 +1029,16 @@ Suspicious Source:
 Protocol:
 HTTP
 
-Your final task is to identify the source.
+Response plan:
+1. Isolate the affected web application from public traffic.
+2. Preserve request and access logs.
+3. Patch and validate input handling before restoring service.
+
+Record the simulated response: isolate and patch.
         `,
-        question: "What is the suspicious external IP?",
-        answer: "203.0.113.44",
-        hint: "Use the suspicious source shown in the final incident report.",
+        question: "Enter the immediate containment response: isolate and patch.",
+        answer: "isolate and patch",
+        hint: "Contain the exposed application, preserve evidence, and patch vulnerable input handling.",
         command: "final",
         xp: 250
     }

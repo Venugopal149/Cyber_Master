@@ -26,6 +26,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const copyHashButton = document.getElementById("copyHashButton");
 
+    const officialHashInput =
+        document.getElementById("officialHashInput");
+
+    const compareHashButton =
+        document.getElementById("compareHashButton");
+
     const integrityStatus =
         document.getElementById("integrityStatus");
 
@@ -153,6 +159,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         copyHashButton.disabled = true;
 
+        compareHashButton.disabled = true;
+
         hashValue.textContent =
             "Ready for SHA-256 analysis...";
 
@@ -253,6 +261,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             copyHashButton.disabled = false;
 
+            compareHashButton.disabled =
+                !officialHashInput.value.trim();
+
 
         } catch (error) {
 
@@ -276,6 +287,56 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally {
 
             hashButton.disabled = false;
+
+        }
+
+    });
+
+
+    // -----------------------------------------------------
+    // COMPARE WITH OFFICIAL SHA-256 HASH
+    // -----------------------------------------------------
+
+    officialHashInput.addEventListener("input", () => {
+
+        compareHashButton.disabled =
+            !currentHash || !officialHashInput.value.trim();
+
+    });
+
+    compareHashButton.addEventListener("click", () => {
+
+        const officialHash = officialHashInput.value
+            .replace(/\s/g, "")
+            .toLowerCase();
+
+        if (!/^[a-f0-9]{64}$/.test(officialHash)) {
+
+            integrityStatus.textContent =
+                "INVALID OFFICIAL HASH";
+
+            integrityMessage.textContent =
+                "Paste a valid 64-character SHA-256 hash from the official download source.";
+
+            return;
+
+        }
+
+        if (officialHash === currentHash) {
+
+            integrityStatus.textContent =
+                "VERIFIED - HASHES MATCH";
+
+            integrityMessage.textContent =
+                "The selected file matches the official SHA-256 hash.";
+
+        } else {
+
+            integrityStatus.textContent =
+                "WARNING - HASH MISMATCH";
+
+            integrityMessage.textContent =
+                "The hashes do not match. Do not use the file until you confirm its source.";
 
         }
 

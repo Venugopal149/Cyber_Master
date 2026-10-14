@@ -7,6 +7,60 @@
     <title>Cyber Master - File Security</title>
 
     <link rel="stylesheet" href="css/file-security.css">
+    <style>
+        .official-hash-check {
+            margin-top: 18px;
+            padding: 16px;
+            border: 1px solid rgba(0, 234, 255, .22);
+            border-radius: 10px;
+            background: rgba(0, 234, 255, .04);
+        }
+
+        .official-hash-check label {
+            display: block;
+            margin-bottom: 8px;
+            color: #83dff2;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .official-hash-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .official-hash-row input {
+            min-width: 0;
+            flex: 1;
+            padding: 11px;
+            border: 1px solid rgba(130, 205, 230, .35);
+            border-radius: 7px;
+            background: #07131b;
+            color: #eaf8ff;
+            font-family: monospace;
+        }
+
+        .official-hash-row button {
+            padding: 0 14px;
+            border: 1px solid #37e9ad;
+            border-radius: 7px;
+            background: rgba(55, 233, 173, .12);
+            color: #6fffc5;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .official-hash-row button:disabled {
+            cursor: not-allowed;
+            opacity: .45;
+        }
+
+        @media (max-width: 560px) {
+            .official-hash-row { flex-direction: column; }
+            .official-hash-row button { min-height: 42px; }
+        }
+    </style>
 </head>
 
 <body>
@@ -198,6 +252,31 @@
                         Waiting for analysis...
                     </div>
 
+                </div>
+
+                <div class="official-hash-check">
+                    <label for="officialHashInput">
+                        OFFICIAL SHA-256 HASH
+                    </label>
+
+                    <div class="official-hash-row">
+                        <input
+                            type="text"
+                            id="officialHashInput"
+                            maxlength="64"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="Paste the official 64-character hash here"
+                        >
+
+                        <button
+                            type="button"
+                            id="compareHashButton"
+                            disabled
+                        >
+                            COMPARE
+                        </button>
+                    </div>
                 </div>
 
 
