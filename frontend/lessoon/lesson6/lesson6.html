@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Lesson 6 | Web Security</title>
+    <link rel="stylesheet" href="lesson6.css">
+    <script src="lesson6.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../lessons.html" class="brand">
+        <span class="logo">CM</span>
+        <span>CYBER MASTER<small>LEARN • PRACTICE • PROTECT</small></span>
+    </a>
+    <div class="module">MODULE 06 / 20</div>
+    <a href="../lessons.html" class="back-link">← All Lessons</a>
+</header>
+
+<section class="hero">
+    <div class="hero-tag">WEB APPLICATION SECURITY</div>
+    <h1>Lesson 06: <span>Web Security</span></h1>
+    <p>Learn how websites work, understand common web attacks, and discover how developers protect websites and user information.</p>
+    <div class="hero-stats">
+        <span>📘 Beginner Friendly</span>
+        <span>🛡️ 12 Learning Topics</span>
+        <span>📝 10 Quiz Questions</span>
+    </div>
+</section>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h3>LESSON CONTENT</h3>
+        <a href="#intro">01. Introduction</a>
+        <a href="#webbasics">02. How Websites Work</a>
+        <a href="#http">03. HTTP and HTTPS</a>
+        <a href="#authentication">04. Authentication</a>
+        <a href="#owasp">05. Common Web Risks</a>
+        <a href="#injection">06. Injection Attacks</a>
+        <a href="#xss">07. Cross-Site Scripting</a>
+        <a href="#csrf">08. CSRF and Sessions</a>
+        <a href="#access">09. Access Control</a>
+        <a href="#securecoding">10. Secure Coding</a>
+        <a href="#testing">11. Safe Security Testing</a>
+        <a href="#casestudy">12. Case Study</a>
+        <a href="#quiz">13. Final Quiz</a>
+    </aside>
+
+    <main class="content">
+
+        <section class="lesson-card" id="intro">
+            <span class="section-number">01</span>
+            <h2>Introduction to Web Security</h2>
+            <p>Web security means protecting websites, web applications, servers, and user data from unauthorized access and attacks.</p>
+            <p>Web applications include online shopping websites, banking portals, college portals, social media, and learning platforms such as Cyber Master.</p>
+            <div class="info-grid">
+                <article class="mini-card">
+                    <h3>Confidentiality</h3>
+                    <p>Only authorized people should see private information.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Integrity</h3>
+                    <p>Information should not be changed without permission.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Availability</h3>
+                    <p>Authorized users should be able to access the service when needed.</p>
+                </article>
+            </div>
+            <div class="note">Example: A college website must prevent students from viewing another student's private marks or changing their own marks without authorization.</div>
+        </section>
+
+        <section class="lesson-card" id="webbasics">
+            <span class="section-number">02</span>
+            <h2>How Does a Website Work?</h2>
+            <p>A website usually involves a browser, a web server, application code, and sometimes a database.</p>
+            <div class="flow">
+                <div class="flow-box">👤 User<br><small>Enters a URL</small></div>
+                <span>→</span>
+                <div class="flow-box">🌐 Browser<br><small>Sends a request</small></div>
+                <span>→</span>
+                <div class="flow-box">🖥️ Web Server<br><small>Processes request</small></div>
+                <span>→</span>
+                <div class="flow-box">🗄️ Database<br><small>Stores data</small></div>
+            </div>
+            <p>The server sends a response back to the browser. Depending on the application, the server may read or update information in a database before responding.</p>
+            <h3>Important components</h3>
+            <ul>
+                <li><strong>Frontend:</strong> The part users see, commonly built with HTML, CSS, and JavaScript.</li>
+                <li><strong>Backend:</strong> Server-side code that handles requests, business rules, and permissions.</li>
+                <li><strong>Database:</strong> Stores information such as user accounts and records.</li>
+                <li><strong>API:</strong> A defined way for software components to communicate.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-card" id="http">
+            <span class="section-number">03</span>
+            <h2>HTTP and HTTPS</h2>
+            <p>HTTP is a protocol used for communication between a browser and a web server. HTTPS uses TLS to protect that communication.</p>
+            <div class="compare">
+                <div class="compare-card">
+                    <h3>HTTP</h3>
+                    <p>Does not provide TLS encryption by itself.</p>
+                    <p class="warning-text">Not suitable for protecting sensitive information in transit.</p>
+                </div>
+                <div class="compare-card">
+                    <h3>HTTPS</h3>
+                    <p>Uses TLS to encrypt data in transit and help verify the server's identity.</p>
+                    <p class="success-text">Use HTTPS for websites, especially when signing in or submitting personal data.</p>
+                </div>
+            </div>
+            <h3>What does TLS help protect?</h3>
+            <ul>
+                <li><strong>Confidentiality:</strong> Makes intercepted traffic difficult to read.</li>
+                <li><strong>Integrity:</strong> Helps detect unauthorized changes to transmitted data.</li>
+                <li><strong>Server authentication:</strong> Helps the browser verify the website's identity using its certificate.</li>
+            </ul>
+            <div class="note">Important: The HTTPS padlock does not prove that a website is honest. Scam websites can also use HTTPS. Check the domain name and the website's legitimacy.</div>
+        </section>
+
+        <section class="lesson-card" id="authentication">
+            <span class="section-number">04</span>
+            <h2>Authentication and Secure Login</h2>
+            <p>Authentication checks who a user is. Authorization determines what that user is allowed to do.</p>
+            <div class="info-grid">
+                <article class="mini-card">
+                    <h3>Authentication</h3>
+                    <p>Verifies identity using a password, passkey, or other approved method.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Authorization</h3>
+                    <p>Checks permissions before allowing an action.</p>
+                </article>
+            </div>
+            <h3>Good login security practices</h3>
+            <ul>
+                <li>Use long, unique passwords or passphrases.</li>
+                <li>Enable multi-factor authentication (MFA) when available.</li>
+                <li>Store passwords using a suitable password-hashing algorithm, such as Argon2id, with appropriate settings.</li>
+                <li>Never store passwords as plain text.</li>
+                <li>Apply rate limits to reduce automated login attempts.</li>
+                <li>Provide a secure password-reset process.</li>
+            </ul>
+            <div class="note">A password hash is not the same as encryption. Password hashing is designed to make recovering the original password computationally difficult.</div>
+        </section>
+
+        <section class="lesson-card" id="owasp">
+            <span class="section-number">05</span>
+            <h2>Common Web Security Risks</h2>
+            <p>Web applications can contain mistakes that expose data or allow unauthorized actions. Common risk areas include:</p>
+            <div class="risk-list">
+                <article class="risk">
+                    <strong>Broken Access Control</strong>
+                    <p>A user can view or change information they are not authorized to access.</p>
+                </article>
+                <article class="risk">
+                    <strong>Injection</strong>
+                    <p>Untrusted input is interpreted as part of a database query or command.</p>
+                </article>
+                <article class="risk">
+                    <strong>Cross-Site Scripting (XSS)</strong>
+                    <p>Untrusted content causes unwanted script execution in another user's browser.</p>
+                </article>
+                <article class="risk">
+                    <strong>Security Misconfiguration</strong>
+                    <p>Default passwords, unnecessary services, debug pages, or unsafe settings expose a system.</p>
+                </article>
+                <article class="risk">
+                    <strong>Authentication Failures</strong>
+                    <p>Weak login protections or poor session handling allow accounts to be compromised.</p>
+                </article>
+                <article class="risk">
+                    <strong>Outdated Components</strong>
+                    <p>Old libraries or software may contain known security weaknesses.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="lesson-card" id="injection">
+            <span class="section-number">06</span>
+            <h2>Injection Attacks</h2>
+            <p>Injection happens when an application treats untrusted input as instructions instead of ordinary data.</p>
+            <h3>SQL Injection</h3>
+            <p>SQL injection can occur when an application builds a database query by joining user input directly into SQL text.</p>
+            <p>A login form is at risk if its backend creates database queries without safely separating input from SQL instructions.</p>
+            <h3>How developers prevent it</h3>
+            <ul>
+                <li>Use parameterized queries or prepared statements.</li>
+                <li>Validate input according to the expected type and format.</li>
+                <li>Give the application database account only the permissions it needs.</li>
+                <li>Do not display raw database errors to visitors.</li>
+                <li>Test only systems you own or have permission to assess.</li>
+            </ul>
+            <div class="code-example">
+                <div class="code-title">Python example — safer database query</div>
+                <pre><code>cursor.execute(
+    "SELECT id FROM users WHERE email = %s",
+    (email,)
+)</code></pre>
+                <p>This example uses a parameter placeholder supported by MySQL Connector/Python. The value is passed separately instead of being joined into the SQL string.</p>
+            </div>
+        </section>
+
+        <section class="lesson-card" id="xss">
+            <span class="section-number">07</span>
+            <h2>Cross-Site Scripting (XSS)</h2>
+            <p>XSS occurs when a website handles untrusted content unsafely and a browser interprets it as executable script.</p>
+            <h3>Common categories</h3>
+            <ul>
+                <li><strong>Stored XSS:</strong> Unsafe content is saved and later shown to other users.</li>
+                <li><strong>Reflected XSS:</strong> Unsafe input is returned in a response without appropriate handling.</li>
+                <li><strong>DOM-based XSS:</strong> Client-side JavaScript processes untrusted data in an unsafe way.</li>
+            </ul>
+            <h3>Prevention</h3>
+            <ul>
+                <li>Use context-appropriate output encoding.</li>
+                <li>Prefer safe text APIs such as JavaScript's <code>textContent</code> for plain text.</li>
+                <li>Avoid inserting untrusted strings with <code>innerHTML</code>.</li>
+                <li>Use a Content Security Policy (CSP) as an additional layer of defense.</li>
+                <li>Sanitize HTML with a trusted sanitizer if user-submitted HTML must be supported.</li>
+            </ul>
+            <div class="note">Security rule: Never assume that input is safe just because it came from a registered user.</div>
+        </section>
+
+        <section class="lesson-card" id="csrf">
+            <span class="section-number">08</span>
+            <h2>CSRF and Session Security</h2>
+            <h3>What is CSRF?</h3>
+            <p>Cross-Site Request Forgery (CSRF) is when a victim's browser is tricked into sending an unwanted request to a website where they are already signed in.</p>
+            <p>For example, a poorly protected account settings page might accept a sensitive change without confirming that the request came from the genuine site interface.</p>
+            <h3>How to reduce CSRF risk</h3>
+            <ul>
+                <li>Use anti-CSRF tokens for relevant state-changing requests.</li>
+                <li>Set session cookies with appropriate <code>SameSite</code>, <code>Secure</code>, and <code>HttpOnly</code> attributes.</li>
+                <li>Do not change account data through GET requests.</li>
+                <li>Consider Origin or Referer validation as an additional defense.</li>
+            </ul>
+            <h3>Session security</h3>
+            <p>A session helps a website remember a signed-in user. Use unpredictable session identifiers, renew them after login, and invalidate them when users log out.</p>
+        </section>
+
+        <section class="lesson-card" id="access">
+            <span class="section-number">09</span>
+            <h2>Access Control and Data Protection</h2>
+            <p>Access control ensures users can perform only the actions allowed by their role and permissions.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Role</th><th>Example Permission</th><th>Should Not Automatically Allow</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Student</td><td>View own learning progress</td><td>Change another student's records</td></tr>
+                        <tr><td>Teacher</td><td>View permitted class results</td><td>Manage all system settings</td></tr>
+                        <tr><td>Administrator</td><td>Manage authorized system settings</td><td>Ignore auditing and security rules</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Important rules</h3>
+            <ul>
+                <li>Check permissions on the server for every sensitive action.</li>
+                <li>Do not rely only on hiding buttons in HTML or JavaScript.</li>
+                <li>Apply least privilege: grant only the access required for a task.</li>
+                <li>Protect sensitive data in storage and during transmission.</li>
+                <li>Keep audit logs for important security-related actions.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-card" id="securecoding">
+            <span class="section-number">10</span>
+            <h2>Secure Coding Practices</h2>
+            <p>Secure coding means writing software in a way that reduces vulnerabilities from the beginning.</p>
+            <div class="check-grid">
+                <div>✓ Validate incoming data</div>
+                <div>✓ Use parameterized SQL queries</div>
+                <div>✓ Encode output safely</div>
+                <div>✓ Apply server-side permissions</div>
+                <div>✓ Store secrets outside source code</div>
+                <div>✓ Keep dependencies updated</div>
+                <div>✓ Use HTTPS and secure cookies</div>
+                <div>✓ Log security events safely</div>
+                <div>✓ Handle errors without exposing secrets</div>
+                <div>✓ Back up important data</div>
+            </div>
+            <h3>Security headers</h3>
+            <p>Web servers can use security headers to reduce certain browser-side risks.</p>
+            <ul>
+                <li><strong>Content-Security-Policy:</strong> Controls which content sources the browser may load.</li>
+                <li><strong>X-Content-Type-Options: nosniff:</strong> Helps prevent unsafe MIME-type guessing.</li>
+                <li><strong>Strict-Transport-Security:</strong> Tells supported browsers to use HTTPS for the site.</li>
+                <li><strong>Referrer-Policy:</strong> Controls how much referrer information is shared.</li>
+            </ul>
+            <p>Headers should be configured and tested for the actual application. Incorrect policies can break legitimate features.</p>
+        </section>
+
+        <section class="lesson-card" id="testing">
+            <span class="section-number">11</span>
+            <h2>Safe Web Security Testing</h2>
+            <p>Security testing helps identify weaknesses before attackers find them. Always test your own lab, your own application, or a system for which you have explicit permission.</p>
+            <div class="info-grid">
+                <article class="mini-card">
+                    <h3>Code Review</h3>
+                    <p>Read source code to find unsafe queries, missing checks, and exposed secrets.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Dependency Checks</h3>
+                    <p>Check whether installed libraries have known vulnerabilities.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Access Tests</h3>
+                    <p>Verify that one user cannot access another user's protected records.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Logging Review</h3>
+                    <p>Confirm that important events are recorded without exposing passwords or tokens.</p>
+                </article>
+            </div>
+            <h3>Beginner testing checklist</h3>
+            <ol>
+                <li>Set up a local test application or authorized lab.</li>
+                <li>List the pages, forms, APIs, and user roles.</li>
+                <li>Test valid and invalid input using harmless examples.</li>
+                <li>Check whether server-side permissions are enforced.</li>
+                <li>Record each finding, its impact, and a recommended fix.</li>
+                <li>Retest after fixing the issue.</li>
+            </ol>
+        </section>
+
+        <section class="lesson-card" id="casestudy">
+            <span class="section-number">12</span>
+            <h2>Case Study: College Portal</h2>
+            <p>A college creates a website where students sign in to view marks and learning progress.</p>
+            <div class="case-grid">
+                <div>
+                    <h3>Problem discovered</h3>
+                    <p>The backend accepts a student ID from the browser but does not verify whether the signed-in user is allowed to view that student's record.</p>
+                </div>
+                <div>
+                    <h3>Security risk</h3>
+                    <p>A student could potentially access another student's private information by changing a request.</p>
+                </div>
+                <div>
+                    <h3>Correct solution</h3>
+                    <p>The server must verify the signed-in user's identity and permission for every record request.</p>
+                </div>
+                <div>
+                    <h3>Extra protection</h3>
+                    <p>Log sensitive access, test role permissions, and review alerts for unusual activity.</p>
+                </div>
+            </div>
+            <div class="note">Lesson learned: A website must never trust a user ID or role simply because it was sent by the browser.</div>
+        </section>
+
+        <section class="lesson-card">
+            <h2>Quick Revision</h2>
+            <ul>
+                <li>Web security protects websites, servers, and user information.</li>
+                <li>HTTPS protects communication using TLS.</li>
+                <li>Authentication verifies identity; authorization checks permissions.</li>
+                <li>Parameterized queries help prevent SQL injection.</li>
+                <li>Safe output handling helps prevent XSS.</li>
+                <li>CSRF protections help defend against unwanted authenticated requests.</li>
+                <li>Server-side access checks protect private records.</li>
+                <li>Security testing must be authorized and carefully documented.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-card quiz-card" id="quiz">
+            <span class="section-number">FINAL ASSESSMENT</span>
+            <h2>Web Security Quiz</h2>
+            <p>Answer all 10 questions. You need at least 7 correct answers to pass this lesson.</p>
+
+            <form id="quizForm">
+                <fieldset class="question">
+                    <legend>1. What is the main goal of web security?</legend>
+                    <label><input type="radio" name="q0" value="0"> To protect websites and their data</label>
+                    <label><input type="radio" name="q0" value="1"> To make every website public</label>
+                    <label><input type="radio" name="q0" value="2"> To remove all passwords</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>2. What does HTTPS use to protect data in transit?</legend>
+                    <label><input type="radio" name="q1" value="0"> Plain text only</label>
+                    <label><input type="radio" name="q1" value="1"> TLS</label>
+                    <label><input type="radio" name="q1" value="2"> A database table</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>3. Which practice helps prevent SQL injection?</legend>
+                    <label><input type="radio" name="q2" value="0"> Joining raw input into SQL</label>
+                    <label><input type="radio" name="q2" value="1"> Disabling all validation</label>
+                    <label><input type="radio" name="q2" value="2"> Using parameterized queries</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>4. What does authentication verify?</legend>
+                    <label><input type="radio" name="q3" value="0"> A user's identity</label>
+                    <label><input type="radio" name="q3" value="1"> The colour of a webpage</label>
+                    <label><input type="radio" name="q3" value="2"> The size of an image</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>5. What is XSS?</legend>
+                    <label><input type="radio" name="q4" value="0"> A backup method</label>
+                    <label><input type="radio" name="q4" value="1"> A type of network cable</label>
+                    <label><input type="radio" name="q4" value="2"> A vulnerability involving unsafe script handling in a browser</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>6. What is CSRF?</legend>
+                    <label><input type="radio" name="q5" value="0"> A way to compress images</label>
+                    <label><input type="radio" name="q5" value="1"> An attack that tricks a browser into sending an unwanted request</label>
+                    <label><input type="radio" name="q5" value="2"> A password hashing algorithm</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>7. Where should sensitive permissions be checked?</legend>
+                    <label><input type="radio" name="q6" value="0"> Only in a hidden HTML button</label>
+                    <label><input type="radio" name="q6" value="1"> On the server for the requested action</label>
+                    <label><input type="radio" name="q6" value="2"> Nowhere</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>8. Which is a safer way to store passwords?</legend>
+                    <label><input type="radio" name="q7" value="0"> Store them as plain text</label>
+                    <label><input type="radio" name="q7" value="1"> Email them to the administrator</label>
+                    <label><input type="radio" name="q7" value="2"> Use a suitable password-hashing algorithm with appropriate settings</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>9. What should you do before testing a real website?</legend>
+                    <label><input type="radio" name="q8" value="0"> Get explicit permission</label>
+                    <label><input type="radio" name="q8" value="1"> Try to access private data</label>
+                    <label><input type="radio" name="q8" value="2"> Disable its security controls</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>10. What does least privilege mean?</legend>
+                    <label><input type="radio" name="q9" value="0"> Every user gets administrator access</label>
+                    <label><input type="radio" name="q9" value="1"> Users get only the access they need</label>
+                    <label><input type="radio" name="q9" value="2"> Nobody can sign in</label>
+                </fieldset>
+
+                <div class="quiz-actions">
+                    <button type="submit" class="primary-btn" id="checkBtn">Check Answers</button>
+                    <button type="button" class="secondary-btn" id="resetBtn">Try Again</button>
+                </div>
+            </form>
+
+            <div id="result" class="result" role="status" aria-live="polite"></div>
+            <button type="button" id="continueBtn" class="primary-btn" hidden>
+                Complete Lesson & Continue →
+            </button>
+        </section>
+
+        <nav class="lesson-navigation">
+            <a href="../lesson5/lesson5.html" class="secondary-btn">← Lesson 5</a>
+            <a href="../lesson7/lesson7.html" class="secondary-btn">Lesson 7 →</a>
+        </nav>
+
+    </main>
+</div>
+
+<footer>
+    <p>CYBER MASTER • Learn responsibly. Test only with permission.</p>
+</footer>
+
+</body>
+</html>
