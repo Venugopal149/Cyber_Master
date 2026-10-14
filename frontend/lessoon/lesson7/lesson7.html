@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Lesson 7 | Cryptography</title>
+    <link rel="stylesheet" href="lesson7.css">
+    <script src="lesson7.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">CM</div>
+        <div>CYBER MASTER<small>CYBERSECURITY ACADEMY</small></div>
+    </div>
+    <div class="module">MODULE 07 // CRYPTOGRAPHY</div>
+    <a class="back-link" href="../lessons.html">← All Lessons</a>
+</header>
+
+<section class="hero">
+    <span class="hero-tag">LESSON 07 • DATA PROTECTION</span>
+    <h1>Introduction to <span>Cryptography</span></h1>
+    <p>
+        Learn how cryptography protects information using encryption, keys,
+        hashing and digital signatures. Understand the basic techniques used
+        to keep digital communication secure.
+    </p>
+    <div class="hero-stats">
+        <span>📚 19 Learning Topics</span>
+        <span>🧠 10 Quiz Questions</span>
+        <span>🔐 Beginner Level</span>
+        <span>⚡ Module 07</span>
+    </div>
+</section>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>LESSON CONTENT</h3>
+        <a href="#intro">01. Introduction</a>
+        <a href="#terms">02. Basic Terms</a>
+        <a href="#symmetric">03. Symmetric Encryption</a>
+        <a href="#asymmetric">04. Asymmetric Encryption</a>
+        <a href="#hashing">05. Hashing</a>
+        <a href="#encoding">06. Encoding vs Encryption</a>
+        <a href="#signatures">07. Digital Signatures</a>
+        <a href="#certificates">08. Digital Certificates</a>
+        <a href="#algorithms">09. Algorithms</a>
+        <a href="#keymanagement">10. Key Management</a>
+        <a href="#applications">11. Applications</a>
+        <a href="#casestudy">12. Real-World Example</a>
+        <a href="#history">13. History</a>
+        <a href="#ciphers">14. Types of Ciphers</a>
+        <a href="#blockstream">15. Block & Stream Ciphers</a>
+        <a href="#keyexchange">16. Key Exchange</a>
+        <a href="#attacks">17. Cryptographic Attacks</a>
+        <a href="#practical">18. Practical Example</a>
+        <a href="#securitytips">19. Security Best Practices</a>
+        <a href="#quiz">20. Final Quiz</a>
+    </aside>
+
+    <main class="content">
+
+        <section class="lesson-card" id="intro">
+            <span class="section-number">TOPIC 01</span>
+            <h2>What Is Cryptography?</h2>
+            <p>
+                Cryptography is the practice of protecting information by
+                converting it into a form that unauthorized people cannot
+                easily understand. It is used in websites, banking, messaging
+                applications and cybersecurity systems.
+            </p>
+
+            <div class="info-grid">
+                <article class="mini-card">
+                    <div class="mini-icon">🔒</div>
+                    <h3>Confidentiality</h3>
+                    <p>Only authorized people should be able to read protected information.</p>
+                </article>
+                <article class="mini-card">
+                    <div class="mini-icon">🛡️</div>
+                    <h3>Integrity</h3>
+                    <p>Information should not be changed without detection.</p>
+                </article>
+                <article class="mini-card">
+                    <div class="mini-icon">🪪</div>
+                    <h3>Authentication</h3>
+                    <p>Helps verify the identity of a user or system.</p>
+                </article>
+                <article class="mini-card">
+                    <div class="mini-icon">✍️</div>
+                    <h3>Non-repudiation</h3>
+                    <p>Digital signatures can provide evidence that a message was signed by a particular key.</p>
+                </article>
+            </div>
+
+            <div class="note">
+                Remember: encryption protects confidentiality, while hashing
+                helps verify data integrity. They are different techniques.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="terms">
+            <span class="section-number">TOPIC 02</span>
+            <h2>Basic Cryptography Terms</h2>
+
+            <div class="term-grid">
+                <article class="term">
+                    <h3>Plaintext</h3>
+                    <p>The original readable information.</p>
+                    <code>Hello World</code>
+                </article>
+                <article class="term">
+                    <h3>Ciphertext</h3>
+                    <p>The encrypted information.</p>
+                    <code>Encrypted data</code>
+                </article>
+                <article class="term">
+                    <h3>Encryption</h3>
+                    <p>Converts plaintext into ciphertext using a cryptographic method and key.</p>
+                </article>
+                <article class="term">
+                    <h3>Decryption</h3>
+                    <p>Converts ciphertext back into readable information using the required key.</p>
+                </article>
+                <article class="term">
+                    <h3>Key</h3>
+                    <p>A value used by a cryptographic algorithm to encrypt, decrypt or sign data.</p>
+                </article>
+                <article class="term">
+                    <h3>Cipher</h3>
+                    <p>A method or algorithm used to perform encryption and decryption.</p>
+                </article>
+            </div>
+
+            <div class="flow">
+                <div class="flow-box">Plaintext<small>Original message</small></div>
+                <span>→</span>
+                <div class="flow-box">Encryption<small>Algorithm + key</small></div>
+                <span>→</span>
+                <div class="flow-box">Ciphertext<small>Protected message</small></div>
+            </div>
+        </section>
+
+        <section class="lesson-card" id="symmetric">
+            <span class="section-number">TOPIC 03</span>
+            <h2>Symmetric Encryption</h2>
+            <p>
+                Symmetric encryption uses the same secret key to encrypt and
+                decrypt information. Both parties must protect that key.
+            </p>
+
+            <div class="diagram">
+                <div class="diagram-box">Original Message</div>
+                <div class="diagram-arrow">↓</div>
+                <div class="diagram-box highlight">Encryption + Secret Key</div>
+                <div class="diagram-arrow">↓</div>
+                <div class="diagram-box">Encrypted Message</div>
+                <div class="diagram-arrow">↓</div>
+                <div class="diagram-box highlight">Decryption + Same Secret Key</div>
+                <div class="diagram-arrow">↓</div>
+                <div class="diagram-box">Original Message Restored</div>
+                <p class="diagram-caption">The same secret key is used on both sides.</p>
+            </div>
+
+            <h3>Advantages</h3>
+            <ul>
+                <li>Fast for encrypting large amounts of data.</li>
+                <li>Useful for files, storage and network communications.</li>
+                <li>AES is a widely used symmetric encryption algorithm.</li>
+            </ul>
+
+            <h3>Limitation</h3>
+            <p>The secret key must be shared securely. If an attacker obtains it, the protected data may be exposed.</p>
+        </section>
+
+        <section class="lesson-card" id="asymmetric">
+            <span class="section-number">TOPIC 04</span>
+            <h2>Asymmetric Encryption</h2>
+            <p>
+                Asymmetric cryptography uses a pair of mathematically related
+                keys: a public key and a private key.
+            </p>
+
+            <div class="key-grid">
+                <article class="key-card public">
+                    <h3>🔓 Public Key</h3>
+                    <p>Can be shared with others. Depending on the algorithm, it can be used to encrypt data or verify a digital signature.</p>
+                </article>
+                <article class="key-card private">
+                    <h3>🔐 Private Key</h3>
+                    <p>Must remain secret. It can decrypt appropriately encrypted data or create a digital signature.</p>
+                </article>
+            </div>
+
+            <div class="note">
+                Public-key encryption and digital signatures use the key pair
+                differently. A signature is created with the private key and
+                verified with the corresponding public key.
+            </div>
+
+            <h3>Examples</h3>
+            <ul>
+                <li>RSA — supports public-key encryption and digital signatures.</li>
+                <li>Elliptic-curve cryptography — supports efficient public-key operations.</li>
+                <li>Asymmetric cryptography can help establish keys for symmetric encryption.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-card" id="hashing">
+            <span class="section-number">TOPIC 05</span>
+            <h2>Cryptographic Hashing</h2>
+            <p>
+                A cryptographic hash function converts data of varying lengths
+                into a fixed-length output called a hash or digest. Hashing is
+                designed to be one-way; it is not ordinary encryption.
+            </p>
+
+            <div class="hash-example">
+                <div>
+                    <div class="label">INPUT</div>
+                    <div class="sample-text">Hello World</div>
+                </div>
+                <div class="hash-arrow">→</div>
+                <div>
+                    <div class="label">HASH OUTPUT EXAMPLE</div>
+                    <div class="sample-hash">a fixed-length digest generated by SHA-256</div>
+                </div>
+            </div>
+
+            <h3>Important properties</h3>
+            <ul>
+                <li>The same input produces the same digest when the algorithm is unchanged.</li>
+                <li>A small input change should produce a very different digest.</li>
+                <li>It should be computationally difficult to find an input for a given digest.</li>
+                <li>It should be difficult to find two different inputs with the same digest.</li>
+            </ul>
+
+            <div class="note">
+                SHA-256 is a common cryptographic hash function. Passwords should
+                be stored using a dedicated password-hashing algorithm such as
+                Argon2id, scrypt, bcrypt or PBKDF2, with appropriate settings.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="encoding">
+            <span class="section-number">TOPIC 06</span>
+            <h2>Encoding vs Encryption</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Feature</th><th>Encoding</th><th>Encryption</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Purpose</td><td>Represent data in another format</td><td>Protect information from unauthorized reading</td></tr>
+                        <tr><td>Secret key</td><td>Usually not required</td><td>Requires the appropriate cryptographic key</td></tr>
+                        <tr><td>Reversible</td><td>Usually, using the matching decoding method</td><td>Using the required decryption key</td></tr>
+                        <tr><td>Example</td><td>Base64</td><td>AES</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                Base64 is not encryption. It changes the representation of data
+                but does not provide confidentiality.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="signatures">
+            <span class="section-number">TOPIC 07</span>
+            <h2>Digital Signatures</h2>
+            <p>
+                A digital signature helps a recipient check whether a message
+                or file was signed using a particular private key and whether
+                it has changed since signing.
+            </p>
+
+            <div class="flow">
+                <div class="flow-box">Message<small>Document or file</small></div>
+                <span>→</span>
+                <div class="flow-box">Sign<small>Private key</small></div>
+                <span>→</span>
+                <div class="flow-box">Verify<small>Public key</small></div>
+            </div>
+
+            <ul>
+                <li>Supports integrity checking.</li>
+                <li>Supports authentication of the signing key.</li>
+                <li>Can provide evidence that a particular key signed the content.</li>
+            </ul>
+
+            <div class="note">
+                A digital signature does not automatically hide the contents
+                of a message. Encryption is used when confidentiality is needed.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="certificates">
+            <span class="section-number">TOPIC 08</span>
+            <h2>Digital Certificates</h2>
+            <p>
+                A digital certificate binds an identity, such as a website
+                domain, to a public key. A certificate authority (CA) digitally
+                signs certificates it issues.
+            </p>
+
+            <div class="info-grid">
+                <article class="mini-card">
+                    <h3>Certificate Authority</h3>
+                    <p>An organization trusted to issue and sign certificates under its policies.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>TLS Certificate</h3>
+                    <p>Helps a browser authenticate a website and establish a secure connection.</p>
+                </article>
+            </div>
+
+            <p>Browsers check certificate details, validity dates, domain names and the certificate chain when establishing secure HTTPS connections.</p>
+        </section>
+
+        <section class="lesson-card" id="algorithms">
+            <span class="section-number">TOPIC 09</span>
+            <h2>Common Cryptographic Algorithms</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Algorithm</th><th>Type</th><th>Common Use</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>AES</td><td>Symmetric encryption</td><td>Protecting files and data</td></tr>
+                        <tr><td>RSA</td><td>Public-key cryptography</td><td>Encryption in suitable schemes and signatures</td></tr>
+                        <tr><td>SHA-256</td><td>Hash function</td><td>Integrity checking</td></tr>
+                        <tr><td>ECDSA</td><td>Digital signatures</td><td>Signing and verification</td></tr>
+                        <tr><td>Ed25519</td><td>Digital signatures</td><td>Efficient signing and verification</td></tr>
+                        <tr><td>ChaCha20-Poly1305</td><td>Authenticated encryption</td><td>Confidentiality and integrity</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                Choose established, modern algorithms and trusted libraries.
+                Avoid designing your own encryption algorithm.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="keymanagement">
+            <span class="section-number">TOPIC 10</span>
+            <h2>Key Management</h2>
+            <p>
+                Cryptographic keys must be created, stored, used, rotated and
+                retired carefully. Strong algorithms cannot protect data if
+                their keys are mishandled.
+            </p>
+
+            <div class="check-grid">
+                <div>✓ Generate keys using secure random generators.</div>
+                <div>✓ Restrict access to secret and private keys.</div>
+                <div>✓ Never place secret keys in public source code.</div>
+                <div>✓ Back up important keys securely when appropriate.</div>
+                <div>✓ Rotate or revoke keys when required.</div>
+                <div>✓ Remove keys safely when no longer needed.</div>
+            </div>
+        </section>
+
+        <section class="lesson-card" id="applications">
+            <span class="section-number">TOPIC 11</span>
+            <h2>Where Is Cryptography Used?</h2>
+
+            <div class="use-grid">
+                <article class="use-card">
+                    <h3>🌐 HTTPS</h3>
+                    <p>Helps protect data exchanged between a browser and a website.</p>
+                </article>
+                <article class="use-card">
+                    <h3>🏦 Banking</h3>
+                    <p>Protects sensitive transactions and communications.</p>
+                </article>
+                <article class="use-card">
+                    <h3>💬 Messaging</h3>
+                    <p>End-to-end encryption can prevent service providers from reading message contents.</p>
+                </article>
+                <article class="use-card">
+                    <h3>💾 File Security</h3>
+                    <p>Encryption can protect files stored on devices and backups.</p>
+                </article>
+                <article class="use-card">
+                    <h3>🔑 Authentication</h3>
+                    <p>Cryptographic methods help verify identities and credentials.</p>
+                </article>
+                <article class="use-card">
+                    <h3>🧾 Software Updates</h3>
+                    <p>Digital signatures help verify the origin and integrity of updates.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="lesson-card" id="casestudy">
+            <span class="section-number">TOPIC 12</span>
+            <h2>Real-World Example: Online Shopping</h2>
+
+            <div class="case-grid">
+                <article>
+                    <h3>01. Connect</h3>
+                    <p>Your browser connects to a shopping website using HTTPS.</p>
+                </article>
+                <article>
+                    <h3>02. Verify</h3>
+                    <p>The browser checks the website's TLS certificate.</p>
+                </article>
+                <article>
+                    <h3>03. Establish Keys</h3>
+                    <p>The TLS protocol establishes shared session keys securely.</p>
+                </article>
+                <article>
+                    <h3>04. Protect Data</h3>
+                    <p>Authenticated encryption protects data exchanged during the session.</p>
+                </article>
+            </div>
+
+            <div class="note">
+                HTTPS helps protect data in transit, but it does not guarantee
+                that a website itself is honest or free from fraud.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="history">
+            <span class="section-number">TOPIC 13</span>
+            <h2>History of Cryptography</h2>
+            <ul>
+                <li><strong>Ancient period:</strong> Simple substitution methods were used to hide messages.</li>
+                <li><strong>Mechanical era:</strong> Cipher machines made encryption more complex.</li>
+                <li><strong>Computer era:</strong> Digital systems introduced modern mathematical algorithms.</li>
+                <li><strong>Modern era:</strong> Cryptography protects web traffic, devices, applications and digital identities.</li>
+            </ul>
+            <p>Modern cryptography relies on carefully studied algorithms, secure implementations and sound key management rather than secrecy of the algorithm itself.</p>
+        </section>
+
+        <section class="lesson-card" id="ciphers">
+            <span class="section-number">TOPIC 14</span>
+            <h2>Types of Ciphers</h2>
+
+            <div class="info-grid">
+                <article class="mini-card">
+                    <h3>Substitution Cipher</h3>
+                    <p>Replaces symbols with other symbols. The Caesar cipher is a simple historical example.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Transposition Cipher</h3>
+                    <p>Rearranges the positions of symbols instead of directly replacing them.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Modern Cipher</h3>
+                    <p>Uses mathematical operations designed to resist known attacks.</p>
+                </article>
+                <article class="mini-card">
+                    <h3>Authenticated Encryption</h3>
+                    <p>Protects confidentiality and detects unauthorized changes to encrypted data.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="lesson-card" id="blockstream">
+            <span class="section-number">TOPIC 15</span>
+            <h2>Block Ciphers and Stream Ciphers</h2>
+
+            <div class="key-grid">
+                <article class="key-card public">
+                    <h3>Block Cipher</h3>
+                    <p>Processes data in fixed-size blocks. AES is a common example.</p>
+                </article>
+                <article class="key-card private">
+                    <h3>Stream Cipher</h3>
+                    <p>Generates a stream of data combined with the plaintext. ChaCha20 is a modern example.</p>
+                </article>
+            </div>
+
+            <p>In real systems, use a secure authenticated-encryption construction and follow its requirements for unique nonces and keys.</p>
+        </section>
+
+        <section class="lesson-card" id="keyexchange">
+            <span class="section-number">TOPIC 16</span>
+            <h2>Key Exchange</h2>
+            <p>
+                Key exchange allows two parties to establish shared secret
+                material over a communication channel. Protocols such as TLS
+                commonly use authenticated key exchange to establish session
+                keys.
+            </p>
+
+            <div class="flow">
+                <div class="flow-box">Party A<small>Starts the exchange</small></div>
+                <span>↔</span>
+                <div class="flow-box">Key Exchange<small>Agreed protocol</small></div>
+                <span>↔</span>
+                <div class="flow-box">Party B<small>Shares session secret</small></div>
+            </div>
+
+            <div class="note">
+                Authentication matters: without it, an attacker may try to
+                position themselves between the two parties.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="attacks">
+            <span class="section-number">TOPIC 17</span>
+            <h2>Common Cryptographic Attacks</h2>
+
+            <div class="term-grid">
+                <article class="term">
+                    <h3>Brute Force</h3>
+                    <p>Attempts many possible keys or passwords.</p>
+                </article>
+                <article class="term">
+                    <h3>Dictionary Attack</h3>
+                    <p>Tests likely passwords from a prepared list.</p>
+                </article>
+                <article class="term">
+                    <h3>Phishing</h3>
+                    <p>Tricks people into revealing passwords or secret information.</p>
+                </article>
+                <article class="term">
+                    <h3>Man-in-the-Middle</h3>
+                    <p>An attacker attempts to intercept or alter communication.</p>
+                </article>
+                <article class="term">
+                    <h3>Weak Key</h3>
+                    <p>Poor key generation can make protection easier to break.</p>
+                </article>
+                <article class="term">
+                    <h3>Implementation Error</h3>
+                    <p>Incorrect use of a sound algorithm can undermine security.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="lesson-card" id="practical">
+            <span class="section-number">TOPIC 18</span>
+            <h2>Practical Example: Calculate a File Hash</h2>
+            <p>
+                Windows includes a command that can calculate a SHA-256 digest
+                for a file. This is useful for checking whether a file matches
+                a trusted digest.
+            </p>
+
+            <h3>Steps</h3>
+            <ol>
+                <li>Choose a file you own, such as a ZIP file.</li>
+                <li>Open Command Prompt.</li>
+                <li>Run the command below, replacing the example path with your actual file path.</li>
+                <li>Compare the displayed digest with a trusted reference digest if one is available.</li>
+            </ol>
+
+            <div class="note">
+                <code>certutil -hashfile "C:\path\to\your-file.zip" SHA256</code>
+            </div>
+
+            <p>If the file changes, its digest will normally change too. A matching hash alone does not prove who created the file; use a trusted source or digital signature to verify authenticity.</p>
+        </section>
+
+        <section class="lesson-card" id="securitytips">
+            <span class="section-number">TOPIC 19</span>
+            <h2>Cryptography Security Best Practices</h2>
+
+            <div class="check-grid">
+                <div>✓ Use HTTPS and trusted security libraries.</div>
+                <div>✓ Choose established, modern algorithms.</div>
+                <div>✓ Protect secret and private keys.</div>
+                <div>✓ Use strong, unique passwords.</div>
+                <div>✓ Store passwords with a dedicated password-hashing method.</div>
+                <div>✓ Keep systems and cryptographic libraries updated.</div>
+                <div>✓ Verify digital signatures and certificate details.</div>
+                <div>✓ Never invent your own encryption algorithm.</div>
+            </div>
+
+            <div class="note">
+                Security depends on the algorithm, implementation, key handling
+                and the people using the system.
+            </div>
+        </section>
+
+        <section class="lesson-card" id="quiz">
+            <span class="section-number">FINAL ASSESSMENT</span>
+            <h2>Cryptography Quiz</h2>
+            <p>Answer all 10 questions and submit to check your understanding.</p>
+
+            <form id="quizForm" class="quiz-card">
+
+                <fieldset class="question">
+                    <legend>1. What is the main purpose of cryptography?</legend>
+                    <label><input type="radio" name="q1" value="0"> Protect information</label>
+                    <label><input type="radio" name="q1" value="1"> Make computers faster</label>
+                    <label><input type="radio" name="q1" value="2"> Increase file size</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>2. Which type of encryption uses the same secret key for encryption and decryption?</legend>
+                    <label><input type="radio" name="q2" value="0"> Asymmetric encryption</label>
+                    <label><input type="radio" name="q2" value="1"> Symmetric encryption</label>
+                    <label><input type="radio" name="q2" value="2"> Encoding</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>3. Which one is a cryptographic hash function?</legend>
+                    <label><input type="radio" name="q3" value="0"> HTML</label>
+                    <label><input type="radio" name="q3" value="1"> Base64</label>
+                    <label><input type="radio" name="q3" value="2"> SHA-256</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>4. What is plaintext?</legend>
+                    <label><input type="radio" name="q4" value="0"> The original readable data</label>
+                    <label><input type="radio" name="q4" value="1"> A private key</label>
+                    <label><input type="radio" name="q4" value="2"> A digital certificate</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>5. Which key must remain secret in a public-key system?</legend>
+                    <label><input type="radio" name="q5" value="0"> Public key</label>
+                    <label><input type="radio" name="q5" value="1"> Private key</label>
+                    <label><input type="radio" name="q5" value="2"> Website address</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>6. What does Base64 provide?</legend>
+                    <label><input type="radio" name="q6" value="0"> Strong encryption</label>
+                    <label><input type="radio" name="q6" value="1"> Digital signing</label>
+                    <label><input type="radio" name="q6" value="2"> Data encoding</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>7. What can a digital signature help verify?</legend>
+                    <label><input type="radio" name="q7" value="0"> The user's internet speed</label>
+                    <label><input type="radio" name="q7" value="1"> The signature's validity and message integrity</label>
+                    <label><input type="radio" name="q7" value="2"> The screen resolution</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>8. Which protocol helps protect web traffic using cryptography?</legend>
+                    <label><input type="radio" name="q8" value="0"> HTTPS using TLS</label>
+                    <label><input type="radio" name="q8" value="1"> FTP without encryption</label>
+                    <label><input type="radio" name="q8" value="2"> Plain text only</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>9. Which algorithm is commonly used for symmetric encryption?</legend>
+                    <label><input type="radio" name="q9" value="0"> SHA-256</label>
+                    <label><input type="radio" name="q9" value="1"> HTML</label>
+                    <label><input type="radio" name="q9" value="2"> AES</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>10. What is an important rule for cryptographic keys?</legend>
+                    <label><input type="radio" name="q10" value="0"> Share private keys publicly</label>
+                    <label><input type="radio" name="q10" value="1"> Store and protect secret keys securely</label>
+                    <label><input type="radio" name="q10" value="2"> Use the same weak key for everything</label>
+                </fieldset>
+
+                <div class="quiz-actions">
+                    <button type="submit" class="primary-btn">Submit Quiz</button>
+                    <button type="reset" class="secondary-btn" id="resetBtn">Reset Quiz</button>
+                </div>
+
+                <div id="result" class="result" aria-live="polite"></div>
+
+                <button type="button" class="primary-btn" id="continueBtn" hidden>
+                    Complete Lesson 7 →
+                </button>
+            </form>
+        </section>
+
+        <nav class="lesson-navigation">
+            <a class="secondary-btn" href="../lesson6/lesson6.html">← Previous: Web Security</a>
+            <a class="primary-btn" href="../lesson8/lesson8.html">Next: Data Privacy →</a>
+        </nav>
+
+    </main>
+</div>
+
+<footer>CYBER MASTER • LEARN • PRACTICE • PROTECT</footer>
+
+</body>
+</html>
