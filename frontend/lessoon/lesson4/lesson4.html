@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Master - Lesson 4 | Malware & Ransomware</title>
+    <link rel="stylesheet" href="lesson4.css">
+    <script src="lesson4.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="../../dashboard.html">
+        <span class="logo">CM</span>
+        <span>CYBER <b>MASTER</b></span>
+    </a>
+    <div class="lesson-label">LEARNING MODULE <span>04 / 20</span></div>
+    <a class="home-link" href="../lessons.html">All Lessons</a>
+</header>
+
+<div class="progress-wrap">
+    <div id="progressBar" class="progress-bar"></div>
+</div>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">CYBERSECURITY AWARENESS // LESSON 04</div>
+        <h1>Malware <span>&amp; Ransomware</span></h1>
+        <p>
+            Understand malicious software, common attack methods, warning signs,
+            prevention techniques, and safe incident response.
+        </p>
+        <div class="hero-tags">
+            <span>Beginner Friendly</span>
+            <span>10 Quiz Questions</span>
+            <span>Practical Examples</span>
+            <span>Safe Learning</span>
+        </div>
+    </section>
+
+    <section class="content-grid">
+
+        <aside class="side-panel">
+            <h2>LESSON CONTENT</h2>
+            <a href="#intro">01. Introduction</a>
+            <a href="#objectives">02. Learning Objectives</a>
+            <a href="#types">03. Malware Types</a>
+            <a href="#comparison">04. Comparison</a>
+            <a href="#ransomware">05. Ransomware</a>
+            <a href="#infection">06. Infection Methods</a>
+            <a href="#lifecycle">07. Malware Lifecycle</a>
+            <a href="#signs">08. Warning Signs</a>
+            <a href="#prevention">09. Prevention</a>
+            <a href="#response">10. Incident Response</a>
+            <a href="#case-study">11. Case Study</a>
+            <a href="#terms">12. Key Terms</a>
+            <a href="#quiz">13. Knowledge Quiz</a>
+
+            <div class="side-note">
+                <span class="status-dot"></span>
+                <span>Learning mode active</span>
+            </div>
+        </aside>
+
+        <div class="lesson-main">
+
+            <section class="lesson-card" id="intro">
+                <div class="section-number">01</div>
+                <h2>Introduction to Malware</h2>
+
+                <p>
+                    <strong>Malware</strong> is short for malicious software.
+                    It refers to programs, scripts, or files created to perform
+                    harmful or unauthorized actions on computers, mobile devices,
+                    servers, or networks.
+                </p>
+
+                <p>
+                    Malware may steal information, monitor activity, damage files,
+                    interrupt business operations, or provide unauthorized access
+                    to a device. Some malware is designed to remain hidden for a
+                    long time.
+                </p>
+
+                <h3>Why is malware a cybersecurity threat?</h3>
+                <ul class="detail-list">
+                    <li><strong>Confidentiality:</strong> Private information may
+                    be exposed to unauthorized people.</li>
+                    <li><strong>Integrity:</strong> Files or records may be changed
+                    without permission.</li>
+                    <li><strong>Availability:</strong> Devices, applications, or
+                    files may become unavailable.</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Cybersecurity connection:</strong> These three security
+                    goals are known as the CIA triad: Confidentiality, Integrity,
+                    and Availability.
+                </div>
+            </section>
+
+            <section class="lesson-card" id="objectives">
+                <div class="section-number">02</div>
+                <h2>Learning Objectives</h2>
+                <p>After completing this lesson, you should be able to:</p>
+                <ul class="detail-list">
+                    <li>Explain the meaning of malware and ransomware.</li>
+                    <li>Identify common malware categories.</li>
+                    <li>Describe how malware can enter a system.</li>
+                    <li>Recognize possible signs of infection.</li>
+                    <li>Explain the importance of backups and software updates.</li>
+                    <li>Choose safe actions when an infection is suspected.</li>
+                    <li>Understand the role of antivirus software and security teams.</li>
+                </ul>
+            </section>
+
+            <section class="lesson-card" id="types">
+                <div class="section-number">03</div>
+                <h2>Types of Malware</h2>
+
+                <div class="topic">
+                    <h3>1. Computer Virus</h3>
+                    <p>
+                        A virus attaches itself to a file or program. It may spread
+                        when the infected file is executed or shared. The effects
+                        depend on what the virus is designed to do.
+                    </p>
+                    <p><strong>Example:</strong> An infected file shared between
+                    computers causes problems when opened.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>2. Computer Worm</h3>
+                    <p>
+                        A worm can spread between systems or devices without
+                        needing to attach itself to another file in the same way
+                        a traditional virus does.
+                    </p>
+                    <p><strong>Example:</strong> A worm exploits a weakness in
+                    unpatched systems and spreads across a network.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>3. Trojan Horse</h3>
+                    <p>
+                        A Trojan pretends to be a legitimate or useful application.
+                        Once installed or run, it may perform unauthorized actions.
+                    </p>
+                    <p><strong>Example:</strong> A fake utility downloaded from an
+                    unofficial website behaves differently from its advertisement.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>4. Spyware</h3>
+                    <p>
+                        Spyware secretly monitors activity or collects information.
+                        Depending on its capabilities, it may collect browsing
+                        information or other private data.
+                    </p>
+                    <p><strong>Example:</strong> An unwanted program secretly
+                    tracks activity on a device.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>5. Keylogger</h3>
+                    <p>
+                        A keylogger records keyboard input. Malicious keyloggers
+                        may try to collect passwords or other sensitive information.
+                        Some keylogging tools also have legitimate monitoring uses
+                        when deployed with proper authorization.
+                    </p>
+                </div>
+
+                <div class="topic">
+                    <h3>6. Ransomware</h3>
+                    <p>
+                        Ransomware can encrypt files or lock access to a system
+                        and demand payment. Paying does not guarantee that files
+                        will be restored.
+                    </p>
+                </div>
+
+                <div class="topic">
+                    <h3>7. Rootkit</h3>
+                    <p>
+                        A rootkit is designed to hide malicious activity or help
+                        unauthorized software maintain access to a system.
+                        Rootkits can be difficult to detect.
+                    </p>
+                </div>
+
+                <div class="topic">
+                    <h3>8. Adware</h3>
+                    <p>
+                        Adware displays advertisements. Some forms may track
+                        browsing activity, change browser settings, or redirect
+                        users to unwanted websites.
+                    </p>
+                </div>
+
+                <div class="topic">
+                    <h3>9. Bot and Botnet Malware</h3>
+                    <p>
+                        Malware can turn a device into a bot controlled remotely
+                        by an attacker. A group of compromised devices controlled
+                        together is called a botnet.
+                    </p>
+                    <p><strong>Example:</strong> Compromised devices are used
+                    together to send large amounts of unwanted network traffic.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>10. Fileless Malware</h3>
+                    <p>
+                        Some attacks rely heavily on legitimate system tools or
+                        activity in memory rather than storing a conventional
+                        malicious executable on disk. Detection can require
+                        behavioral monitoring and careful investigation.
+                    </p>
+                </div>
+            </section>
+
+            <section class="lesson-card" id="comparison">
+                <div class="section-number">04</div>
+                <h2>Malware Comparison</h2>
+                <p>Different malware types have different characteristics.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Main Characteristic</th>
+                            <th>Possible Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Virus</td>
+                            <td>Attaches to a file or program</td>
+                            <td>File damage or disruption</td>
+                        </tr>
+                        <tr>
+                            <td>Worm</td>
+                            <td>Can spread between systems</td>
+                            <td>Network disruption</td>
+                        </tr>
+                        <tr>
+                            <td>Trojan</td>
+                            <td>Disguises itself as legitimate software</td>
+                            <td>Unauthorized access</td>
+                        </tr>
+                        <tr>
+                            <td>Spyware</td>
+                            <td>Secretly monitors or collects information</td>
+                            <td>Privacy loss</td>
+                        </tr>
+                        <tr>
+                            <td>Ransomware</td>
+                            <td>Locks access or encrypts files</td>
+                            <td>Data unavailability</td>
+                        </tr>
+                        <tr>
+                            <td>Bot malware</td>
+                            <td>Allows remote control of a device</td>
+                            <td>Abuse of system resources</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    One malicious program may have multiple capabilities.
+                    For example, malware may both collect information and
+                    make files unavailable.
+                </div>
+            </section>
+
+            <section class="lesson-card" id="ransomware">
+                <div class="section-number">05</div>
+                <h2>Understanding Ransomware in Detail</h2>
+
+                <p>
+                    Ransomware is a serious threat to individuals, schools,
+                    hospitals, companies, and public organizations. It may prevent
+                    people from accessing important information or using essential
+                    services.
+                </p>
+
+                <h3>Common ransomware characteristics</h3>
+                <ul class="detail-list">
+                    <li>Files may become unreadable or inaccessible.</li>
+                    <li>A message may demand payment for supposed recovery.</li>
+                    <li>Workplaces may experience interrupted operations.</li>
+                    <li>Attackers may threaten to publish stolen information.</li>
+                    <li>Restoring affected systems may require specialist support.</li>
+                </ul>
+
+                <h3>How ransomware affects an organization</h3>
+                <div class="flow">
+                    <div class="flow-step">
+                        <span>01</span>
+                        <strong>Initial Access</strong>
+                        <p>An attacker gains access through a compromised account,
+                        unsafe attachment, or exposed system.</p>
+                    </div>
+                    <div class="flow-step">
+                        <span>02</span>
+                        <strong>System Impact</strong>
+                        <p>Malicious activity affects files, devices, or services.</p>
+                    </div>
+                    <div class="flow-step">
+                        <span>03</span>
+                        <strong>Disruption</strong>
+                        <p>Employees or users may lose access to important resources.</p>
+                    </div>
+                    <div class="flow-step">
+                        <span>04</span>
+                        <strong>Recovery</strong>
+                        <p>Security teams investigate, remove the threat, and
+                        restore clean systems and verified backups.</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    Paying a ransom does not guarantee recovery and may create
+                    further risks. Organizations should follow their incident
+                    response plan and obtain qualified assistance.
+                </div>
+            </section>
+
+            <section class="lesson-card" id="infection">
+                <div class="section-number">06</div>
+                <h2>How Does Malware Enter a System?</h2>
+
+                <h3>Email attachments and links</h3>
+                <p>
+                    Attackers may send messages that appear to come from a bank,
+                    delivery company, college, or colleague. The message may
+                    encourage the recipient to open an unexpected attachment
+                    or visit a fake website.
+                </p>
+
+                <h3>Unsafe downloads</h3>
+                <p>
+                    Modified installers, pirated applications, fake utilities,
+                    and unofficial download pages may distribute unwanted or
+                    malicious software.
+                </p>
+
+                <h3>Outdated applications</h3>
+                <p>
+                    Software vulnerabilities may allow attackers to compromise
+                    systems. Applying trusted security updates helps reduce
+                    exposure to known weaknesses.
+                </p>
+
+                <h3>Removable media</h3>
+                <p>
+                    Unknown USB drives may contain unsafe files. Do not connect
+                    unidentified devices to a personal or workplace computer.
+                </p>
+
+                <h3>Compromised accounts</h3>
+                <p>
+                    A trusted person's account may be taken over and used to
+                    send misleading messages. Verify unusual requests through
+                    another trusted communication channel.
+                </p>
+
+                <h3>Social engineering</h3>
+                <p>
+                    Social engineering tricks people into taking unsafe actions.
+                    Attackers may use urgency, fear, curiosity, or impersonation
+                    to persuade a person to open a file or share information.
+                </p>
+
+                <div class="info-box">
+                    <strong>Safety rule:</strong> Verify unexpected requests,
+                    check the sender carefully, and download applications only
+                    from trusted sources.
+                </div>
+            </section>
+
+            <section class="lesson-card" id="lifecycle">
+                <div class="section-number">07</div>
+                <h2>A Simple Malware Incident Lifecycle</h2>
+
+                <p>
+                    Security teams use structured processes to understand,
+                    contain, and recover from malware incidents.
+                </p>
+
+                <div class="topic">
+                    <h3>Stage 1 — Initial Access</h3>
+                    <p>A system or account may be exposed through a suspicious
+                    message, compromised credentials, or a software weakness.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Stage 2 — Execution</h3>
+                    <p>Malicious code or an unauthorized program runs on the device.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Stage 3 — Detection</h3>
+                    <p>Security tools, unusual behavior, or a user report raises
+                    suspicion of a possible infection.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Stage 4 — Containment</h3>
+                    <p>The response team limits the spread and follows approved
+                    procedures to protect other systems.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Stage 5 — Eradication and Recovery</h3>
+                    <p>The team removes the threat, addresses the cause, checks
+                    system integrity, and restores clean data when possible.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Stage 6 — Lessons Learned</h3>
+                    <p>The organization reviews what happened and improves
+                    security controls, backups, training, and response plans.</p>
+                </div>
+
+                <p class="muted">
+                    This is a simplified educational model. Real incidents may
+                    involve additional stages or repeated investigations.
+                </p>
+            </section>
+
+            <section class="lesson-card" id="signs">
+                <div class="section-number">08</div>
+                <h2>Warning Signs of Possible Malware</h2>
+
+                <ul class="detail-list">
+                    <li>Unexpected pop-ups or repeated browser redirects.</li>
+                    <li>Unknown applications or extensions appearing.</li>
+                    <li>Unusual device slowdowns or application crashes.</li>
+                    <li>Security software being disabled unexpectedly.</li>
+                    <li>Unusual account sign-in alerts.</li>
+                    <li>Files becoming inaccessible or changing unexpectedly.</li>
+                    <li>Unexpected network traffic or data usage.</li>
+                    <li>Messages appearing that you did not send.</li>
+                </ul>
+
+                <div class="warning-box">
+                    These symptoms do not prove an infection by themselves.
+                    Hardware faults, normal software errors, and other issues
+                    can produce similar signs. Investigate carefully.
+                </div>
+            </section>
+
+            <section class="lesson-card" id="prevention">
+                <div class="section-number">09</div>
+                <h2>Malware Prevention Techniques</h2>
+
+                <div class="protection-grid">
+                    <div class="protection-item">
+                        <span>🛡️</span>
+                        <h3>Security Software</h3>
+                        <p>Keep trusted antivirus or endpoint protection enabled
+                        and updated.</p>
+                    </div>
+
+                    <div class="protection-item">
+                        <span>🔄</span>
+                        <h3>Software Updates</h3>
+                        <p>Install security updates for the operating system,
+                        browser, and applications.</p>
+                    </div>
+
+                    <div class="protection-item">
+                        <span>💾</span>
+                        <h3>Regular Backups</h3>
+                        <p>Keep separate backups of important files and test
+                        that recovery works.</p>
+                    </div>
+
+                    <div class="protection-item">
+                        <span>🔑</span>
+                        <h3>Strong Authentication</h3>
+                        <p>Use unique passwords and multi-factor authentication.</p>
+                    </div>
+
+                    <div class="protection-item">
+                        <span>📥</span>
+                        <h3>Trusted Downloads</h3>
+                        <p>Obtain software from official stores or verified
+                        vendor websites.</p>
+                    </div>
+
+                    <div class="protection-item">
+                        <span>👤</span>
+                        <h3>Least Privilege</h3>
+                        <p>Use only the permissions needed for a task and
+                        restrict administrator access.</p>
+                    </div>
+
+                    <div class="protection-item">
+                        <span>📧</span>
+                        <h3>Email Awareness</h3>
+                        <p>Check unexpected attachments, sender details,
+                        and unusual requests before acting.</p>
+                    </div>
+
+                    <div class="protection-item">
+                        <span>🌐</span>
+                        <h3>Network Security</h3>
+                        <p>Use properly configured firewalls and follow
+                        trusted network security policies.</p>
+                    </div>
+                </div>
+
+                <h3>Why backups are important</h3>
+                <p>
+                    Backups can help restore files after accidental deletion,
+                    device failure, or certain cyber incidents. A backup is
+                    more useful when it is protected from unauthorized changes
+                    and has been tested.
+                </p>
+
+                <p>
+                    The 3-2-1 backup approach is a common guideline: keep three
+                    copies of important data, use two different storage types,
+                    and keep one copy off-site. Organizations should adapt
+                    their backup strategy to their actual risks and needs.
+                </p>
+            </section>
+
+            <section class="lesson-card" id="response">
+                <div class="section-number">10</div>
+                <h2>What to Do If Malware Is Suspected</h2>
+
+                <ol class="detail-list numbered">
+                    <li><strong>Stop risky activity.</strong> Do not open more
+                    suspicious files or enter passwords into unexpected prompts.</li>
+
+                    <li><strong>Report the incident.</strong> Inform your
+                    organization's IT or security team, or a trusted technician.</li>
+
+                    <li><strong>Isolate the device when appropriate.</strong>
+                    Follow the incident response plan. If you are responsible
+                    for the device, disconnect it from networks when safe and
+                    appropriate to limit further harm.</li>
+
+                    <li><strong>Protect your accounts.</strong> From a known-clean
+                    device, change affected passwords and review account sessions
+                    if compromise is suspected.</li>
+
+                    <li><strong>Preserve useful information.</strong> Record
+                    warning messages and when the problem began. Avoid deleting
+                    evidence if an investigation may be required.</li>
+
+                    <li><strong>Recover carefully.</strong> Use trusted technical
+                    support, verified backups, and clean software before
+                    reconnecting the device to normal operations.</li>
+
+                    <li><strong>Review what happened.</strong> Identify the
+                    likely entry point and improve the security controls that
+                    could help prevent a repeat incident.</li>
+                </ol>
+
+                <div class="warning-box">
+                    Do not connect backup drives to a device that may still
+                    be infected. Follow trusted recovery guidance first.
+                </div>
+            </section>
+
+            <section class="lesson-card" id="case-study">
+                <div class="section-number">11</div>
+                <h2>Case Study: Suspicious Exam Timetable</h2>
+
+                <p>
+                    A student receives an email that appears to contain an
+                    updated college exam timetable. The message creates urgency
+                    and includes an unexpected attachment.
+                </p>
+
+                <div class="case-grid">
+                    <div>
+                        <h3>Risky Decision</h3>
+                        <p>
+                            The student opens the attachment without checking
+                            the sender or verifying the message.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3>Safer Decision</h3>
+                        <p>
+                            The student checks the official college website,
+                            contacts a known college representative, and
+                            reports the suspicious email.
+                        </p>
+                    </div>
+                </div>
+
+                <h3>What can we learn?</h3>
+                <ul class="detail-list">
+                    <li>Urgent language should not replace verification.</li>
+                    <li>Unexpected attachments deserve extra caution.</li>
+                    <li>Trusted communication channels help confirm a request.</li>
+                    <li>Reporting suspicious messages can protect other users.</li>
+                </ul>
+            </section>
+
+            <section class="lesson-card" id="terms">
+                <div class="section-number">12</div>
+                <h2>Important Cybersecurity Terms</h2>
+
+                <div class="topic">
+                    <h3>Malware</h3>
+                    <p>Software designed to perform harmful or unauthorized actions.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Ransomware</h3>
+                    <p>Malware that may lock access to a system or encrypt files
+                    and demand payment.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Antivirus</h3>
+                    <p>Security software that detects, blocks, or helps remove
+                    malicious software.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Firewall</h3>
+                    <p>A security control that filters network traffic according
+                    to configured rules.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Patch</h3>
+                    <p>A software update that may fix vulnerabilities, bugs,
+                    or other problems.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Quarantine</h3>
+                    <p>A security feature that isolates a suspicious file so it
+                    cannot be used normally while it is investigated.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Incident Response</h3>
+                    <p>The organized process of identifying, containing,
+                    investigating, and recovering from a security incident.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Backup</h3>
+                    <p>A separate copy of data that can help restore information
+                    if the original is lost or damaged.</p>
+                </div>
+
+                <div class="topic">
+                    <h3>Endpoint</h3>
+                    <p>A device connected to a network, such as a laptop,
+                    desktop, phone, or server.</p>
+                </div>
+            </section>
+
+            <section class="lesson-card" id="summary">
+                <div class="section-number">SUMMARY</div>
+                <h2>What You Learned</h2>
+
+                <ul class="detail-list">
+                    <li>Malware is software designed to perform harmful actions.</li>
+                    <li>Viruses, worms, Trojans, spyware, and ransomware work
+                    in different ways.</li>
+                    <li>Malware can reach systems through unsafe downloads,
+                    messages, compromised accounts, and software weaknesses.</li>
+                    <li>Unusual device behavior can be a warning sign, but
+                    it needs proper investigation.</li>
+                    <li>Updates, backups, security tools, and careful user
+                    behavior reduce risk.</li>
+                    <li>Suspected incidents should be reported and handled
+                    through a safe recovery process.</li>
+                </ul>
+
+                <p class="final-note">
+                    You have reached the end of the learning material.
+                    Test your understanding below!
+                </p>
+            </section>
+
+            <section class="quiz-section" id="quiz">
+                <div class="section-number">13</div>
+                <div class="eyebrow">KNOWLEDGE CHECK</div>
+                <h2>Lesson 4 Quiz</h2>
+                <p>Answer all 10 questions. You need at least 7 correct answers to pass.</p>
+
+                <form id="quizForm">
+
+                    <fieldset class="question">
+                        <legend>1. What does malware mean?</legend>
+                        <label><input type="radio" name="q0" value="0"> Software designed to perform harmful actions</label>
+                        <label><input type="radio" name="q0" value="1"> A computer monitor</label>
+                        <label><input type="radio" name="q0" value="2"> A normal backup file</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>2. Which malware may attach itself to another file?</legend>
+                        <label><input type="radio" name="q1" value="0"> Firewall</label>
+                        <label><input type="radio" name="q1" value="1"> Virus</label>
+                        <label><input type="radio" name="q1" value="2"> Password manager</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>3. What is a Trojan Horse?</legend>
+                        <label><input type="radio" name="q2" value="0"> A backup method</label>
+                        <label><input type="radio" name="q2" value="1"> A security update</label>
+                        <label><input type="radio" name="q2" value="2"> Malware disguised as legitimate software</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>4. What is a common goal of ransomware?</legend>
+                        <label><input type="radio" name="q3" value="0"> Improve computer speed</label>
+                        <label><input type="radio" name="q3" value="1"> Make files or systems inaccessible and demand payment</label>
+                        <label><input type="radio" name="q3" value="2"> Organize folders</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>5. Which is a safer way to download software?</legend>
+                        <label><input type="radio" name="q4" value="0"> From an unknown pop-up</label>
+                        <label><input type="radio" name="q4" value="1"> From a trusted official source</label>
+                        <label><input type="radio" name="q4" value="2"> From any random link</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>6. What is spyware designed to do?</legend>
+                        <label><input type="radio" name="q5" value="0"> Secretly collect information or monitor activity</label>
+                        <label><input type="radio" name="q5" value="1"> Repair broken screens</label>
+                        <label><input type="radio" name="q5" value="2"> Charge a laptop battery</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>7. Which action helps reduce malware risk?</legend>
+                        <label><input type="radio" name="q6" value="0"> Ignoring all updates</label>
+                        <label><input type="radio" name="q6" value="1"> Keeping software updated</label>
+                        <label><input type="radio" name="q6" value="2"> Sharing passwords</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>8. Why are separate backups useful?</legend>
+                        <label><input type="radio" name="q7" value="0"> They guarantee no attack can happen</label>
+                        <label><input type="radio" name="q7" value="1"> They can help restore files after an incident</label>
+                        <label><input type="radio" name="q7" value="2"> They disable all malware automatically</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>9. What should you do after suspecting a malware infection?</legend>
+                        <label><input type="radio" name="q8" value="0"> Open more suspicious files to test them</label>
+                        <label><input type="radio" name="q8" value="1"> Ignore the warning</label>
+                        <label><input type="radio" name="q8" value="2"> Stop interacting and seek trusted technical help</label>
+                    </fieldset>
+
+                    <fieldset class="question">
+                        <legend>10. Does paying a ransomware demand guarantee file recovery?</legend>
+                        <label><input type="radio" name="q9" value="0"> Yes, always</label>
+                        <label><input type="radio" name="q9" value="1"> No, recovery is not guaranteed</label>
+                        <label><input type="radio" name="q9" value="2"> Only if the computer is old</label>
+                    </fieldset>
+
+                    <div class="quiz-actions">
+                        <button type="button" id="checkBtn">Check Answers</button>
+                        <button type="button" id="resetBtn" class="secondary-btn">Try Again</button>
+                    </div>
+                </form>
+
+                <div id="result" class="result" aria-live="polite"></div>
+
+                <div class="navigation">
+                    <a class="nav-btn secondary-btn" href="../lesson3/lesson3.html">← Previous Lesson</a>
+                    <a class="nav-btn" href="../lesson5/lesson5.html" id="continueBtn">Continue to Lesson 5 →</a>
+                </div>
+
+                <p class="muted center">
+                    Pass mark: 7 out of 10. Complete the quiz to unlock the next lesson.
+                </p>
+            </section>
+
+        </div>
+    </section>
+
+    <footer>CYBER MASTER <span>•</span> LEARN SMART. STAY SAFE.</footer>
+
+</main>
+</body>
+</html>
