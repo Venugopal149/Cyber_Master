@@ -1,6 +1,10 @@
 from pathlib import Path
 from importlib.util import module_from_spec, spec_from_file_location
-from flask import Flask, jsonify, request
+import os
+import secrets
+from flask import Flask, jsonify, request, session
+from routes.admin import admin_bp, account_enabled
+from routes.learner import learner_bp
 from system_vulnerabilities import check_system_vulnerabilities
 from dashboard import get_dashboard_data
 from password_security import analyze_password
@@ -24,6 +28,10 @@ def create_app():
 
     app = Flask(__name__, static_folder=str(frontend_dir))
 
+    app.secret_key = os.environ.get("CYBER_SESSION_SECRET") or secrets.token_hex(32)
+    app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict", SESSION_COOKIE_SECURE=os.environ.get("CYBER_COOKIE_SECURE") == "1", MAX_CONTENT_LENGTH=1024 * 1024)
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(learner_bp)
     app.register_blueprint(lesson_bp)
     app.register_blueprint(progress_bp)
     app.register_blueprint(lab_bp)
@@ -47,12 +55,14 @@ def create_app():
 
     @app.post("/api/auth/login")
     def login():
-        data = request.get_json(silent=True) or {}
-        email = str(data.get("email", "")).strip().lower()
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify(error="A JSON object is required."), 400
+        email = str(data.get("identifier", data.get("username", data.get("email", "")))).strip().lower()
         password = data.get("password", "")
 
         if not email or not isinstance(password, str) or not password:
-            return jsonify({"success": False, "error": "Email and password are required."}), 400
+            return jsonify({"success": False, "error": "Username or email and password are required."}), 400
 
         try:
             user = authenticate_user(email, password)
@@ -61,18 +71,25 @@ def create_app():
             return jsonify({"success": False, "error": "Authentication service is unavailable."}), 503
 
         if not user:
-            return jsonify({"success": False, "error": "Invalid email or password."}), 401
+            return jsonify({"success": False, "error": "Invalid username/email or password."}), 401
 
+        if not account_enabled(user['id']):
+            return jsonify(success=False, error='This account is disabled.'), 403
+        session.clear()
+        session["user_id"] = user["id"]
+        session["csrf"] = secrets.token_hex(32)
         return jsonify({"success": True, "message": "Login successful.", "user": user})
 
     @app.post("/api/auth/register")
     def register():
-        data = request.get_json(silent=True) or {}
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify(error="A JSON object is required."), 400
 
         username = str(data.get("username", "")).strip()
         email = str(data.get("email", "")).strip().lower()
         password = data.get("password", "")
-        role = str(data.get("role", "user")).strip().lower()
+        role = "user"  # Public registration cannot create administrators.
 
         if len(username) < 3:
             return jsonify({"success": False, "error": "Username must be at least 3 characters."}), 400
@@ -111,7 +128,9 @@ def create_app():
 
     @app.post("/api/password/analyze")
     def password_analysis():
-        data = request.get_json(silent=True) or {}
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify(error="A JSON object is required."), 400
         return jsonify(analyze_password(data.get("password", "")))
 
     # SYSTEM VULNERABILITY SCANNER
