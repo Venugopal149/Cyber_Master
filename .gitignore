@@ -1,0 +1,18 @@
+# Installed dependencies and local runtimes
+.runtime/
+.venv/
+venv/
+node_modules/
+# Generated Python files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Local configuration and databases
+.env
+.env.*
+!.env.example
+Backend/data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
