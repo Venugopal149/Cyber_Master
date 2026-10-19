@@ -446,6 +446,7 @@
             }
         }
     </style>
+<link rel="stylesheet" href="/css/learner-pages.css">
 </head>
 
 <body>
@@ -946,7 +947,7 @@
             try {
 
                 const response = await fetch(
-                    `http://127.0.0.1:5000/api/progress?user_id=${encodeURIComponent(user.id)}`,
+                    `/api/progress?user_id=${encodeURIComponent(user.id)}`,
                     {
                         method: "GET",
                         credentials: "include"
@@ -1029,5 +1030,7 @@
     </script>
 
 <script src="js/brand-logo.js"></script>
+<script src="/js/managed-learning.js"></script>
+<script src="/js/learner-pages.js"></script>
 </body>
 </html>
