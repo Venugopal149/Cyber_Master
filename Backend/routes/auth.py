@@ -14,11 +14,13 @@ def authenticate_user(email, password):
         query = """
             SELECT id, username, email, password, role
             FROM users
-            WHERE email = %s
+            WHERE email = %s OR username = %s
+            LIMIT 2
         """
 
-        cursor.execute(query, (email,))
-        user = cursor.fetchone()
+        cursor.execute(query, (email, email))
+        matches = cursor.fetchall()
+        user = matches[0] if len(matches) == 1 else None
 
         if not user:
             return None
@@ -58,6 +60,7 @@ def authenticate_user(email, password):
 # =========================================================
 
 def register_user(username, email, password, role="user"):
+    role = "user"
     connection = get_connection()
     cursor = connection.cursor(dictionary=True)
 
