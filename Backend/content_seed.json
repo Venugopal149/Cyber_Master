@@ -242,6 +242,46 @@
     ]
   },
   {
+    "kind": "simulations",
+    "title": "Malware Detection",
+    "body": "An unknown process starts automatically and contacts an unfamiliar domain. Investigate this simulated endpoint alert without executing the suspicious file.",
+    "status": "published",
+    "points": 30,
+    "position": 3,
+    "difficulty": "Intermediate",
+    "questions": [{"prompt": "What should you do first?", "choices": ["Open the suspicious file", "Isolate the endpoint and preserve logs"], "answer": 1, "explanation": "Isolation limits spread while preserving evidence."}]
+  },
+  {
+    "kind": "simulations",
+    "title": "Password Attack",
+    "body": "Hundreds of failed sign-ins are followed by a successful login from an unfamiliar location. The account owner does not recognize the activity.",
+    "status": "published",
+    "points": 30,
+    "position": 4,
+    "difficulty": "Intermediate",
+    "questions": [{"prompt": "How should you contain this suspected compromise?", "choices": ["Revoke sessions, reset the password, and enable MFA", "Ignore the successful login"], "answer": 0, "explanation": "Revoke access and secure the account before investigating the login history."}]
+  },
+  {
+    "kind": "simulations",
+    "title": "Security Incident Response",
+    "body": "Training workstations display a ransom demand and shared files are becoming inaccessible. Your team has an incident response plan and tested offline backups.",
+    "status": "published",
+    "points": 40,
+    "position": 5,
+    "difficulty": "Advanced",
+    "questions": [{"prompt": "What should the team do first?", "choices": ["Reconnect affected machines", "Isolate affected systems and activate the incident response plan"], "answer": 1, "explanation": "Contain the incident, preserve evidence, and coordinate recovery using verified backups."}]
+  },
+  {
+    "kind": "simulations",
+    "title": "System Security",
+    "body": "A training server exposes an unused administration service, has overdue security updates, and uses a shared administrator account.",
+    "status": "published",
+    "points": 40,
+    "position": 6,
+    "difficulty": "Advanced",
+    "questions": [{"prompt": "Which plan best reduces risk?", "choices": ["Disable unused services, apply tested updates, and enforce least privilege", "Hide the server name and keep the shared account"], "answer": 0, "explanation": "Reduce the attack surface, address vulnerabilities, and limit permissions."}]
+  },
+  {
     "kind": "quizzes",
     "title": "Cybersecurity knowledge check",
     "body": "Review the core security concepts.",
