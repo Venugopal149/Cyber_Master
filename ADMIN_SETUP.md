@@ -31,7 +31,7 @@ The user lesson overview, all ten standalone lesson pages, and quiz page include
 
 ### Password recovery
 
-The login page's Forgot password link opens `/forgot-password.html`. Learners enter their registered email, receive a link valid for 30 minutes, and choose a new password. Links are single-use; a successful reset invalidates all recovery links for that account. Requests are rate limited and unknown emails receive the same response as known accounts. Passwords and recovery tokens are stored as hashes.
+The login page's Forgot password link opens `/forgot-password.html`. Learners enter their username or registered email and receive a reset link. Clicking the link opens a separate popup to enter and confirm a new password, without an OTP. Links expire after 30 minutes and work once. A successful reset invalidates all reset links for that account. Requests are rate limited and unknown accounts receive the same response as known accounts. Only a unique account match receives mail. Passwords and reset tokens are stored as hashes.
 
 Copy the settings from `Backend/password-recovery.env.example` into `Backend/.env`, enter your email provider's SMTP details, and restart Flask. Use the provider's SMTP or app password. `CYBER_PUBLIC_URL` must be the trusted site address; use HTTPS for a public deployment. Port 587 uses STARTTLS; for implicit TLS use port 465 and `CYBER_SMTP_SSL=1`. Email delivery requires a working SMTP account. Recovery shows a configuration message until a sender is configured. SMTP delivery errors are recorded on the server without exposing account existence in the browser.
 
