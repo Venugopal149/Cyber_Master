@@ -1,0 +1,81 @@
+/* Shared colors for every lesson; individual pages retain their layouts. */
+:root {
+    --bg: #080d1c;
+    --panel: #111d34;
+    --panel2: #182541;
+    --cyan: #51e5ff;
+    --purple: #bc9aff;
+    --pink: #ff8cdb;
+    --green: #62efb3;
+    --text: #edf4ff;
+    --muted: #b6c5dd;
+    --border: #395575;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 5% 0%, #164562 0, transparent 45%),
+        radial-gradient(ellipse at 95% 35%, #352354 0, transparent 45%),
+        #080d1c;
+    color: var(--text);
+}
+
+.topbar {
+    background: linear-gradient(110deg, #102e43, #1d1937);
+    border-bottom: 1px solid #51e5ff80;
+    box-shadow: 0 5px 24px #0005;
+}
+
+.sidebar {
+    background: linear-gradient(160deg, #112d40, #1b203c);
+    border: 1px solid #48718d;
+    border-radius: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #12364e, #262449 65%, #392341);
+    border: 1px solid #6783ab;
+    border-radius: 18px;
+    padding: clamp(20px, 4vw, 42px);
+    box-shadow: 0 12px 35px #0003;
+}
+
+.hero h1 { color: #f2f7ff; }
+.hero h1 span { color: #79eaff; }
+.hero p { color: #c7d6eb; }
+.hero-stats { color: #a1f2e0; }
+
+.lesson-section {
+    background: linear-gradient(135deg, #12263b, #181e35);
+    border: 1px solid #3b5979;
+    border-top: 3px solid #51e5ff;
+    border-radius: 16px;
+}
+.lesson-section:nth-of-type(3n + 2) { border-top-color: #bc9aff; }
+.lesson-section:nth-of-type(3n) { border-top-color: #ff8cdb; }
+.lesson-section h2 { color: #88eaff; }
+.lesson-section h3 { color: #d0b7ff; }
+
+:is(.info-card, .content-card, .importance-card, .threat-card) {
+    background: linear-gradient(135deg, #15374b, #19283e);
+    border: 1px solid #46738c;
+    border-radius: 12px;
+}
+:is(.info-card, .importance-card, .threat-card):nth-child(3n + 2) {
+    background: linear-gradient(135deg, #30274d, #20253d);
+    border-color: #8065a9;
+}
+:is(.info-card, .importance-card, .threat-card):nth-child(3n) {
+    background: linear-gradient(135deg, #163c3c, #192d3c);
+    border-color: #46867e;
+}
+.sidebar :is(a, .nav-btn):hover,
+.sidebar :is(a, .nav-btn).active {
+    background: #21465d;
+    color: #9af0ff;
+}
+.tag, .hero-tag, .topic-number { color: #9af0ff; }
+:is(a, button, input, select):focus-visible {
+    outline: 3px solid #ffd384;
+    outline-offset: 4px;
+}
