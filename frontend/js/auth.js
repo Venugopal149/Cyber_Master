@@ -95,6 +95,12 @@ async function loginUser(email, password) {
             };
         }
 
+        if (data.user.role !== "admin") {
+            sessionStorage.setItem('cyberMasterWelcomePending', '1');
+        } else {
+            sessionStorage.removeItem('cyberMasterWelcomePending');
+        }
+
         return {
             success: true,
             user: data.user,
