@@ -1,10 +1,13 @@
-/* User-facing read-aloud controls. This does not translate content. */
+/* Read aloud with translation into the selected language. */
 (() => {
     'use strict';
-    if (location.pathname.includes('/admin/')) return;
+    const pagePath = location.pathname.toLowerCase();
+    if (pagePath.includes('/admin/') || pagePath.includes('/simulations/') ||
+        pagePath.endsWith('/challenges.html') ||
+        ['simulations', 'challenges'].includes(document.body?.dataset.contentKind)) return;
     const languages = [ ['en-IN','English'], ['kn-IN','ಕನ್ನಡ / Kannada'], ['hi-IN','हिन्दी / Hindi'], ['ta-IN','தமிழ் / Tamil'], ['te-IN','తెలుగు / Telugu'] ];
     const synth = window.speechSynthesis;
-    let panel, status, play, pause, stop, language, voiceSelect, speed;
+    let panel, status, play, pause, stop, language, voiceSelect, speed, transcript;
     let generation = 0, current = null, reading = false;
     let offlineModule, offlineEngine, audioContext, audioSource, offlineActive = false;
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -16,8 +19,8 @@
             await resume;
             if (token !== generation) return;
             if (!offlineEngine) offlineEngine = new module.eSpeakNGWorker();
-            offlineEngine.set_voice(selected.lang.split('-')[0]);
-            offlineEngine.set_rate(Number(speed.value));
+            offlineEngine.set_voice(selected.espeakVoice||selected.lang.split('-')[0]);
+            offlineEngine.set_rate(Math.round(175 * Number(speed.value)));
             const samples=[];let length=0;
             // Plain text only: prevent lesson text being interpreted as speech markup.
             const plain = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -46,7 +49,7 @@
     function voices() {
         const prefix=language.value.split('-')[0];
         const native=synth?synth.getVoices().filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===prefix):[];
-        if(AudioContextClass)native.push({voiceURI:'cm-espeak-'+prefix,name:languages.find(l=>l[0]===language.value)[1]+' · Offline voice',lang:language.value,bundled:true});
+        if(AudioContextClass){for(const [variant,label] of [['m3','Male'],['f3','Female']])native.push({voiceURI:'cm-espeak-'+prefix+'-'+variant,name:languages.find(l=>l[0]===language.value)[1]+' · '+label+' (offline)',lang:language.value,bundled:true,espeakVoice:prefix+'+'+variant});}
         return native;
     }
     function refreshVoices() {
@@ -59,7 +62,7 @@
         play.disabled=!available.length;voiceSelect.disabled=!available.length;
         if(!synth&&!AudioContextClass)note('Read aloud is unavailable in this browser.');
         else if(!available.length)note('No '+languages.find(l=>l[0]===language.value)[1]+' voice is available. Add that language’s speech voice in your device settings, then reload.');
-        else if(!reading)note('Ready. Reads the visible lesson or quiz text; does not translate it.');
+        else if(!reading)note('Ready. Translates into the selected language before reading. Translation requires internet.');
     }
     function contentText() {
         const source=document.querySelector('[data-voice-content]')||document.querySelector('main')||document.querySelector('.main')||document.querySelector('.lesson-content')||document.querySelector('article');
@@ -88,19 +91,29 @@
     function read() {
         const selected=voices().find(v=>v.voiceURI===voiceSelect.value)||voices()[0];
         if(!selected){refreshVoices();return;}
-        const text=contentText();if(!text){note('Open a lesson or quiz to read its content.');return;}
+        const selection=window.getSelection();const text=(selection && !panel.contains(selection.anchorNode) ? selection.toString().trim() : '')||contentText();if(!text){note('Open a lesson or quiz to read its content.');return;}
         cancel('');const token=generation;const parts=chunks(text);let index=0;reading=true;
         pause.disabled=false;stop.disabled=false;
         storageSet('cmVoiceName:'+language.value,selected.voiceURI);
         offlineActive=!!selected.bundled;
         if(offlineActive&&!audioContext)audioContext=new AudioContextClass();
         if(offlineActive)audioContext.resume().catch(()=>{});
-        function next(){
+        async function next(){
             if(token!==generation)return;
             if(index>=parts.length){reading=false;current=null;pause.disabled=true;stop.disabled=true;note('Finished reading.');return;}
-            if(selected.bundled){note('Reading with offline voice · '+(index+1)+' of '+parts.length);speakOffline(parts[index++],selected,token,next);return;}
-            const utterance=new SpeechSynthesisUtterance(parts[index++]);current=utterance;
-            utterance.voice=selected;utterance.lang=selected.lang;utterance.rate=Number(speed.value);
+            let passage=parts[index];
+            if(language.value!=='en-IN'){
+                note('Translating into '+languages.find(l=>l[0]===language.value)[1]+'…');
+                try{
+                    const response=await fetch('/api/voice/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:passage,target:language.value.split('-')[0]})});
+                    const result=await response.json();if(!response.ok||!result.text)throw Error(result.error||'Translation unavailable.');
+                    if(token!==generation)return;passage=result.text;
+                }catch(error){if(token===generation)cancel('Translation unavailable. Check your internet connection and try again.');return;}
+            }
+            if(token!==generation)return;
+            transcript.textContent=passage;if(selected.bundled){note('Reading with offline voice · '+(index+1)+' of '+parts.length);index++;speakOffline(passage,selected,token,next);return;}
+            const utterance=new SpeechSynthesisUtterance(passage);index++;current=utterance;
+            utterance.onboundary=event=>{if(token!==generation)return;const text=utterance.text,start=event.charIndex,end=start+(event.charLength||text.slice(start).match(/^\S*/)[0].length||1);const mark=document.createElement('mark');mark.textContent=text.slice(start,end);transcript.replaceChildren(document.createTextNode(text.slice(0,start)),mark,document.createTextNode(text.slice(end)));};utterance.voice=selected;utterance.lang=selected.lang;utterance.rate=Number(speed.value);
             utterance.onstart=()=>{if(token===generation)note('Reading · '+index+' of '+parts.length);};
             utterance.onend=()=>{if(token===generation)next();};
             utterance.onerror=event=>{if(token!==generation)return;cancel('Unable to play this voice ('+event.error+'). Choose another available voice.');};
@@ -122,10 +135,10 @@
         [['0.75','Slow'],['1','Normal'],['1.25','Fast'],['1.5','Faster']].forEach(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;speed.append(o);});
         speed.value=['0.75','1','1.25','1.5'].includes(storageGet('cmVoiceSpeed'))?storageGet('cmVoiceSpeed'):'1';
         const controls=document.createElement('div');controls.className='cm-voice-controls';panel.append(controls);
-        play=button('▶ Read from start','cm-voice-play');pause=button('Pause','cm-voice-pause');stop=button('Stop','cm-voice-stop');controls.append(play,pause,stop);pause.disabled=true;stop.disabled=true;
-        status=document.createElement('p');status.id='cm-voice-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(status);
+        play=button('▶ Read selection / lesson','cm-voice-play');pause=button('Pause','cm-voice-pause');stop=button('Stop','cm-voice-stop');controls.append(play,pause,stop);pause.disabled=true;stop.disabled=true;
+        transcript=document.createElement('div');transcript.id='cm-voice-transcript';transcript.textContent='The current passage appears here while reading. Select lesson text to read only that part.';panel.append(transcript);status=document.createElement('p');status.id='cm-voice-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(status);
         const main=document.querySelector('main')||document.querySelector('.main')||document.querySelector('article');
-        if(main)main.before(panel);else document.body.append(panel);
+        if(main)main.prepend(panel);else document.body.append(panel);
         play.onclick=read;pause.onclick=()=>{if(!reading)return;if(offlineActive){if(audioContext.state==='suspended'){audioContext.resume();pause.textContent='Pause';note('Reading resumed.');}else{audioContext.suspend();pause.textContent='Resume';note('Paused.');}return;}if(synth.paused){synth.resume();pause.textContent='Pause';note('Reading resumed.');}else{synth.pause();pause.textContent='Resume';note('Paused.');}};
         stop.onclick=()=>cancel();
         language.onchange=()=>{cancel('');storageSet('cmVoiceLanguage',language.value);refreshVoices();};
@@ -133,7 +146,7 @@
         speed.onchange=()=>{cancel('Speed changed. Select Read from start to begin.');storageSet('cmVoiceSpeed',speed.value);};
         if(synth)synth.addEventListener('voiceschanged',refreshVoices);
         refreshVoices();
-        if(main)new MutationObserver(()=>{if(reading)cancel('Content changed. Select Read from start to read the current activity.');}).observe(main,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
+        if(main)new MutationObserver(records=>{if(records.every(record=>panel.contains(record.target)))return;if(reading)cancel('Content changed. Select Read from start to read the current activity.');}).observe(main,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
         window.addEventListener('pagehide',()=>cancel(''));
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
