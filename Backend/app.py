@@ -11,6 +11,8 @@ from password_security import analyze_password
 from routes.auth import authenticate_user, register_user
 from routes.progress import progress_bp
 from lessons.lesson_routes import lesson_bp
+from routes.voice import voice_bp
+from routes.password_recovery import recovery_bp
 
 # The existing Practice Lab module uses a hyphenated filename, so load its
 # blueprint explicitly until the project is reorganized into import-safe names.
@@ -35,6 +37,8 @@ def create_app():
     app.register_blueprint(lesson_bp)
     app.register_blueprint(progress_bp)
     app.register_blueprint(lab_bp)
+    app.register_blueprint(voice_bp)
+    app.register_blueprint(recovery_bp)
 
     @app.get("/api/health")
     def health():
