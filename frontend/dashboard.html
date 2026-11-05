@@ -255,7 +255,7 @@ color:#849994;font-size:11px;line-height:1.7;
 .bottom-card ul{padding-left:17px}
 
 .welcome-overlay{
-position:fixed;inset:0;z-index:9999;display:flex;
+position:fixed;inset:0;z-index:9999;display:none;
 align-items:center;justify-content:center;
 background:radial-gradient(circle at center,rgba(0,255,102,.1),rgba(0,0,0,.94) 60%);
 backdrop-filter:blur(8px);
@@ -766,7 +766,15 @@ overlay.style.opacity="0";
 setTimeout(()=>overlay.style.display="none",400);
 }
 
+// Consume the login marker immediately so refreshes and return visits stay quiet.
+if(sessionStorage.getItem('cyberMasterWelcomePending')==='1'){
+sessionStorage.removeItem('cyberMasterWelcomePending');
+document.getElementById('welcomeOverlay').style.display='flex';
 setTimeout(closeWelcome,3000);
+}
+window.addEventListener('pageshow',event=>{
+if(event.persisted)document.getElementById('welcomeOverlay').style.display='none';
+});
 
 function updateClock(){
 const clock=document.getElementById("liveClock");
