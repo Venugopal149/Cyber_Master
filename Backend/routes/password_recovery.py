@@ -15,7 +15,7 @@ from password_security import analyze_password
 from services.admin_repository import database
 
 recovery_bp = Blueprint('password_recovery', __name__)
-GENERIC_MESSAGE = 'If that email belongs to an account, a reset link will arrive shortly. Check your spam folder too.'
+GENERIC_MESSAGE = 'If that username or email belongs to an account, a reset link will arrive shortly. Check your spam folder too.'
 
 
 def prepare_storage():
@@ -61,6 +61,10 @@ def send_reset_email(email, token):
     message.set_content('Use this link to choose a new Cyber Master password:\n\n' + link +
                         '\n\nThis link expires in 30 minutes and can only be used once. '
                         'If you did not request this, you can ignore this email.')
+    deliver_message(host, message)
+
+
+def deliver_message(host, message):
     use_ssl = os.getenv('CYBER_SMTP_SSL') == '1'
     port = int(os.getenv('CYBER_SMTP_PORT', '465' if use_ssl else '587'))
     smtp = smtplib.SMTP_SSL if use_ssl else smtplib.SMTP
@@ -77,10 +81,12 @@ def send_reset_email(email, token):
 @recovery_bp.post('/api/auth/forgot-password')
 def forgot_password():
     data = request.get_json(silent=True)
-    email = data.get('email') if isinstance(data, dict) else None
-    if not isinstance(email, str) or len(email) > 254 or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email.strip()):
-        return jsonify(error='Enter the email address used for your account.'), 400
-    email = email.strip().lower()
+    identifier = data.get('identifier', data.get('email')) if isinstance(data, dict) else None
+    if not isinstance(identifier, str) or not 1 <= len(identifier.strip()) <= 254 or any(c in identifier for c in '\r\n'):
+        return jsonify(error='Enter your username or account email.'), 400
+    if ('@' in identifier or 'identifier' not in data) and not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', identifier.strip()):
+        return jsonify(error='Enter a valid account email.'), 400
+    identifier = identifier.strip().lower()
     try:
         mail_settings()
     except ValueError as error:
@@ -89,13 +95,14 @@ def forgot_password():
         prepare_storage()
         if limited('request-ip:' + (request.remote_addr or ''), 20):
             return jsonify(error='Too many requests. Please try again in 15 minutes.'), 429
-        if limited('email:' + email, 3):
+        if limited('recovery-account:' + identifier, 3):
             return jsonify(success=True, message=GENERIC_MESSAGE)
         token = secrets.token_urlsafe(32)
         digest = hashlib.sha256(token.encode()).hexdigest()
         with database() as cursor:
             cursor.execute('DELETE FROM password_reset_tokens WHERE expires_at <= UTC_TIMESTAMP()')
-            cursor.execute('SELECT id,email FROM users WHERE email=%s LIMIT 2', (email,))
+            field = 'email' if '@' in identifier else 'username'
+            cursor.execute('SELECT id,email FROM users WHERE ' + field + '=%s LIMIT 2', (identifier,))
             matches = cursor.fetchall()
             if len(matches) != 1:
                 return jsonify(success=True, message=GENERIC_MESSAGE)
