@@ -1,61 +1,63 @@
 (() => {
   'use strict';
-  const token = new URLSearchParams(location.search).get('token');
-  // Keep the credential out of browser history and subsequent requests.
+  const $ = id => document.getElementById(id);
+  let token = new URLSearchParams(location.search).get('token');
   if (token) history.replaceState(null, '', location.pathname);
-  const form = document.getElementById('recovery-form');
-  const email = document.getElementById('recovery-email');
-  const password = document.getElementById('new-password');
-  const confirmation = document.getElementById('confirm-password');
-  const submit = document.getElementById('recovery-submit');
-  const status = document.getElementById('recovery-status');
-  const newLink = document.getElementById('new-link');
-  if (token) {
-    document.title = 'Reset password · Cyber Master';
-    document.getElementById('heading').textContent = 'Choose a new password';
-    document.getElementById('intro').textContent = 'Enter and confirm your new password. Your reset link works once and expires after 30 minutes.';
-    document.getElementById('email-fields').hidden = true;
-    document.getElementById('password-fields').hidden = false;
-    email.required = false;
-    password.required = confirmation.required = true;
-    submit.textContent = 'Reset password';
-    newLink.hidden = false;
-    password.focus();
-  } else email.focus();
-  document.getElementById('show-password').addEventListener('change', event => {
-    password.type = confirmation.type = event.target.checked ? 'text' : 'password';
+  const dialog = $('reset-dialog');
+  const status = $('recovery-status');
+  const feedback = $('reset-status');
+  async function post(path, data) {
+    const response = await fetch('/api/auth/' + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    const result = await response.json();
+    if (!response.ok) throw Error(result.error || 'Please try again.');
+    return result;
+  }
+  function openReset() {
+    feedback.textContent = '';
+    $('reset-form').hidden = false;
+    $('reset-submit').textContent = 'Change password';
+    dialog.showModal();
+  }
+  $('show-password').addEventListener('change', event => {
+    $('new-password').type = $('confirm-password').type = event.target.checked ? 'text' : 'password';
   });
-  form.addEventListener('submit', async event => {
+  $('close-reset').addEventListener('click', () => dialog.close());
+  $('recovery-form').addEventListener('submit', async event => {
     event.preventDefault();
-    status.textContent = '';
+    const button = $('recovery-submit');
+    button.disabled = true;
     status.className = '';
-    if (token && password.value !== confirmation.value) {
-      status.className = 'error';
-      status.textContent = 'The passwords do not match. Please enter them again.';
-      confirmation.focus();
+    status.textContent = 'Sending reset link…';
+    try {
+      const data = await post('forgot-password', {identifier:$('recovery-email').value.trim()});
+      token = null;
+      $('reset-form').reset();
+      status.textContent = data.message;
+    } catch (error) { status.className = 'error'; status.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
+  $('reset-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    feedback.className = 'error';
+    if ($('new-password').value !== $('confirm-password').value) {
+      feedback.textContent = 'The passwords do not match.';
       return;
     }
-    submit.disabled = true;
-    submit.textContent = token ? 'Updating password…' : 'Sending link…';
+    const button = $('reset-submit');
+    button.disabled = true;
+    feedback.textContent = 'Updating password…';
     try {
-      const response = await fetch('/api/auth/' + (token ? 'reset-password' : 'forgot-password'), {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(token ? {token, password: password.value} : {email: email.value.trim()})
-      });
-      const data = await response.json();
-      if (!response.ok) throw Error(data.error || 'Unable to complete your request. Please try again.');
+      const data = await post('reset-password', {token,password:$('new-password').value});
+      feedback.className = '';
+      feedback.textContent = data.message;
+      status.className = '';
       status.textContent = data.message;
-      if (token) {
-        form.hidden = true;
-        newLink.hidden = true;
-        password.value = confirmation.value = '';
-      }
-    } catch (error) {
-      status.className = 'error';
-      status.textContent = error instanceof TypeError ? 'Cannot connect to Cyber Master. Please try again.' : error.message;
-    } finally {
-      submit.disabled = false;
-      submit.textContent = token ? 'Reset password' : 'Send reset link';
-    }
+      $('reset-form').reset();
+      $('reset-form').hidden = true;
+      token = null;
+    } catch (error) { feedback.textContent = error.message; }
+    finally { button.disabled = false; }
   });
+  if (token) openReset();
+  else $('recovery-email').focus();
 })();
