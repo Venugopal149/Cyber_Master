@@ -19,6 +19,8 @@ The separate admin page manages lessons, simulations, challenges, quizzes and pr
 
 All active admin storage now uses the existing MySQL tables in `cyber_master`: content tables, `content_overrides`, `platform_settings`, `user_access`, `audit_events`, attempt tables and `progress`. No new tables are required. The ten existing lessons are preserved. The previously empty categories were initialized with two scenarios, six challenges, one quiz and four practice activities. Initial content is in `Backend/content_seed.json`. The old local SQLite file is no longer used. MySQL backups must be exported separately from the project files.
 
+The simulation catalog now includes six editable scenarios: Suspicious Network Activity, Phishing Investigation, Malware Detection, Password Attack, Security Incident Response, and System Security. To add missing default simulations to an existing database, run `python Backend/sync_simulations.py`. This preserves existing entries, edits, and archived or deleted records, and can be run again without duplicating scenarios with the same title.
+
 The five user learning overview pages show published database content. The original standalone HTML pages and custom terminal interactions remain code-based; the editor manages text and multiple-choice activities, not arbitrary application code, scanning tools or page layouts.
 
 ## User read-aloud voice
