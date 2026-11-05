@@ -1,5 +1,8 @@
 // Account pages use authenticated server records, not sample scores.
 document.addEventListener('DOMContentLoaded',async()=>{
+ // Profile and progress pages own their layouts and loading controls.
+ // Keep those elements intact instead of replacing them with an account summary.
+ if(['profile.html','progress.html'].includes(location.pathname.split('/').pop()))return;
  const page=location.pathname.split('/').pop();const supported=['dashboard.html','progress.html','reports.html','leaderboard.html','achievements.html','profile.html','certificate.html'];if(!supported.includes(page))return;
  const main=document.querySelector('main');if(!main)return;
  let csrf='';
