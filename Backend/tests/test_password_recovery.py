@@ -51,6 +51,19 @@ class PasswordRecoveryTests(unittest.TestCase):
         self.assertEqual(response.json, dict(success=True, message=recovery.GENERIC_MESSAGE))
         self.started[4].assert_not_called()
 
+    def test_username_sends_link_to_registered_email(self):
+        self.cursor.fetchall.return_value = [dict(id=7, email='learner@example.com')]
+        response = self.client.post('/api/auth/forgot-password', json={'identifier': 'Learner'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.started[4].call_args.args[0], 'learner@example.com')
+        self.assertTrue(any('WHERE username=%s' in c.args[0] for c in self.cursor.execute.call_args_list))
+
+    def test_ambiguous_username_does_not_send_link(self):
+        self.cursor.fetchall.return_value = [dict(id=7, email='a@example.com'), dict(id=8, email='b@example.com')]
+        response = self.client.post('/api/auth/forgot-password', json={'identifier': 'Learner'})
+        self.assertEqual(response.json, dict(success=True, message=recovery.GENERIC_MESSAGE))
+        self.started[4].assert_not_called()
+
     def test_invalid_input_and_missing_mail_configuration(self):
         for value in [None, [], {}, {'email': 'wrong'}, {'email': 'x@example.com\nBcc: other@example.com'}]:
             self.assertEqual(self.client.post('/api/auth/forgot-password', json=value).status_code, 400)
