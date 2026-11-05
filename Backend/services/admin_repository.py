@@ -165,3 +165,17 @@ def seed_missing():
                 if item['kind']==kind:
                     save(cursor,item);added+=1
     return added
+
+
+def seed_missing_simulations():
+    """Add absent catalog scenarios without replacing edits or deleted entries."""
+    seed=json.loads((Path(__file__).resolve().parents[1]/'content_seed.json').read_text(encoding='utf-8'))
+    added=0
+    with database() as cursor:
+        existing={row['title'].strip().casefold() for row in rows(cursor,'SELECT title FROM simulations')}
+        for item in seed:
+            if item['kind']=='simulations' and item['title'].strip().casefold() not in existing:
+                save(cursor,item)
+                existing.add(item['title'].strip().casefold())
+                added+=1
+    return added
