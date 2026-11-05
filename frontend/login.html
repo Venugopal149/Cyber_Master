@@ -1584,6 +1584,12 @@
                        REDIRECT
                     ========================= */
 
+                    if (data.user.role !== "admin") {
+                        sessionStorage.setItem('cyberMasterWelcomePending', '1');
+                    } else {
+                        sessionStorage.removeItem('cyberMasterWelcomePending');
+                    }
+
                     setTimeout(function () {
 
                         if (
