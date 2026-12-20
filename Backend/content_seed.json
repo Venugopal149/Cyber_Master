@@ -90,262 +90,6 @@
     "questions": []
   },
   {
-    "kind": "challenges",
-    "title": "URL Safety",
-    "body": "Read the situation and select the best response.",
-    "status": "published",
-    "points": 10,
-    "position": 1,
-    "questions": [
-      {
-        "prompt": "Which address is suspicious?",
-        "choices": [
-          "https://accounts.example.com",
-          "https://example.com.verify-account.invalid/login"
-        ],
-        "answer": 1,
-        "explanation": "The second address belongs to verify-account.invalid."
-      }
-    ]
-  },
-  {
-    "kind": "challenges",
-    "title": "Password Security",
-    "body": "Read the situation and select the best response.",
-    "status": "published",
-    "points": 10,
-    "position": 2,
-    "questions": [
-      {
-        "prompt": "Which practice is strongest?",
-        "choices": [
-          "Reuse one password",
-          "Use a unique random password and a password manager"
-        ],
-        "answer": 1,
-        "explanation": "Unique passwords reduce the impact of a breach."
-      }
-    ]
-  },
-  {
-    "kind": "challenges",
-    "title": "File Hashing",
-    "body": "Read the situation and select the best response.",
-    "status": "published",
-    "points": 15,
-    "position": 3,
-    "questions": [
-      {
-        "prompt": "The SHA-256 hash differs from the publisher. What next?",
-        "choices": [
-          "Do not run it; obtain a verified copy",
-          "Rename and open it"
-        ],
-        "answer": 0,
-        "explanation": "Different hashes mean the bytes differ."
-      }
-    ]
-  },
-  {
-    "kind": "challenges",
-    "title": "Network Security",
-    "body": "Read the situation and select the best response.",
-    "status": "published",
-    "points": 15,
-    "position": 4,
-    "questions": [
-      {
-        "prompt": "How do you reduce router exposure?",
-        "choices": [
-          "Enable remote access for everyone",
-          "Update firmware and disable unused remote access"
-        ],
-        "answer": 1,
-        "explanation": "Reduce exposed services and fix known weaknesses."
-      }
-    ]
-  },
-  {
-    "kind": "challenges",
-    "title": "Cyber Threat Detection",
-    "body": "Read the situation and select the best response.",
-    "status": "published",
-    "points": 20,
-    "position": 5,
-    "questions": [
-      {
-        "prompt": "Hundreds of failed sign-ins in a minute suggest what?",
-        "choices": [
-          "Brute-force attack",
-          "Routine backup"
-        ],
-        "answer": 0,
-        "explanation": "Repeated guesses indicate a password attack."
-      }
-    ]
-  },
-  {
-    "kind": "challenges",
-    "title": "Incident Response",
-    "body": "Read the situation and select the best response.",
-    "status": "published",
-    "points": 20,
-    "position": 6,
-    "questions": [
-      {
-        "prompt": "A ransomware demand appears. What first?",
-        "choices": [
-          "Keep the computer connected",
-          "Isolate it and notify the security team"
-        ],
-        "answer": 1,
-        "explanation": "Isolation limits spread."
-      }
-    ]
-  },
-  {
-    "kind": "simulations",
-    "title": "Suspicious Network Activity",
-    "body": "Training log: 247 failed SSH authentication attempts from an unknown address. Investigate the incident and choose a response.",
-    "status": "published",
-    "points": 20,
-    "position": 1,
-    "questions": [
-      {
-        "prompt": "Hundreds of failed sign-ins in a minute suggest what?",
-        "choices": [
-          "Brute-force attack",
-          "Routine backup"
-        ],
-        "answer": 0,
-        "explanation": "Repeated guesses indicate a password attack."
-      }
-    ]
-  },
-  {
-    "kind": "simulations",
-    "title": "Phishing Investigation",
-    "body": "Evidence: an unexpected urgent email from support@account-verify.invalid requests your password through a link.",
-    "status": "published",
-    "points": 20,
-    "position": 2,
-    "questions": [
-      {
-        "prompt": "What should you do?",
-        "choices": [
-          "Follow the link",
-          "Report the message and verify through the official site"
-        ],
-        "answer": 1,
-        "explanation": "Verify requests through a trusted channel."
-      }
-    ]
-  },
-  {
-    "kind": "simulations",
-    "title": "Malware Detection",
-    "body": "An unknown process starts automatically and contacts an unfamiliar domain. Investigate this simulated endpoint alert without executing the suspicious file.",
-    "status": "published",
-    "points": 30,
-    "position": 3,
-    "difficulty": "Intermediate",
-    "questions": [{"prompt": "What should you do first?", "choices": ["Open the suspicious file", "Isolate the endpoint and preserve logs"], "answer": 1, "explanation": "Isolation limits spread while preserving evidence."}]
-  },
-  {
-    "kind": "simulations",
-    "title": "Password Attack",
-    "body": "Hundreds of failed sign-ins are followed by a successful login from an unfamiliar location. The account owner does not recognize the activity.",
-    "status": "published",
-    "points": 30,
-    "position": 4,
-    "difficulty": "Intermediate",
-    "questions": [{"prompt": "How should you contain this suspected compromise?", "choices": ["Revoke sessions, reset the password, and enable MFA", "Ignore the successful login"], "answer": 0, "explanation": "Revoke access and secure the account before investigating the login history."}]
-  },
-  {
-    "kind": "simulations",
-    "title": "Security Incident Response",
-    "body": "Training workstations display a ransom demand and shared files are becoming inaccessible. Your team has an incident response plan and tested offline backups.",
-    "status": "published",
-    "points": 40,
-    "position": 5,
-    "difficulty": "Advanced",
-    "questions": [{"prompt": "What should the team do first?", "choices": ["Reconnect affected machines", "Isolate affected systems and activate the incident response plan"], "answer": 1, "explanation": "Contain the incident, preserve evidence, and coordinate recovery using verified backups."}]
-  },
-  {
-    "kind": "simulations",
-    "title": "System Security",
-    "body": "A training server exposes an unused administration service, has overdue security updates, and uses a shared administrator account.",
-    "status": "published",
-    "points": 40,
-    "position": 6,
-    "difficulty": "Advanced",
-    "questions": [{"prompt": "Which plan best reduces risk?", "choices": ["Disable unused services, apply tested updates, and enforce least privilege", "Hide the server name and keep the shared account"], "answer": 0, "explanation": "Reduce the attack surface, address vulnerabilities, and limit permissions."}]
-  },
-  {
-    "kind": "quizzes",
-    "title": "Cybersecurity knowledge check",
-    "body": "Review the core security concepts.",
-    "status": "published",
-    "points": 60,
-    "position": 1,
-    "questions": [
-      {
-        "prompt": "Which address is suspicious?",
-        "choices": [
-          "https://accounts.example.com",
-          "https://example.com.verify-account.invalid/login"
-        ],
-        "answer": 1,
-        "explanation": "The second address belongs to verify-account.invalid."
-      },
-      {
-        "prompt": "Which practice is strongest?",
-        "choices": [
-          "Reuse one password",
-          "Use a unique random password and a password manager"
-        ],
-        "answer": 1,
-        "explanation": "Unique passwords reduce the impact of a breach."
-      },
-      {
-        "prompt": "The SHA-256 hash differs from the publisher. What next?",
-        "choices": [
-          "Do not run it; obtain a verified copy",
-          "Rename and open it"
-        ],
-        "answer": 0,
-        "explanation": "Different hashes mean the bytes differ."
-      },
-      {
-        "prompt": "How do you reduce router exposure?",
-        "choices": [
-          "Enable remote access for everyone",
-          "Update firmware and disable unused remote access"
-        ],
-        "answer": 1,
-        "explanation": "Reduce exposed services and fix known weaknesses."
-      },
-      {
-        "prompt": "Hundreds of failed sign-ins in a minute suggest what?",
-        "choices": [
-          "Brute-force attack",
-          "Routine backup"
-        ],
-        "answer": 0,
-        "explanation": "Repeated guesses indicate a password attack."
-      },
-      {
-        "prompt": "A ransomware demand appears. What first?",
-        "choices": [
-          "Keep the computer connected",
-          "Isolate it and notify the security team"
-        ],
-        "answer": 1,
-        "explanation": "Isolation limits spread."
-      }
-    ]
-  },
-  {
     "kind": "labs",
     "title": "URL Safety practice",
     "body": "Practice the decision before moving to a simulation.",
@@ -418,6 +162,2846 @@
         ],
         "answer": 1,
         "explanation": "Reduce exposed services and fix known weaknesses."
+      }
+    ]
+  },
+  {
+    "kind": "simulations",
+    "title": "Suspicious Network Activity",
+    "description": "Advanced cyber range: SSH intrusion",
+    "body": "Advanced incident exercise: SSH intrusion. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 1,
+    "difficulty": "Intermediate",
+    "category": "SSH intrusion",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: SSH intrusion. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "auth.log",
+          "content": "09:10 src=203.0.113.45 host=web-01 status=failed count=247\n09:12 src=203.0.113.45 host=web-01 user=deploy status=success\n09:15 src=10.10.0.25 host=web-01 user=ops status=success approved=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read auth.log",
+          "output": "09:10 src=203.0.113.45 host=web-01 status=failed count=247\n09:12 src=203.0.113.45 host=web-01 user=deploy status=success\n09:15 src=10.10.0.25 host=web-01 user=ops status=success approved=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify 203.0.113.45",
+          "output": "Indicator correlated with the incident: 203.0.113.45"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset web-01",
+          "output": "Affected scope recorded: web-01"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve auth.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "block 203.0.113.45",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "rotate deploy",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "A successful deploy login followed the failures. Preserve the log, block the source and rotate the compromised account.",
+      "report": {
+        "indicator": "203.0.113.45",
+        "asset": "web-01"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "URL Safety",
+    "description": "Hands-on investigation: URL Safety",
+    "body": "Independent investigation: Credential phishing. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 1,
+    "difficulty": "Intermediate",
+    "category": "SSH intrusion",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Credential phishing. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "mail.eml",
+          "content": "From: payroll@payroll-check.invalid\nTo: alex@example.com\nMessage-ID: CM-204\nLink: https://payroll-check.invalid/verify\nGateway: SPF=fail DMARC=fail\nBrowser: alex did not submit credentials; clicked=false\nOfficial payroll: payroll.example.com"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read mail.eml",
+          "output": "From: payroll@payroll-check.invalid\nTo: alex@example.com\nMessage-ID: CM-204\nLink: https://payroll-check.invalid/verify\nGateway: SPF=fail DMARC=fail\nBrowser: alex submitted credentials at 09:22\nOfficial payroll: payroll.example.com"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify payroll-check.invalid",
+          "output": "Indicator correlated with the incident: payroll-check.invalid"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset alex",
+          "output": "Affected scope recorded: alex"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve mail.eml",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "quarantine CM-204",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Block the confirmed malicious destination",
+          "command": "block payroll-check.invalid",
+          "output": "Malicious destination blocked in the simulated gateway."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "The real destination is payroll-check.invalid. Quarantine the message and block the destination; the evidence shows no credential submission.",
+      "report": {
+        "indicator": "payroll-check.invalid",
+        "asset": "alex"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Phishing Investigation",
+    "description": "Advanced cyber range: Credential phishing",
+    "body": "Advanced incident exercise: Credential phishing. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 2,
+    "difficulty": "Intermediate",
+    "category": "Credential phishing",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Credential phishing. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "mail.eml",
+          "content": "From: payroll@payroll-check.invalid\nTo: alex@example.com\nMessage-ID: CM-204\nLink: https://payroll-check.invalid/verify\nGateway: SPF=fail DMARC=fail\nBrowser: alex submitted credentials at 09:22\nOfficial payroll: payroll.example.com"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read mail.eml",
+          "output": "From: payroll@payroll-check.invalid\nTo: alex@example.com\nMessage-ID: CM-204\nLink: https://payroll-check.invalid/verify\nGateway: SPF=fail DMARC=fail\nBrowser: alex submitted credentials at 09:22\nOfficial payroll: payroll.example.com"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify payroll-check.invalid",
+          "output": "Indicator correlated with the incident: payroll-check.invalid"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset alex",
+          "output": "Affected scope recorded: alex"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve mail.eml",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "quarantine CM-204",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "revoke alex",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "The user submitted credentials; quarantining the message alone does not revoke the stolen session.",
+      "report": {
+        "indicator": "payroll-check.invalid",
+        "asset": "alex"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Password Security",
+    "description": "Hands-on investigation: Password Security",
+    "body": "Independent investigation: Account takeover. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 2,
+    "difficulty": "Intermediate",
+    "category": "Credential phishing",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Account takeover. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "identity.log",
+          "content": "09:00 user=sam failures=183 source=198.51.100.27\n09:05 user=sam login=success MFA=disabled session=S-83\n09:07 user=sam role_added=admin actor=S-83\n09:08 user=lee login=success MFA=pass approved=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read identity.log",
+          "output": "09:00 user=sam failures=183 source=198.51.100.27\n09:05 user=sam login=success MFA=disabled session=S-83\n09:07 user=sam role_added=admin actor=S-83\n09:08 user=lee login=success MFA=pass approved=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify S-83",
+          "output": "Indicator correlated with the incident: S-83"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset sam",
+          "output": "Affected scope recorded: sam"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve identity.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "revoke S-83",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "remove-role sam admin",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "The attacker created an admin role. Session revocation and privilege cleanup are both required.",
+      "report": {
+        "indicator": "S-83",
+        "asset": "sam"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Malware Detection",
+    "description": "Advanced cyber range: Endpoint persistence",
+    "body": "Advanced incident exercise: Endpoint persistence. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 3,
+    "difficulty": "Intermediate",
+    "category": "Endpoint persistence",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Endpoint persistence. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "endpoint.log",
+          "content": "host=ws-07 parent=mail.exe child=invoice.exe\n09:20 path=Temp/invoice.exe hash=7af92c\n09:21 persistence=Run/UpdateHelper target=invoice.exe\n09:22 dst=beacon.invalid interval=60s\nhost=ws-08 process=updater.exe signed=true approved=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read endpoint.log",
+          "output": "host=ws-07 parent=mail.exe child=invoice.exe\n09:20 path=Temp/invoice.exe hash=7af92c\n09:21 persistence=Run/UpdateHelper target=invoice.exe\n09:22 dst=beacon.invalid interval=60s\nhost=ws-08 process=updater.exe signed=true approved=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify 7af92c",
+          "output": "Indicator correlated with the incident: 7af92c"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset ws-07",
+          "output": "Affected scope recorded: ws-07"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve endpoint.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "isolate ws-07",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "remove Run/UpdateHelper",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Correlate the process tree, hash and persistence entry. Isolate before removing persistence.",
+      "report": {
+        "indicator": "7af92c",
+        "asset": "ws-07"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "File Hashing",
+    "description": "Hands-on investigation: File Hashing",
+    "body": "Independent investigation: Endpoint persistence. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 3,
+    "difficulty": "Intermediate",
+    "category": "Endpoint persistence",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Endpoint persistence. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "endpoint.log",
+          "content": "host=ws-07 parent=mail.exe child=invoice.exe\n09:20 path=Temp/invoice.exe hash=7af92c\n09:21 persistence=Run/UpdateHelper target=invoice.exe\n09:22 dst=beacon.invalid interval=60s\nhost=ws-08 process=updater.exe signed=true approved=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read endpoint.log",
+          "output": "host=ws-07 parent=mail.exe child=invoice.exe\n09:20 path=Temp/invoice.exe hash=7af92c\n09:21 persistence=Run/UpdateHelper target=invoice.exe\n09:22 dst=beacon.invalid interval=60s\nhost=ws-08 process=updater.exe signed=true approved=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify 7af92c",
+          "output": "Indicator correlated with the incident: 7af92c"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset ws-07",
+          "output": "Affected scope recorded: ws-07"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve endpoint.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "isolate ws-07",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "remove Run/UpdateHelper",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Correlate the process tree, hash and persistence entry. Isolate before removing persistence.",
+      "report": {
+        "indicator": "7af92c",
+        "asset": "ws-07"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Password Attack",
+    "description": "Advanced cyber range: Account takeover",
+    "body": "Advanced incident exercise: Account takeover. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 4,
+    "difficulty": "Advanced",
+    "category": "Account takeover",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Account takeover. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "identity.log",
+          "content": "09:00 user=sam failures=183 source=198.51.100.27\n09:05 user=sam login=success MFA=disabled session=S-83\n09:07 user=sam role_added=admin actor=S-83\n09:08 user=lee login=success MFA=pass approved=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read identity.log",
+          "output": "09:00 user=sam failures=183 source=198.51.100.27\n09:05 user=sam login=success MFA=disabled session=S-83\n09:07 user=sam role_added=admin actor=S-83\n09:08 user=lee login=success MFA=pass approved=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify S-83",
+          "output": "Indicator correlated with the incident: S-83"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset sam",
+          "output": "Affected scope recorded: sam"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve identity.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "revoke S-83",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "remove-role sam admin",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "The attacker created an admin role. Session revocation and privilege cleanup are both required.",
+      "report": {
+        "indicator": "S-83",
+        "asset": "sam"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Network Security",
+    "description": "Hands-on investigation: Network Security",
+    "body": "Independent investigation: SSH intrusion. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 4,
+    "difficulty": "Advanced",
+    "category": "Account takeover",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: SSH intrusion. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "auth.log",
+          "content": "09:10 src=203.0.113.45 host=web-01 status=failed count=247\n09:12 src=203.0.113.45 host=web-01 user=deploy status=success\n09:15 src=10.10.0.25 host=web-01 user=ops status=success approved=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read auth.log",
+          "output": "09:10 src=203.0.113.45 host=web-01 status=failed count=247\n09:12 src=203.0.113.45 host=web-01 user=deploy status=success\n09:15 src=10.10.0.25 host=web-01 user=ops status=success approved=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify 203.0.113.45",
+          "output": "Indicator correlated with the incident: 203.0.113.45"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset web-01",
+          "output": "Affected scope recorded: web-01"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve auth.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "block 203.0.113.45",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "rotate deploy",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "A successful deploy login followed the failures. Preserve the log, block the source and rotate the compromised account.",
+      "report": {
+        "indicator": "203.0.113.45",
+        "asset": "web-01"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Security Incident Response",
+    "description": "Advanced cyber range: Ransomware containment",
+    "body": "Advanced incident exercise: Ransomware containment. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 5,
+    "difficulty": "Advanced",
+    "category": "Ransomware containment",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Ransomware containment. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "files.log",
+          "content": "09:31 host=ws-12 rename_count=800 extension=.locked\n09:32 host=ws-13 rename_count=640 extension=.locked\nshare=finance access=write\nbackup=B-041 offline=true tested=true date=before-incident\nbackup=B-042 offline=false date=during-incident"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read files.log",
+          "output": "09:31 host=ws-12 rename_count=800 extension=.locked\n09:32 host=ws-13 rename_count=640 extension=.locked\nshare=finance access=write\nbackup=B-041 offline=true tested=true date=before-incident\nbackup=B-042 offline=false date=during-incident"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify B-041",
+          "output": "Indicator correlated with the incident: B-041"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset finance",
+          "output": "Affected scope recorded: finance"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve files.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "isolate-group ws-12,ws-13",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "restore finance B-041",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Both hosts must be contained before restoring the finance share from the tested clean offline backup.",
+      "report": {
+        "indicator": "B-041",
+        "asset": "finance"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Cyber Threat Detection",
+    "description": "Hands-on investigation: Cyber Threat Detection",
+    "body": "Independent investigation: Outbound data theft. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 5,
+    "difficulty": "Advanced",
+    "category": "Ransomware containment",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Outbound data theft. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "proxy.log",
+          "content": "10:10 host=ws-21 file=customer-export.csv read=true\n10:12 host=ws-21 dst=upload-drop.invalid bytes=4294967296 approved=false\n10:13 host=backup-01 dst=vault.example.com approved=true bytes=8589934592"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read proxy.log",
+          "output": "10:10 host=ws-21 file=customer-export.csv read=true\n10:12 host=ws-21 dst=upload-drop.invalid bytes=4294967296 approved=false\n10:13 host=backup-01 dst=vault.example.com approved=true bytes=8589934592"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify upload-drop.invalid",
+          "output": "Indicator correlated with the incident: upload-drop.invalid"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset ws-21",
+          "output": "Affected scope recorded: ws-21"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve proxy.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "block upload-drop.invalid",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "isolate ws-21",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "The smaller transfer is suspicious because it is unapproved and follows sensitive file access.",
+      "report": {
+        "indicator": "upload-drop.invalid",
+        "asset": "ws-21"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "System Security",
+    "description": "Advanced cyber range: Server hardening",
+    "body": "Advanced incident exercise: Server hardening. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 6,
+    "difficulty": "Advanced",
+    "category": "Server hardening",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Server hardening. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "services.txt",
+          "content": "host=app-02\n23/tcp telnet enabled unused=true\n443/tcp https required=true\npatch=SEC-42 status=missing staged_test=pass\naccount=shared-admin operators=3\nbackup=prechange verified=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read services.txt",
+          "output": "host=app-02\n23/tcp telnet enabled unused=true\n443/tcp https required=true\npatch=SEC-42 status=missing staged_test=pass\naccount=shared-admin operators=3\nbackup=prechange verified=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify 23",
+          "output": "Indicator correlated with the incident: 23"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset app-02",
+          "output": "Affected scope recorded: app-02"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve services.txt",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "disable app-02 telnet",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "patch app-02 SEC-42",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Close the unused cleartext service and apply the tested patch while preserving required HTTPS.",
+      "report": {
+        "indicator": "23",
+        "asset": "app-02"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Incident Response",
+    "description": "Hands-on investigation: Incident Response",
+    "body": "Independent investigation: Multi-stage breach. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 6,
+    "difficulty": "Advanced",
+    "category": "Server hardening",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Multi-stage breach. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "timeline.log",
+          "content": "08:50 host=erp-01 user=svc-erp session=S-91 source=198.51.100.80\n08:56 host=erp-01 persistence=Job-17 actor=S-91\n09:10 host=erp-01 dst=drop.invalid upload=2GB\n09:12 host=erp-02 health=normal\nrebuild=ERP-BASE verified=true backup=ERP-070 clean=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read timeline.log",
+          "output": "08:50 host=erp-01 user=svc-erp session=S-91 source=198.51.100.80\n08:56 host=erp-01 persistence=Job-17 actor=S-91\n09:10 host=erp-01 dst=drop.invalid upload=2GB\n09:12 host=erp-02 health=normal\nrebuild=ERP-BASE verified=true backup=ERP-070 clean=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify S-91",
+          "output": "Indicator correlated with the incident: S-91"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset erp-01",
+          "output": "Affected scope recorded: erp-01"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve timeline.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "isolate erp-01",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "rebuild erp-01 ERP-BASE",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Link the login, persistence and upload into one incident, isolate the affected ERP host and validate the clean rebuild.",
+      "report": {
+        "indicator": "S-91",
+        "asset": "erp-01"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Data Exfiltration",
+    "description": "Advanced cyber range: Outbound data theft",
+    "body": "Advanced incident exercise: Outbound data theft. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 7,
+    "difficulty": "Advanced",
+    "category": "Outbound data theft",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Outbound data theft. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "proxy.log",
+          "content": "10:10 host=ws-21 file=customer-export.csv read=true\n10:12 host=ws-21 dst=upload-drop.invalid bytes=4294967296 approved=false\n10:13 host=backup-01 dst=vault.example.com approved=true bytes=8589934592"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read proxy.log",
+          "output": "10:10 host=ws-21 file=customer-export.csv read=true\n10:12 host=ws-21 dst=upload-drop.invalid bytes=4294967296 approved=false\n10:13 host=backup-01 dst=vault.example.com approved=true bytes=8589934592"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify upload-drop.invalid",
+          "output": "Indicator correlated with the incident: upload-drop.invalid"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset ws-21",
+          "output": "Affected scope recorded: ws-21"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve proxy.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "block upload-drop.invalid",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "isolate ws-21",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "The smaller transfer is suspicious because it is unapproved and follows sensitive file access.",
+      "report": {
+        "indicator": "upload-drop.invalid",
+        "asset": "ws-21"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Phishing Analysis",
+    "description": "Hands-on investigation: Phishing Analysis",
+    "body": "Independent investigation: Credential phishing. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 7,
+    "difficulty": "Advanced",
+    "category": "Outbound data theft",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Credential phishing. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "mail.eml",
+          "content": "From: payroll@payroll-check.invalid\nTo: alex@example.com\nMessage-ID: CM-204\nLink: https://payroll-check.invalid/verify\nGateway: SPF=fail DMARC=fail\nBrowser: alex submitted credentials at 09:22\nOfficial payroll: payroll.example.com"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read mail.eml",
+          "output": "From: payroll@payroll-check.invalid\nTo: alex@example.com\nMessage-ID: CM-204\nLink: https://payroll-check.invalid/verify\nGateway: SPF=fail DMARC=fail\nBrowser: alex submitted credentials at 09:22\nOfficial payroll: payroll.example.com"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify payroll-check.invalid",
+          "output": "Indicator correlated with the incident: payroll-check.invalid"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset alex",
+          "output": "Affected scope recorded: alex"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve mail.eml",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "quarantine CM-204",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "revoke alex",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "The user submitted credentials; quarantining the message alone does not revoke the stolen session.",
+      "report": {
+        "indicator": "payroll-check.invalid",
+        "asset": "alex"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Web Application Incident",
+    "description": "Advanced cyber range: Injection investigation",
+    "body": "Advanced incident exercise: Injection investigation. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 8,
+    "difficulty": "Advanced",
+    "category": "Injection investigation",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Injection investigation. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "web.log",
+          "content": "request=R-81 path=/search query=unexpected-SQL status=500\nrequest=R-81 db_audit=unusual-read account=webapp\nrequest=R-82 path=/health status=200\nbuild=web-19 query_binding=concatenation\nfix=web-20 query_binding=parameterized regression=pass"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read web.log",
+          "output": "request=R-81 path=/search query=unexpected-SQL status=500\nrequest=R-81 db_audit=unusual-read account=webapp\nrequest=R-82 path=/health status=200\nbuild=web-19 query_binding=concatenation\nfix=web-20 query_binding=parameterized regression=pass"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify R-81",
+          "output": "Indicator correlated with the incident: R-81"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset webapp",
+          "output": "Affected scope recorded: webapp"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve web.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "restrict-route /search",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "deploy web-20",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Correlate request R-81 with the database audit, contain the route, then deploy the tested parameterized-query build.",
+      "report": {
+        "indicator": "R-81",
+        "asset": "webapp"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Access Control",
+    "description": "Hands-on investigation: Access Control",
+    "body": "Independent investigation: remove stale access from a departed contractor while preserving legitimate access.",
+    "status": "published",
+    "points": 150,
+    "position": 8,
+    "difficulty": "Advanced",
+    "category": "Injection investigation",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: remove stale access from a departed contractor while preserving legitimate access.",
+      "files": [
+        {
+          "name": "access.csv",
+          "content": "user=contractor-7 status=departed role=admin service=design-portal\nuser=editor-2 status=active role=editor approved=true\npolicy=least-privilege"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Departed users must have sessions and roles removed. Retain access audit evidence."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the access audit",
+          "command": "read access.csv",
+          "output": "user=contractor-7 status=departed role=admin service=design-portal\nuser=editor-2 status=active role=editor approved=true\npolicy=least-privilege"
+        },
+        {
+          "id": "identify",
+          "label": "Identify the excessive privilege",
+          "command": "identify admin",
+          "output": "Departed account retains administrator privilege."
+        },
+        {
+          "id": "asset",
+          "label": "Identify the account to remediate",
+          "command": "asset contractor-7",
+          "output": "Affected account recorded."
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve the access audit",
+          "command": "preserve access.csv",
+          "output": "Access audit preserved."
+        },
+        {
+          "id": "contain",
+          "label": "Revoke the departed account session",
+          "command": "revoke contractor-7",
+          "output": "Sessions revoked."
+        },
+        {
+          "id": "recover",
+          "label": "Remove the excessive role",
+          "command": "remove-role contractor-7 admin",
+          "output": "Admin role removed; active editor unchanged."
+        },
+        {
+          "id": "verify",
+          "label": "Verify least privilege",
+          "command": "verify",
+          "output": "PASS: departed account blocked; active editor remains available."
+        }
+      ],
+      "debrief": "The departed contractor retained admin access. Revoke sessions and remove the unnecessary role while preserving audit evidence.",
+      "report": {
+        "indicator": "admin",
+        "asset": "contractor-7"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Cloud Access Exposure",
+    "description": "Advanced cyber range: Public storage exposure",
+    "body": "Advanced incident exercise: Public storage exposure. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 9,
+    "difficulty": "Advanced",
+    "category": "Public storage exposure",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Public storage exposure. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "cloud-audit.log",
+          "content": "bucket=training-records policy=public-read changed_by=svc-import\nobject=staff.csv access=anonymous time=11:02\nbucket=public-assets policy=public-read approved=true\nrole=svc-import privilege=policy-admin required=false"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read cloud-audit.log",
+          "output": "bucket=training-records policy=public-read changed_by=svc-import\nobject=staff.csv access=anonymous time=11:02\nbucket=public-assets policy=public-read approved=true\nrole=svc-import privilege=policy-admin required=false"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify staff.csv",
+          "output": "Indicator correlated with the incident: staff.csv"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset training-records",
+          "output": "Affected scope recorded: training-records"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve cloud-audit.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "private training-records",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "revoke-role svc-import policy-admin",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Restrict the affected bucket and remove the unnecessary policy administration privilege.",
+      "report": {
+        "indicator": "staff.csv",
+        "asset": "training-records"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Backup Recovery",
+    "description": "Hands-on investigation: Backup Recovery",
+    "body": "Independent investigation: Ransomware containment. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 9,
+    "difficulty": "Advanced",
+    "category": "Public storage exposure",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Ransomware containment. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "files.log",
+          "content": "09:31 host=ws-12 rename_count=800 extension=.locked\n09:32 host=ws-13 rename_count=640 extension=.locked\nshare=finance access=write\nbackup=B-041 offline=true tested=true date=before-incident\nbackup=B-042 offline=false date=during-incident"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read files.log",
+          "output": "09:31 host=ws-12 rename_count=800 extension=.locked\n09:32 host=ws-13 rename_count=640 extension=.locked\nshare=finance access=write\nbackup=B-041 offline=true tested=true date=before-incident\nbackup=B-042 offline=false date=during-incident"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify B-041",
+          "output": "Indicator correlated with the incident: B-041"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset finance",
+          "output": "Affected scope recorded: finance"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve files.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "isolate-group ws-12,ws-13",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "restore finance B-041",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Both hosts must be contained before restoring the finance share from the tested clean offline backup.",
+      "report": {
+        "indicator": "B-041",
+        "asset": "finance"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "simulations",
+    "title": "Incident Command Exercise",
+    "description": "Advanced cyber range: Multi-stage breach",
+    "body": "Advanced incident exercise: Multi-stage breach. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 200,
+    "position": 10,
+    "difficulty": "Advanced",
+    "category": "Multi-stage breach",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Advanced incident exercise: Multi-stage breach. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "timeline.log",
+          "content": "08:50 host=erp-01 user=svc-erp session=S-91 source=198.51.100.80\n08:56 host=erp-01 persistence=Job-17 actor=S-91\n09:10 host=erp-01 dst=drop.invalid upload=2GB\n09:12 host=erp-02 health=normal\nrebuild=ERP-BASE verified=true backup=ERP-070 clean=true"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read timeline.log",
+          "output": "08:50 host=erp-01 user=svc-erp session=S-91 source=198.51.100.80\n08:56 host=erp-01 persistence=Job-17 actor=S-91\n09:10 host=erp-01 dst=drop.invalid upload=2GB\n09:12 host=erp-02 health=normal\nrebuild=ERP-BASE verified=true backup=ERP-070 clean=true"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify S-91",
+          "output": "Indicator correlated with the incident: S-91"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset erp-01",
+          "output": "Affected scope recorded: erp-01"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve timeline.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "isolate erp-01",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "rebuild erp-01 ERP-BASE",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Link the login, persistence and upload into one incident, isolate the affected ERP host and validate the clean rebuild.",
+      "report": {
+        "indicator": "S-91",
+        "asset": "erp-01"
+      },
+      "guided": true
+    }
+  },
+  {
+    "kind": "challenges",
+    "title": "Cloud Security",
+    "description": "Hands-on investigation: Cloud Security",
+    "body": "Independent investigation: Public storage exposure. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+    "status": "published",
+    "points": 150,
+    "position": 10,
+    "difficulty": "Advanced",
+    "category": "Multi-stage breach",
+    "objectives": "Investigate, preserve, contain, remediate and verify.",
+    "questions": [],
+    "range": {
+      "version": 1,
+      "brief": "Independent investigation: Public storage exposure. Identify the affected asset and the decisive indicator, preserve evidence, apply the response and verify recovery.",
+      "files": [
+        {
+          "name": "cloud-audit.log",
+          "content": "bucket=training-records policy=public-read changed_by=svc-import\nobject=staff.csv access=anonymous time=11:02\nbucket=public-assets policy=public-read approved=true\nrole=svc-import privilege=policy-admin required=false"
+        },
+        {
+          "name": "baseline.txt",
+          "content": "Only approved activity is permitted. Preserve evidence before response changes. Verify service health after remediation."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "read",
+          "label": "Inspect the primary evidence",
+          "command": "read cloud-audit.log",
+          "output": "bucket=training-records policy=public-read changed_by=svc-import\nobject=staff.csv access=anonymous time=11:02\nbucket=public-assets policy=public-read approved=true\nrole=svc-import privilege=policy-admin required=false"
+        },
+        {
+          "id": "identify",
+          "label": "Record the decisive indicator",
+          "command": "identify staff.csv",
+          "output": "Indicator correlated with the incident: staff.csv"
+        },
+        {
+          "id": "asset",
+          "label": "Identify the affected asset or account",
+          "command": "asset training-records",
+          "output": "Affected scope recorded: training-records"
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve an evidence snapshot",
+          "command": "preserve cloud-audit.log",
+          "output": "Evidence snapshot retained with its original timestamps."
+        },
+        {
+          "id": "contain",
+          "label": "Contain the incident",
+          "command": "private training-records",
+          "output": "Simulated containment applied. Threat activity stopped; evidence retained."
+        },
+        {
+          "id": "recover",
+          "label": "Apply targeted remediation",
+          "command": "revoke-role svc-import policy-admin",
+          "output": "Simulated remediation applied. Required services retained."
+        },
+        {
+          "id": "verify",
+          "label": "Run recovery validation",
+          "command": "verify",
+          "output": "PASS: threat activity stopped; remediation verified; required services healthy."
+        }
+      ],
+      "debrief": "Restrict the affected bucket and remove the unnecessary policy administration privilege.",
+      "report": {
+        "indicator": "staff.csv",
+        "asset": "training-records"
+      },
+      "guided": false
+    }
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 01: Cybersecurity Fundamentals - Knowledge Check",
+    "description": "Lesson 01 - Cybersecurity Fundamentals. Check the core concepts.",
+    "body": "Review Lesson 01: Cybersecurity Fundamentals, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 1,
+    "questions": [
+      {
+        "prompt": "Which CIA goal limits access to authorized people?",
+        "choices": [
+          "Availability",
+          "Confidentiality"
+        ],
+        "answer": 1,
+        "explanation": "Confidentiality protects information from unauthorized disclosure."
+      },
+      {
+        "prompt": "Which CIA goal protects against unauthorized changes?",
+        "choices": [
+          "Integrity",
+          "Confidentiality"
+        ],
+        "answer": 0,
+        "explanation": "Integrity concerns accuracy and unauthorized modification."
+      },
+      {
+        "prompt": "Which CIA goal keeps a service usable when needed?",
+        "choices": [
+          "Integrity",
+          "Availability"
+        ],
+        "answer": 1,
+        "explanation": "Availability supports timely access to systems and data."
+      },
+      {
+        "prompt": "What is a vulnerability?",
+        "choices": [
+          "A weakness that could be exploited",
+          "A confirmed attack in every case"
+        ],
+        "answer": 0,
+        "explanation": "A weakness creates potential exposure; it is not itself proof of an incident."
+      },
+      {
+        "prompt": "What is a threat?",
+        "choices": [
+          "An approved backup copy",
+          "A potential cause of harm"
+        ],
+        "answer": 1,
+        "explanation": "A threat could exploit a weakness and cause harm."
+      },
+      {
+        "prompt": "What does defense in depth use?",
+        "choices": [
+          "Multiple complementary safeguards",
+          "One safeguard for all risks"
+        ],
+        "answer": 0,
+        "explanation": "Layers reduce dependence on a single control."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 01: Cybersecurity Fundamentals - Applied Scenarios",
+    "description": "Lesson 01 - Cybersecurity Fundamentals. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 01: Cybersecurity Fundamentals, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 2,
+    "questions": [
+      {
+        "prompt": "A student reads another student's private record. Which goal failed?",
+        "choices": [
+          "Confidentiality",
+          "Availability"
+        ],
+        "answer": 0,
+        "explanation": "Unauthorized viewing exposes private information."
+      },
+      {
+        "prompt": "An attacker edits examination marks. Which goal failed?",
+        "choices": [
+          "Availability",
+          "Integrity"
+        ],
+        "answer": 1,
+        "explanation": "Unauthorized changes damage the trustworthiness of records."
+      },
+      {
+        "prompt": "A portal is unreachable during registration. Which goal is affected?",
+        "choices": [
+          "Availability",
+          "Confidentiality"
+        ],
+        "answer": 0,
+        "explanation": "The authorized users cannot access the service."
+      },
+      {
+        "prompt": "A suspicious alert appears. What should an analyst do?",
+        "choices": [
+          "Assume every alert proves a breach",
+          "Check evidence and context"
+        ],
+        "answer": 1,
+        "explanation": "Alerts require validation before conclusions are drawn."
+      },
+      {
+        "prompt": "An employee needs read-only access. What permission fits?",
+        "choices": [
+          "Read-only access to required records",
+          "Administrator access to all records"
+        ],
+        "answer": 0,
+        "explanation": "Least privilege limits access to the work required."
+      },
+      {
+        "prompt": "An organization installs a firewall. What else is needed?",
+        "choices": [
+          "No further controls",
+          "Updates, access controls and user awareness"
+        ],
+        "answer": 1,
+        "explanation": "A firewall is one part of a layered security program."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 02: Password Security - Knowledge Check",
+    "description": "Lesson 02 - Password Security. Check the core concepts.",
+    "body": "Review Lesson 02: Password Security, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 3,
+    "questions": [
+      {
+        "prompt": "Which password practice reduces cross-account compromise?",
+        "choices": [
+          "Reuse one strong password everywhere",
+          "Use a unique password per account"
+        ],
+        "answer": 1,
+        "explanation": "Unique passwords prevent one leaked secret from unlocking other accounts."
+      },
+      {
+        "prompt": "What does a password manager help create?",
+        "choices": [
+          "Unique random passwords",
+          "One shared password for a whole team"
+        ],
+        "answer": 0,
+        "explanation": "A manager can generate and store distinct passwords."
+      },
+      {
+        "prompt": "What is multi-factor authentication?",
+        "choices": [
+          "Entering one password twice",
+          "Verification using different factor types"
+        ],
+        "answer": 1,
+        "explanation": "Different factor types add protection beyond one secret."
+      },
+      {
+        "prompt": "Which is a knowledge factor?",
+        "choices": [
+          "A password",
+          "A hardware security key"
+        ],
+        "answer": 0,
+        "explanation": "A password is something you know."
+      },
+      {
+        "prompt": "What describes credential stuffing?",
+        "choices": [
+          "Encrypting backups",
+          "Trying leaked credentials on other services"
+        ],
+        "answer": 1,
+        "explanation": "Attackers exploit password reuse with known credential pairs."
+      },
+      {
+        "prompt": "How should a recovery code be handled?",
+        "choices": [
+          "Store it securely with controlled access",
+          "Publish it beside your username"
+        ],
+        "answer": 0,
+        "explanation": "Recovery codes can provide access when other factors are unavailable."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 02: Password Security - Applied Scenarios",
+    "description": "Lesson 02 - Password Security. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 02: Password Security, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 4,
+    "questions": [
+      {
+        "prompt": "Your reused password appears in a breach. What should you change?",
+        "choices": [
+          "All accounts using that password",
+          "Only your display name"
+        ],
+        "answer": 0,
+        "explanation": "Every account sharing the exposed password is at risk."
+      },
+      {
+        "prompt": "You receive an MFA prompt you did not request. What should you do?",
+        "choices": [
+          "Approve it to stop notifications",
+          "Deny it and report the attempt"
+        ],
+        "answer": 1,
+        "explanation": "Unexpected prompts can indicate an attempted account takeover."
+      },
+      {
+        "prompt": "A caller asks for your one-time code. What should you do?",
+        "choices": [
+          "Refuse and verify through a trusted channel",
+          "Give it to anyone claiming to be support"
+        ],
+        "answer": 0,
+        "explanation": "A code may authorize access and should not be disclosed to an unexpected caller."
+      },
+      {
+        "prompt": "A team shares one administrator password. What improves accountability?",
+        "choices": [
+          "A shorter shared password",
+          "Individual accounts with appropriate permissions"
+        ],
+        "answer": 1,
+        "explanation": "Individual accounts make access attributable and easier to revoke."
+      },
+      {
+        "prompt": "An account may be compromised. Is a password reset alone always enough?",
+        "choices": [
+          "No; review and revoke active sessions too",
+          "Yes; all sessions always end automatically"
+        ],
+        "answer": 0,
+        "explanation": "Existing tokens or sessions may remain valid after a reset."
+      },
+      {
+        "prompt": "A password contains your birthday and name. What is the concern?",
+        "choices": [
+          "It is safe because it contains numbers",
+          "It may be predictable from public information"
+        ],
+        "answer": 1,
+        "explanation": "Personal details make guessing easier."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 03: Phishing and Social Engineering - Knowledge Check",
+    "description": "Lesson 03 - Phishing and Social Engineering. Check the core concepts.",
+    "body": "Review Lesson 03: Phishing and Social Engineering, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 5,
+    "questions": [
+      {
+        "prompt": "What is phishing primarily designed to exploit?",
+        "choices": [
+          "Only physical disk failure",
+          "Trust and human decision making"
+        ],
+        "answer": 1,
+        "explanation": "Phishing uses deceptive messages to influence actions."
+      },
+      {
+        "prompt": "What is smishing?",
+        "choices": [
+          "Phishing through text messages",
+          "A method of secure backup"
+        ],
+        "answer": 0,
+        "explanation": "Smishing uses SMS or similar text messaging."
+      },
+      {
+        "prompt": "What is vishing?",
+        "choices": [
+          "Encrypting a voice recording",
+          "Phishing through voice calls"
+        ],
+        "answer": 1,
+        "explanation": "Vishing uses spoken deception to obtain actions or information."
+      },
+      {
+        "prompt": "What is spear phishing?",
+        "choices": [
+          "A targeted deceptive message",
+          "Any routine bulk newsletter"
+        ],
+        "answer": 0,
+        "explanation": "Targeted messages may use details about a person or organization."
+      },
+      {
+        "prompt": "Does HTTPS prove that a website is trustworthy?",
+        "choices": [
+          "Yes; every HTTPS site is legitimate",
+          "No; a deceptive site can also use HTTPS"
+        ],
+        "answer": 1,
+        "explanation": "HTTPS protects the connection but does not establish honest intent."
+      },
+      {
+        "prompt": "What should you inspect in a suspicious link?",
+        "choices": [
+          "Its actual destination domain",
+          "Only its visible button text"
+        ],
+        "answer": 0,
+        "explanation": "Displayed text can conceal a different destination."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 03: Phishing and Social Engineering - Applied Scenarios",
+    "description": "Lesson 03 - Phishing and Social Engineering. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 03: Phishing and Social Engineering, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 6,
+    "questions": [
+      {
+        "prompt": "A bank email threatens closure in ten minutes. What should you do?",
+        "choices": [
+          "Use a known bank contact or official app",
+          "Sign in through the email link immediately"
+        ],
+        "answer": 0,
+        "explanation": "Independent verification avoids relying on an untrusted message."
+      },
+      {
+        "prompt": "A manager requests an unusual urgent payment. What verifies the request?",
+        "choices": [
+          "Replying to the same suspicious message",
+          "A callback using a previously known number"
+        ],
+        "answer": 1,
+        "explanation": "A separate trusted channel helps detect impersonation."
+      },
+      {
+        "prompt": "A QR code opens an unexpected login page. What should you do?",
+        "choices": [
+          "Verify the domain before entering information",
+          "Trust it because QR codes cannot hide links"
+        ],
+        "answer": 0,
+        "explanation": "QR codes can encode malicious destinations."
+      },
+      {
+        "prompt": "You entered credentials on a suspected fake site. What should you do?",
+        "choices": [
+          "Delete the message and take no other action",
+          "Report it, reset credentials and revoke sessions"
+        ],
+        "answer": 1,
+        "explanation": "Credential exposure requires account containment as well as reporting."
+      },
+      {
+        "prompt": "An unexpected attachment claims to be an invoice. What is safest?",
+        "choices": [
+          "Verify the sender through a trusted channel",
+          "Open it to discover whether it is safe"
+        ],
+        "answer": 0,
+        "explanation": "Opening unknown attachments can expose the device to malware."
+      },
+      {
+        "prompt": "A support caller asks you to install remote access software. What next?",
+        "choices": [
+          "Install it because the caller knows your name",
+          "Verify the request through official support"
+        ],
+        "answer": 1,
+        "explanation": "Public information is not reliable proof of identity."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 04: Malware and Ransomware - Knowledge Check",
+    "description": "Lesson 04 - Malware and Ransomware. Check the core concepts.",
+    "body": "Review Lesson 04: Malware and Ransomware, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 7,
+    "questions": [
+      {
+        "prompt": "What is malware?",
+        "choices": [
+          "Every program that runs slowly",
+          "Software intended for harmful or unauthorized actions"
+        ],
+        "answer": 1,
+        "explanation": "Malware is defined by malicious behavior or purpose."
+      },
+      {
+        "prompt": "What does ransomware commonly do?",
+        "choices": [
+          "Encrypt or block access and demand payment",
+          "Guarantee a clean backup"
+        ],
+        "answer": 0,
+        "explanation": "Ransomware disrupts access and may also involve data theft."
+      },
+      {
+        "prompt": "What is a Trojan?",
+        "choices": [
+          "A guarantee that a download is safe",
+          "Malware disguised as legitimate software"
+        ],
+        "answer": 1,
+        "explanation": "A Trojan relies on a misleading appearance or purpose."
+      },
+      {
+        "prompt": "What is spyware designed to do?",
+        "choices": [
+          "Collect information without appropriate authorization",
+          "Improve backup retention"
+        ],
+        "answer": 0,
+        "explanation": "Spyware monitors or gathers information covertly."
+      },
+      {
+        "prompt": "Why apply security updates?",
+        "choices": [
+          "To ensure all future attacks are impossible",
+          "To fix known weaknesses"
+        ],
+        "answer": 1,
+        "explanation": "Updates reduce known exposure but cannot eliminate every risk."
+      },
+      {
+        "prompt": "Why test backups?",
+        "choices": [
+          "To confirm restoration works",
+          "To make containment unnecessary"
+        ],
+        "answer": 0,
+        "explanation": "Backup usefulness depends on recoverability and integrity."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 04: Malware and Ransomware - Applied Scenarios",
+    "description": "Lesson 04 - Malware and Ransomware. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 04: Malware and Ransomware, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 8,
+    "questions": [
+      {
+        "prompt": "An attachment launches an unknown process. What should you do?",
+        "choices": [
+          "Report and isolate according to the response plan",
+          "Run the process again to confirm the alert"
+        ],
+        "answer": 0,
+        "explanation": "Containment limits exposure while investigators assess evidence."
+      },
+      {
+        "prompt": "A ransom message appears on a shared workstation. What is the priority?",
+        "choices": [
+          "Keep shared drives connected for convenience",
+          "Contain the affected system and notify responders"
+        ],
+        "answer": 1,
+        "explanation": "Containment helps limit further spread and damage."
+      },
+      {
+        "prompt": "A file is unsigned. Does that alone prove it is malware?",
+        "choices": [
+          "No; assess behavior and other evidence",
+          "Yes; every unsigned file is malicious"
+        ],
+        "answer": 0,
+        "explanation": "A missing signature is an indicator that needs context."
+      },
+      {
+        "prompt": "Files return to normal after a reboot. Is recovery proven?",
+        "choices": [
+          "Yes; visible symptoms are the only evidence needed",
+          "No; check persistence and validate the system"
+        ],
+        "answer": 1,
+        "explanation": "Persistence can survive a reboot and symptoms can disappear temporarily."
+      },
+      {
+        "prompt": "A clean offline backup exists. When should restoration proceed?",
+        "choices": [
+          "After containment and checks on the recovery environment",
+          "While malware is still encrypting the same destination"
+        ],
+        "answer": 0,
+        "explanation": "Restoring into an active infection risks renewed damage."
+      },
+      {
+        "prompt": "An endpoint is rebuilt. What should happen before normal use?",
+        "choices": [
+          "Reconnect it without checks",
+          "Validate patches, access and monitoring"
+        ],
+        "answer": 1,
+        "explanation": "Recovery validation reduces the chance of reintroducing the incident."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 05: Network Security - Knowledge Check",
+    "description": "Lesson 05 - Network Security. Check the core concepts.",
+    "body": "Review Lesson 05: Network Security, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 9,
+    "questions": [
+      {
+        "prompt": "What does a firewall primarily control?",
+        "choices": [
+          "The truth of every email message",
+          "Traffic according to configured rules"
+        ],
+        "answer": 1,
+        "explanation": "Firewalls allow or deny traffic using policy rules."
+      },
+      {
+        "prompt": "What does DNS do?",
+        "choices": [
+          "Resolves names to related network records",
+          "Encrypts every file on a device"
+        ],
+        "answer": 0,
+        "explanation": "DNS supports mapping domain names to addresses and other records."
+      },
+      {
+        "prompt": "What does network segmentation help limit?",
+        "choices": [
+          "The need for all monitoring",
+          "Unnecessary communication and lateral movement"
+        ],
+        "answer": 1,
+        "explanation": "Boundaries can reduce the scope of compromise."
+      },
+      {
+        "prompt": "What does a VPN protect most directly?",
+        "choices": [
+          "Traffic through its encrypted tunnel",
+          "Every action on every website"
+        ],
+        "answer": 0,
+        "explanation": "A VPN protects the tunnel but does not make destinations inherently safe."
+      },
+      {
+        "prompt": "Which protocol protects web traffic in transit?",
+        "choices": [
+          "Plain HTTP",
+          "HTTPS"
+        ],
+        "answer": 1,
+        "explanation": "HTTPS uses TLS to protect the connection."
+      },
+      {
+        "prompt": "Which Wi-Fi configuration is safer?",
+        "choices": [
+          "Modern WPA2 or WPA3 with a strong secret",
+          "An open network for private internal systems"
+        ],
+        "answer": 0,
+        "explanation": "Strong authentication and encryption reduce wireless exposure."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 05: Network Security - Applied Scenarios",
+    "description": "Lesson 05 - Network Security. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 05: Network Security, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 10,
+    "questions": [
+      {
+        "prompt": "An unused remote administration service is internet-facing. What should you do?",
+        "choices": [
+          "Disable or restrict it after checking dependencies",
+          "Leave it exposed because it is rarely used"
+        ],
+        "answer": 0,
+        "explanation": "Unused exposed services expand the attack surface."
+      },
+      {
+        "prompt": "A guest device needs internet access. Where should it connect?",
+        "choices": [
+          "The unrestricted internal server network",
+          "A separate guest network"
+        ],
+        "answer": 1,
+        "explanation": "Guest segmentation reduces access to internal resources."
+      },
+      {
+        "prompt": "Logs show repeated failures followed by a success. What should you investigate?",
+        "choices": [
+          "Possible compromise and the successful session",
+          "Only the failures because success is always legitimate"
+        ],
+        "answer": 0,
+        "explanation": "A success after repeated failures may be significant."
+      },
+      {
+        "prompt": "A router still uses its factory administrator password. What should change?",
+        "choices": [
+          "Only change its display name",
+          "Set a unique administrator secret"
+        ],
+        "answer": 1,
+        "explanation": "A public or common default secret makes administration easier to compromise."
+      },
+      {
+        "prompt": "An unknown device joins the internal network. What should you do?",
+        "choices": [
+          "Investigate and apply the approved access policy",
+          "Ignore it until users complain"
+        ],
+        "answer": 0,
+        "explanation": "Unexpected devices may introduce unauthorized access."
+      },
+      {
+        "prompt": "A firewall rule blocks a required service. What is the best fix?",
+        "choices": [
+          "Disable the entire firewall",
+          "Allow only the required source, destination and port"
+        ],
+        "answer": 1,
+        "explanation": "Narrow rules restore needed access without removing all protection."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 06: Web Security - Knowledge Check",
+    "description": "Lesson 06 - Web Security. Check the core concepts.",
+    "body": "Review Lesson 06: Web Security, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 11,
+    "questions": [
+      {
+        "prompt": "What is authentication?",
+        "choices": [
+          "Deciding every permission after login",
+          "Verifying an identity"
+        ],
+        "answer": 1,
+        "explanation": "Authentication establishes who the user is."
+      },
+      {
+        "prompt": "What is authorization?",
+        "choices": [
+          "Checking whether an identity may perform an action",
+          "Checking password length only"
+        ],
+        "answer": 0,
+        "explanation": "Authorization enforces permissions on resources and actions."
+      },
+      {
+        "prompt": "What helps prevent SQL injection?",
+        "choices": [
+          "Building queries by concatenating raw user input",
+          "Parameterized database queries"
+        ],
+        "answer": 1,
+        "explanation": "Parameters separate values from query structure."
+      },
+      {
+        "prompt": "What helps prevent cross-site scripting?",
+        "choices": [
+          "Context-appropriate output encoding",
+          "Trusting all text received from a form"
+        ],
+        "answer": 0,
+        "explanation": "Encoding prevents data from being interpreted as executable content in that context."
+      },
+      {
+        "prompt": "What helps defend state-changing requests against CSRF?",
+        "choices": [
+          "Using a hidden button alone",
+          "Validated CSRF tokens with appropriate session protections"
+        ],
+        "answer": 1,
+        "explanation": "CSRF defenses verify requests in the context of the user's session."
+      },
+      {
+        "prompt": "What does a Secure cookie attribute do?",
+        "choices": [
+          "Restricts cookie transmission to HTTPS",
+          "Encrypts the entire database"
+        ],
+        "answer": 0,
+        "explanation": "The attribute limits transmission to secure connections."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 06: Web Security - Applied Scenarios",
+    "description": "Lesson 06 - Web Security. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 06: Web Security, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 12,
+    "questions": [
+      {
+        "prompt": "Changing a record ID reveals another user's invoice. What is missing?",
+        "choices": [
+          "Server-side authorization on that record",
+          "A larger logo on the page"
+        ],
+        "answer": 0,
+        "explanation": "Every requested object needs an access check."
+      },
+      {
+        "prompt": "An application hides its admin button. Is that sufficient authorization?",
+        "choices": [
+          "Yes; hidden controls cannot be bypassed",
+          "No; the server must enforce permission checks"
+        ],
+        "answer": 1,
+        "explanation": "Clients can be modified or requests sent directly."
+      },
+      {
+        "prompt": "An error page exposes a database password. What should happen?",
+        "choices": [
+          "Remove the exposure and rotate the secret",
+          "Only change the page color"
+        ],
+        "answer": 0,
+        "explanation": "Exposed credentials need revocation or rotation as well as removal."
+      },
+      {
+        "prompt": "A user logs out of a sensitive application. What should the server do?",
+        "choices": [
+          "Only hide the user's name",
+          "Invalidate the relevant session"
+        ],
+        "answer": 1,
+        "explanation": "A valid server session could still authorize requests."
+      },
+      {
+        "prompt": "Where should security testing occur?",
+        "choices": [
+          "Within explicit authorization and scope",
+          "On any public website that seems vulnerable"
+        ],
+        "answer": 0,
+        "explanation": "Testing requires permission for the target and activity."
+      },
+      {
+        "prompt": "A patch fixes injection. What should be tested?",
+        "choices": [
+          "Only whether the home page loads",
+          "Security behavior and required application functions"
+        ],
+        "answer": 1,
+        "explanation": "Regression checks assess whether the fix works without breaking necessary behavior."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 07: Cryptography - Knowledge Check",
+    "description": "Lesson 07 - Cryptography. Check the core concepts.",
+    "body": "Review Lesson 07: Cryptography, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 13,
+    "questions": [
+      {
+        "prompt": "What is encryption designed to provide?",
+        "choices": [
+          "Automatic removal of malware",
+          "Confidentiality using a key"
+        ],
+        "answer": 1,
+        "explanation": "Encryption transforms data so access depends on appropriate key material."
+      },
+      {
+        "prompt": "What characterizes symmetric encryption?",
+        "choices": [
+          "A shared secret key for encryption and decryption",
+          "A public key with no secret material"
+        ],
+        "answer": 0,
+        "explanation": "Symmetric systems depend on securely sharing and protecting the secret."
+      },
+      {
+        "prompt": "What characterizes asymmetric cryptography?",
+        "choices": [
+          "The same public password for everyone",
+          "A related public and private key pair"
+        ],
+        "answer": 1,
+        "explanation": "Public and private keys serve different cryptographic roles."
+      },
+      {
+        "prompt": "What is a cryptographic hash?",
+        "choices": [
+          "A fixed-length digest of input data",
+          "A reversible encoding of the original file"
+        ],
+        "answer": 0,
+        "explanation": "Hashes summarize data and are not designed for reversing to the input."
+      },
+      {
+        "prompt": "Is Base64 encryption?",
+        "choices": [
+          "Yes; it keeps data secret without a key",
+          "No; it is an encoding"
+        ],
+        "answer": 1,
+        "explanation": "Encoding changes representation without providing secrecy."
+      },
+      {
+        "prompt": "What does a digital signature help verify?",
+        "choices": [
+          "Origin and integrity with a trusted key",
+          "That software contains no vulnerabilities"
+        ],
+        "answer": 0,
+        "explanation": "A valid signature does not guarantee safe behavior."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 07: Cryptography - Applied Scenarios",
+    "description": "Lesson 07 - Cryptography. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 07: Cryptography, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 14,
+    "questions": [
+      {
+        "prompt": "A download hash differs from a trusted publisher's hash. What should you do?",
+        "choices": [
+          "Do not run it; obtain a verified copy",
+          "Rename the file and run it"
+        ],
+        "answer": 0,
+        "explanation": "Different hashes indicate different bytes."
+      },
+      {
+        "prompt": "A private signing key is exposed. What is appropriate?",
+        "choices": [
+          "Publish additional copies",
+          "Revoke or replace it through the key-management process"
+        ],
+        "answer": 1,
+        "explanation": "An exposed signing key can enable impersonation."
+      },
+      {
+        "prompt": "A certificate warning appears on a login site. What should you do?",
+        "choices": [
+          "Stop and verify through a trusted route",
+          "Ignore it because the page looks familiar"
+        ],
+        "answer": 0,
+        "explanation": "The warning may indicate an untrusted or mismatched connection identity."
+      },
+      {
+        "prompt": "Encrypted data and its key are shared in one public post. Is secrecy preserved?",
+        "choices": [
+          "Yes; ciphertext is always secret",
+          "No; recipients can use the published key"
+        ],
+        "answer": 1,
+        "explanation": "Protection depends on controlling the key as well as the encrypted data."
+      },
+      {
+        "prompt": "Two files have the same filename. Does that prove matching contents?",
+        "choices": [
+          "No; compare verified cryptographic hashes",
+          "Yes; filenames uniquely identify file bytes"
+        ],
+        "answer": 0,
+        "explanation": "Names can remain the same while contents change."
+      },
+      {
+        "prompt": "A lost laptop stores sensitive files. Which prior measure reduces disclosure risk?",
+        "choices": [
+          "A custom desktop wallpaper",
+          "Disk encryption with protected keys"
+        ],
+        "answer": 1,
+        "explanation": "Disk encryption helps protect data at rest when its keys remain secure."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 08: Data Privacy - Knowledge Check",
+    "description": "Lesson 08 - Data Privacy. Check the core concepts.",
+    "body": "Review Lesson 08: Data Privacy, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 15,
+    "questions": [
+      {
+        "prompt": "What is personal data?",
+        "choices": [
+          "Only a person's password",
+          "Information related to an identifiable person"
+        ],
+        "answer": 1,
+        "explanation": "Many identifiers and linked records can be personal data."
+      },
+      {
+        "prompt": "What is data minimization?",
+        "choices": [
+          "Collecting only what is needed for a defined purpose",
+          "Collecting everything for possible future use"
+        ],
+        "answer": 0,
+        "explanation": "Limiting collection reduces unnecessary exposure."
+      },
+      {
+        "prompt": "How does privacy differ from security?",
+        "choices": [
+          "Privacy concerns only firewall rules",
+          "Privacy includes appropriate use and sharing of data"
+        ],
+        "answer": 1,
+        "explanation": "Security safeguards information; privacy also concerns how it is handled."
+      },
+      {
+        "prompt": "What is a retention policy for?",
+        "choices": [
+          "Keeping data only as long as required for its purpose",
+          "Keeping all personal data indefinitely"
+        ],
+        "answer": 0,
+        "explanation": "Retention rules support controlled storage and disposal."
+      },
+      {
+        "prompt": "What does least privilege mean for personal records?",
+        "choices": [
+          "Access for every employee",
+          "Access only for authorized work needs"
+        ],
+        "answer": 1,
+        "explanation": "Restricted access reduces unnecessary disclosure."
+      },
+      {
+        "prompt": "Does replacing names with IDs always anonymize data?",
+        "choices": [
+          "No; linked information may identify people",
+          "Yes; an ID can never be linked back"
+        ],
+        "answer": 0,
+        "explanation": "Pseudonymized records may remain identifiable."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 08: Data Privacy - Applied Scenarios",
+    "description": "Lesson 08 - Data Privacy. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 08: Data Privacy, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 16,
+    "questions": [
+      {
+        "prompt": "A flashlight app requests contacts access. What should you do?",
+        "choices": [
+          "Question or deny permission unrelated to its purpose",
+          "Approve every request automatically"
+        ],
+        "answer": 0,
+        "explanation": "Permissions should match the functionality actually needed."
+      },
+      {
+        "prompt": "A spreadsheet of student details is public. What should happen?",
+        "choices": [
+          "Rename it while leaving public access enabled",
+          "Restrict access and report the exposure"
+        ],
+        "answer": 1,
+        "explanation": "Containment requires changing access, not merely the name."
+      },
+      {
+        "prompt": "A service only needs age eligibility. What reduces data collection?",
+        "choices": [
+          "Collect an eligibility result where appropriate",
+          "Collect a full unrelated identity profile"
+        ],
+        "answer": 0,
+        "explanation": "Minimization favors collecting the least information needed."
+      },
+      {
+        "prompt": "You share a document with an external collaborator. What is safer?",
+        "choices": [
+          "An unrestricted public edit link",
+          "Specific recipient access with limited permissions"
+        ],
+        "answer": 1,
+        "explanation": "Targeted permissions reduce unintended access and modification."
+      },
+      {
+        "prompt": "A sensitive dataset is no longer required. What should guide disposal?",
+        "choices": [
+          "Approved retention and secure deletion procedures",
+          "Leaving unused copies on shared drives"
+        ],
+        "answer": 0,
+        "explanation": "Controlled disposal reduces unnecessary long-term exposure."
+      },
+      {
+        "prompt": "An analytics table omits names but includes rare location histories. What remains possible?",
+        "choices": [
+          "Guaranteed anonymity",
+          "Re-identification using linked information"
+        ],
+        "answer": 1,
+        "explanation": "Distinctive patterns may identify people even without names."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 09: Incident Response - Knowledge Check",
+    "description": "Lesson 09 - Incident Response. Check the core concepts.",
+    "body": "Review Lesson 09: Incident Response, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 17,
+    "questions": [
+      {
+        "prompt": "What is the purpose of incident response?",
+        "choices": [
+          "Guarantee no alert will ever occur",
+          "Limit harm and restore trusted operations"
+        ],
+        "answer": 1,
+        "explanation": "Organized response supports effective investigation and recovery."
+      },
+      {
+        "prompt": "What supports preparation?",
+        "choices": [
+          "Roles, playbooks, contacts and tested backups",
+          "Waiting for an incident before assigning anyone"
+        ],
+        "answer": 0,
+        "explanation": "Preparation makes coordinated action faster and clearer."
+      },
+      {
+        "prompt": "What is triage?",
+        "choices": [
+          "Deleting all logs immediately",
+          "Assessing evidence, scope and priority"
+        ],
+        "answer": 1,
+        "explanation": "Triage determines what needs urgent attention and why."
+      },
+      {
+        "prompt": "Why preserve evidence?",
+        "choices": [
+          "To support investigation and defensible findings",
+          "To delay containment in every situation"
+        ],
+        "answer": 0,
+        "explanation": "Evidence supports analysis while responders manage urgent risk."
+      },
+      {
+        "prompt": "What is containment?",
+        "choices": [
+          "Proving all root causes are removed",
+          "Limiting ongoing impact and spread"
+        ],
+        "answer": 1,
+        "explanation": "Containment reduces damage while further work continues."
+      },
+      {
+        "prompt": "What is eradication?",
+        "choices": [
+          "Removing the cause and persistence of compromise",
+          "Only changing the incident title"
+        ],
+        "answer": 0,
+        "explanation": "Eradication addresses malicious components and enabling weaknesses."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 09: Incident Response - Applied Scenarios",
+    "description": "Lesson 09 - Incident Response. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 09: Incident Response, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 18,
+    "questions": [
+      {
+        "prompt": "A suspicious host uploads confidential data. What response fits?",
+        "choices": [
+          "Contain it under the plan and preserve relevant logs",
+          "Wait until every record is confirmed stolen"
+        ],
+        "answer": 0,
+        "explanation": "Ongoing harm can require prompt containment with evidence preservation."
+      },
+      {
+        "prompt": "An incident time is recorded. What else helps correlate logs?",
+        "choices": [
+          "Only the analyst's first name",
+          "Timezone and consistent clock context"
+        ],
+        "answer": 1,
+        "explanation": "Time context prevents errors when building a timeline."
+      },
+      {
+        "prompt": "A manager wants an exact breach count before investigation finishes. What should you communicate?",
+        "choices": [
+          "Verified facts, uncertainty and next steps",
+          "An invented precise number"
+        ],
+        "answer": 0,
+        "explanation": "Communication should distinguish confirmed findings from estimates."
+      },
+      {
+        "prompt": "A machine is restored from backup. What confirms recovery?",
+        "choices": [
+          "The absence of a visible ransom message alone",
+          "Validation of cleanliness, services and monitoring"
+        ],
+        "answer": 1,
+        "explanation": "Recovery needs evidence that threats and required operations are addressed."
+      },
+      {
+        "prompt": "An incident is resolved. What should happen next?",
+        "choices": [
+          "Review lessons and improve controls",
+          "Delete every response record"
+        ],
+        "answer": 0,
+        "explanation": "Post-incident review helps reduce repeat failures."
+      },
+      {
+        "prompt": "Two alerts share a user, host and close timestamps. What should investigators consider?",
+        "choices": [
+          "Treating the alerts as unrelated by default",
+          "A linked incident timeline"
+        ],
+        "answer": 1,
+        "explanation": "Correlation can reveal a sequence of attacker actions."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 10: Cybersecurity Best Practices - Knowledge Check",
+    "description": "Lesson 10 - Cybersecurity Best Practices. Check the core concepts.",
+    "body": "Review Lesson 10: Cybersecurity Best Practices, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 19,
+    "questions": [
+      {
+        "prompt": "What is a sound security approach?",
+        "choices": [
+          "Depend on one product for every problem",
+          "Combine people, processes and technical controls"
+        ],
+        "answer": 1,
+        "explanation": "Complementary measures address different sources of risk."
+      },
+      {
+        "prompt": "What makes patch management effective?",
+        "choices": [
+          "Prioritization, testing and timely deployment",
+          "Ignoring updates for internet-facing systems"
+        ],
+        "answer": 0,
+        "explanation": "Managed updates reduce exposure while considering operational impact."
+      },
+      {
+        "prompt": "Which backup practice is stronger?",
+        "choices": [
+          "One untested copy on the same exposed device",
+          "Tested backups with protected or offline copies"
+        ],
+        "answer": 1,
+        "explanation": "Independent recoverable copies improve resilience."
+      },
+      {
+        "prompt": "What should you do with unused accounts?",
+        "choices": [
+          "Disable or remove them through the approved process",
+          "Leave them active forever"
+        ],
+        "answer": 0,
+        "explanation": "Unused accounts create unnecessary access paths."
+      },
+      {
+        "prompt": "How should suspicious activity be handled?",
+        "choices": [
+          "Conceal it to avoid inconvenience",
+          "Report it through the established channel"
+        ],
+        "answer": 1,
+        "explanation": "Timely reporting supports a faster response."
+      },
+      {
+        "prompt": "What is a key professional testing requirement?",
+        "choices": [
+          "Explicit permission and defined scope",
+          "Testing any system that is reachable"
+        ],
+        "answer": 0,
+        "explanation": "Authorized scope separates legitimate testing from unauthorized activity."
+      }
+    ]
+  },
+  {
+    "kind": "quizzes",
+    "title": "Lesson 10: Cybersecurity Best Practices - Applied Scenarios",
+    "description": "Lesson 10 - Cybersecurity Best Practices. Apply the lesson to realistic situations.",
+    "body": "Review Lesson 10: Cybersecurity Best Practices, then answer all six questions. Feedback explains each answer. All six must be correct to complete this quiz.",
+    "status": "published",
+    "points": 60,
+    "position": 20,
+    "questions": [
+      {
+        "prompt": "You begin a new project handling private data. What should come first?",
+        "choices": [
+          "Define access, data needs and safeguards",
+          "Collect all available data without a purpose"
+        ],
+        "answer": 0,
+        "explanation": "Security and privacy requirements should shape the design."
+      },
+      {
+        "prompt": "A critical account supports MFA but it is disabled. What improves protection?",
+        "choices": [
+          "Only change the account avatar",
+          "Enable an appropriate MFA method"
+        ],
+        "answer": 1,
+        "explanation": "MFA adds protection against password-only compromise."
+      },
+      {
+        "prompt": "A vendor update arrives through an unexpected message. What should you do?",
+        "choices": [
+          "Verify it through the vendor's trusted channel",
+          "Run the attachment because it says update"
+        ],
+        "answer": 0,
+        "explanation": "Attackers can impersonate software update notifications."
+      },
+      {
+        "prompt": "A colleague leaves the organization. What should be reviewed?",
+        "choices": [
+          "Only the spelling of their display name",
+          "Accounts, sessions, roles and shared access"
+        ],
+        "answer": 1,
+        "explanation": "Offboarding must remove remaining access paths."
+      },
+      {
+        "prompt": "A backup restored successfully once a year ago. What is still needed?",
+        "choices": [
+          "Regular recovery tests and current backup checks",
+          "Assuming it will always work"
+        ],
+        "answer": 0,
+        "explanation": "Changes in systems and data can affect restoration."
+      },
+      {
+        "prompt": "After completing Cyber Master, how should learning continue?",
+        "choices": [
+          "Assume security knowledge never needs refreshing",
+          "Practice safely and review emerging risks through trusted sources"
+        ],
+        "answer": 1,
+        "explanation": "Ongoing practice and learning maintain useful security skills."
       }
     ]
   }
