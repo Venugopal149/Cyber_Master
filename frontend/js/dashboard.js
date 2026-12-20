@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.addEventListener("click", () => {
 
             window.location.href =
-                "challenges.html";
+                "/CHALLENGES/challenges.html";
 
         });
 
