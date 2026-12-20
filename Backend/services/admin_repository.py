@@ -48,7 +48,7 @@ def normalize(cursor, kind, row):
     return dict(id=row['id'], kind=kind, title=row['title'], body=meta.get('body',body or ''),
                 status=meta.get('status','published' if row['is_active'] else 'archived'),
                 points=int(row.get('points',meta.get('points',10)) or 0), position=int(row.get('order_number',meta.get('position',row['id']))),
-                questions=questions, description=row.get('short_description',row.get('description','')) or '',
+                questions=questions, range=meta.get('range'), description=row.get('short_description',row.get('description','')) or '',
                 difficulty=row.get('difficulty','Beginner'), category=row.get('category','') or '',
                 threat_level=row.get('threat_level','Medium'), objectives=row.get('objectives','') or '',
                 instructions=row.get('instructions','') or '', hints=row.get('hints',3), deleted=meta.get('deleted',False))
@@ -101,6 +101,7 @@ def save(cursor, item, item_id=None):
         cursor.execute('UPDATE '+TABLES[kind]+' SET '+','.join(k+'=%s' for k in values)+' WHERE id=%s',(*values.values(),item_id))
     # Keep flexible editor metadata in the existing override table, not another database.
     extra={key:item[key] for key in ('body','status','points','position','questions')}
+    if item.get('range'): extra['range']=item['range']
     cursor.execute('INSERT INTO content_overrides(kind,item_id,content) VALUES(%s,%s,%s) ON DUPLICATE KEY UPDATE content=VALUES(content)',
                    (kind,item_id,json.dumps(extra)))
     if kind=='quizzes':
