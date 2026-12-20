@@ -94,10 +94,17 @@ def validate(data):
             raise ValueError('Select a correct answer for every question.')
         if not isinstance(q.get('explanation',''),str) or len(q.get('explanation',''))>3000:
             raise ValueError('Explanation must be text, up to 3000 characters.')
-    if data['kind']!='lessons' and data['status']=='published' and not questions:
+    range_value=None
+    if data.get('range') is not None:
+        from services.range_validation import validate_range
+        range_value=validate_range(data['range'],data['kind'])
+    if data['kind']!='lessons' and data['status']=='published' and not questions and not range_value:
         raise ValueError('Published activities need at least one question.')
     result={key:data[key] for key in ('kind','title','status','points','position')}
     result.update(title=data['title'].strip(),body=data.get('body',''),questions=questions)
+    if range_value:
+        result['range']=range_value
+        result['questions']=[]
     for key,limit in [('description',5000),('category',100),('objectives',5000),('instructions',5000)]:
         value=data.get(key,'')
         if not isinstance(value,str) or len(value)>limit:raise ValueError(f'{key} must be text, up to {limit} characters.')
@@ -127,7 +134,10 @@ def save_content(kind=None,item_id=None):
             repo.audit(cursor,session['user_id'],'content.remove',f'{kind}/{item_id}')
             return jsonify(success=True)
         try:
-            item=validate(request.get_json(silent=True))
+            payload=request.get_json(silent=True)
+            if item_id is not None and isinstance(payload,dict) and 'range' not in payload and existing.get('range'):
+                payload['range']=existing['range']
+            item=validate(payload)
             if kind and item['kind']!=kind:raise ValueError('Content cannot move between sections.')
         except ValueError as error:return jsonify(error=str(error)),400
         item_id=repo.save(cursor,item,item_id)
@@ -138,6 +148,10 @@ def save_content(kind=None,item_id=None):
 def public_item(item):
     item=dict(item)
     item['questions']=[dict(prompt=q['prompt'],choices=q['choices']) for q in item['questions']]
+    if item.get('range'):
+        item['range']=dict(item['range'])
+        item['range']['tasks']=[dict(id=t['id'],label=t['label'],**({'command':t['command']} if item['range'].get('guided') else {})) for t in item['range']['tasks']]
+        item['range'].pop('report',None)
     item.pop('deleted',None)
     return item
 
@@ -159,11 +173,24 @@ def submit(kind,item_id):
     with repo.database() as cursor:
         item=repo.get_content(cursor,kind,item_id)
         if not item or item['deleted'] or item['status']!='published':return jsonify(error='Activity unavailable.'),404
-        answers=data.get('answers',[])
-        if not isinstance(answers,list) or len(answers)!=len(item['questions']) or any(type(a) is not int or not 0<=a<len(q['choices']) for a,q in zip(answers,item['questions'])):
-            return jsonify(error='Answer every question using a valid choice.'),400
-        results=[dict(correct=a==q['answer'],explanation=q.get('explanation','')) for a,q in zip(answers,item['questions'])]
-        passed=all(r['correct'] for r in results)
+        if item.get('range'):
+            spec=item['range']; commands=data.get('commands',[])
+            expected=[t['command'].casefold() for t in spec['tasks']]
+            if not isinstance(commands,list) or len(commands)>100 or any(not isinstance(c,str) or len(c)>500 for c in commands):
+                return jsonify(error='Send a valid command transcript.'),400
+            completed=0
+            for command in commands:
+                if completed<len(expected) and command.strip().casefold()==expected[completed]: completed+=1
+            report=data.get('report',{})
+            valid_report=isinstance(report,dict) and all(isinstance(report.get(k),str) and report[k].strip().casefold()==v.casefold() for k,v in spec['report'].items())
+            passed=completed==len(expected) and valid_report
+            results=[dict(correct=passed,explanation=spec['debrief'] if passed else 'Finish the investigation in order and submit the affected asset and decisive indicator.')]
+        else:
+            answers=data.get('answers',[])
+            if not isinstance(answers,list) or len(answers)!=len(item['questions']) or any(type(a) is not int or not 0<=a<len(q['choices']) for a,q in zip(answers,item['questions'])):
+                return jsonify(error='Answer every question using a valid choice.'),400
+            results=[dict(correct=a==q['answer'],explanation=q.get('explanation','')) for a,q in zip(answers,item['questions'])]
+            passed=all(r['correct'] for r in results)
         awarded=repo.record_completion(cursor,user['id'],item) if passed and user else False
     return jsonify(passed=passed,score=item['points'] if passed else 0,awarded=awarded,saved=bool(user),results=results)
 
@@ -217,3 +244,30 @@ def reports():
 def audit():
     with repo.database() as cursor:
         return jsonify(events=repo.rows(cursor,'SELECT a.id,a.action,a.target,a.created_at,u.username FROM audit_events a LEFT JOIN users u ON u.id=a.actor_id ORDER BY a.id DESC LIMIT 200'))
+
+@admin_bp.post('/api/content/<kind>/<int:item_id>/command')
+def range_command(kind,item_id):
+    if kind not in ('simulations','challenges'): return jsonify(error='Unknown range.'),404
+    data=request.get_json(silent=True)
+    if not isinstance(data,dict): return jsonify(error='Send a command.'),400
+    command=data.get('command',''); transcript=data.get('commands',[])
+    if not isinstance(command,str) or len(command)>500 or not isinstance(transcript,list) or len(transcript)>100 or any(not isinstance(c,str) or len(c)>500 for c in transcript):
+        return jsonify(error='Invalid command transcript.'),400
+    with repo.database() as cursor:
+        item=repo.get_content(cursor,kind,item_id)
+    if not item or item['deleted'] or item['status']!='published' or not item.get('range'): return jsonify(error='Range unavailable.'),404
+    spec=item['range']; tasks=spec['tasks']; stage=0
+    for c in transcript:
+        if stage<len(tasks) and c.strip().casefold()==tasks[stage]['command'].casefold(): stage+=1
+    command=command.strip(); lowered=command.casefold()
+    accepted=False
+    if lowered=='help':
+        output='Commands: files, read <file>, identify <indicator>, asset <name>, preserve <file>, verify. Response syntax: block <source-or-domain>; quarantine <message-id>; revoke <session-or-account>; isolate <host>; isolate-group <host1,host2>; disable <host> <service>; restrict-route <path>; private <bucket>; rotate <account>; remove <persistence-entry>; remove-role <account> <role>; restore <share> <backup>; patch <host> <patch-id>; deploy <build>; revoke-role <account> <role>; rebuild <host> <image>. Use evidence values as arguments. All actions are fictional.'
+    elif lowered=='files': output='\n'.join(f['name'] for f in spec['files'])
+    elif stage<len(tasks) and lowered==tasks[stage]['command'].casefold():
+        output=tasks[stage]['output']; stage+=1; accepted=True
+    elif lowered.startswith('read '):
+        found=next((f for f in spec['files'] if f['name'].casefold()==lowered[5:]),None)
+        output=found['content'] if found else 'No such evidence file. Run files.'
+    else: output='Action rejected: review the evidence and complete the current objective first. No state changed.'
+    return jsonify(output=output,accepted=accepted,completed=stage,total=len(tasks),ready=stage==len(tasks))
