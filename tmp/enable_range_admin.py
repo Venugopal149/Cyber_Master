@@ -1,0 +1,5 @@
+from pathlib import Path
+p=Path('Backend/routes/admin.py');s=p.read_text(encoding='utf-8');s=s.replace("    if data['kind']!='lessons' and data['status']=='published' and not questions:","    range_value=None\n    if data.get('range') is not None:\n        from services.range_validation import validate_range\n        range_value=validate_range(data['range'],data['kind'])\n    if data['kind']!='lessons' and data['status']=='published' and not questions and not range_value:")
+s=s.replace("    result.update(title=data['title'].strip(),body=data.get('body',''),questions=questions)","    result.update(title=data['title'].strip(),body=data.get('body',''),questions=questions)\n    if range_value:\n        result['range']=range_value\n        result['questions']=[]")
+s=s.replace("            item=validate(request.get_json(silent=True))", "            payload=request.get_json(silent=True)\n            if item_id is not None and isinstance(payload,dict) and 'range' not in payload and existing.get('range'):\n                payload['range']=existing['range']\n            item=validate(payload)")
+p.write_text(s,encoding='utf-8')
